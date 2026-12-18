@@ -124,7 +124,7 @@
       "necesita": [
         "Preguntas: hechas (pruebas/1-trampa.json)"
       ],
-      "estado": "ejecutada",
+      "estado": "puntuada",
       "fechas": {
         "ejecutar": "2026-12-17",
         "puntuar": "2026-12-20",
@@ -132,11 +132,12 @@
       },
       "coste": 0.17,
       "hilo": "Prueba 1 - Preguntas trampa: puntuar y publicar",
-      "nota": "Pruebas/2026-12-17 2212 Prueba 3 - Preguntas trampa",
-      "siguiente": "Puntuar a ciegas en Obsidian (tabla al final de la nota). Después, en Warp del M5: laboratorio destapar",
+      "nota": "Pruebas/2026-12-17 2212 Prueba 1 - Preguntas trampa",
+      "siguiente": "En Warp del M5: laboratorio destapar. Después, análisis y materiales de la Semana 1.",
       "enlaces": [],
       "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)",
-      "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQKAoLj1yCP4zhTAo2Mty5FJ"
+      "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQKAoLj1yCP4zhTAo2Mty5FJ",
+      "puntuacion": "Nacho (oficial): A 10, B 10, C 10, D 9, E 10, F 6. Claude coincide en 59 de 60 respuestas."
     },
     {
       "n": 2,
