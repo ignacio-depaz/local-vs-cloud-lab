@@ -152,12 +152,12 @@
         "materiales": "2027-01-12"
       },
       "coste": null,
-      "hilo": "",
+      "hilo": "Prueba 2 - Velocidad y coste: ejecutar y publicar",
       "nota": "",
       "siguiente": "Ejecutar: laboratorio correr velocidad.",
       "enlaces": [],
       "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
+      "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQQPTi2wGdFnyV9UZPVgvShb"
     },
     {
       "n": 3,
