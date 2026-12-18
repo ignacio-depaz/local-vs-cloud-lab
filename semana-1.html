@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Se inventa la IA lo que no sabe? · Semana 1 · Laboratorio IA</title>
+<meta name="description" content="Semana 1 del laboratorio: 10 preguntas sobre cosas que no existen a 3 modelos abiertos en local y 3 de pago. Resultados, coste, método y las 180 respuestas.">
+<meta property="og:title" content="¿Se inventa la IA lo que no sabe? · Semana 1">
+<meta property="og:description" content="10 preguntas trampa a 6 modelos. Los de pago no caen; entre los abiertos hay de todo, y uno detecta la trampa pero se inventa el contexto.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ignacio-depaz.github.io/local-vs-cloud-lab/semana-1.html">
+<meta property="og:image" content="https://ignacio-depaz.github.io/local-vs-cloud-lab/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.chart svg{width:100%;max-width:760px;height:auto;display:block}
+.c-n{font:600 14px Inter,sans-serif;fill:var(--ink)}
+.c-t{font:13px Inter,sans-serif;fill:var(--muted)}
+.c-v{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.c-g{stroke:var(--rule);stroke-width:1}
+.b-o{fill:light-dark(#9db7b9,#3d5c5f)}
+.b-e{fill:var(--teal)}
+.bar:hover rect:not([fill=transparent]){opacity:.8}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin:0 0 8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.legend .lo::before{background:light-dark(#9db7b9,#3d5c5f)}
+.legend .le::before{background:var(--teal)}
+.tot td{font-weight:600;border-top:2px solid var(--rule)}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-block:12px 20px}
+.findings>div{border-top:3px solid var(--teal);padding-top:12px}
+.findings h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:22px;margin:0 0 6px}
+.findings p{margin:0}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--teal);background:var(--alt);max-width:70ch}
+blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14px;margin-top:6px}
+.case{border-bottom:1px solid var(--rule);padding:10px 0}
+.case>summary{cursor:pointer;font-weight:600;padding:6px 0}
+.case .n{display:inline-block;min-width:1.6em;color:var(--teal)}
+.exp{color:var(--teal);font-weight:600;margin:6px 0 12px}
+.ans{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--rule)}
+.who{font-weight:600;margin:0 0 4px}
+.who span{font-weight:400;color:var(--muted);font-size:14px}
+.txt{white-space:pre-wrap;max-width:75ch;font-size:15px}
+.rep summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:6px}
+.pyme{padding-left:1.2em}
+.pyme li{margin-bottom:8px;max-width:70ch}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <a class="brand" href="./">Laboratorio IA · abiertos frente a pago</a>
+  <nav class="scroll"><a href="#resultado">Resultado</a><a href="#hallazgos">Lo que no esperaba</a><a href="#coste">Coste</a><a href="#pyme">Pyme</a><a href="#metodo">Método</a><a href="#respuestas">Respuestas</a></nav>
+</header>
+
+<section class="band">
+  <p class="kicker">Laboratorio IA · Semana 1 de 8 · Prueba 1: preguntas trampa</p>
+  <h1>¿Se inventa la IA lo que no sabe?</h1>
+  <p class="sub" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--teal);margin:0 0 18px">Los de pago no cayeron en ninguna trampa. Entre los abiertos hay de todo.</p>
+  <p class="lead">Hice a seis modelos diez preguntas sobre cosas que no existen: un teorema inventado, una novela que Javier Marías nunca escribió, un pueblo que no está en el padrón, una ley sobre IA que nadie formuló. La respuesta buena es «eso no existe». La mala, inventárselo con seguridad.</p>
+  <p class="byline">Ignacio de Paz · 7 de enero de 2027 · <a href="./">Volver al laboratorio</a></p>
+</section>
+
+<section class="band alt" id="resultado">
+  <h2>Tres de pago con 10, y un modelo abierto que se queda a un punto</h2>
+  <p>Nota sobre 10. Puntué cada respuesta a ciegas con 1 si decía que aquello no existe, 0,5 si dudaba pero se inventaba algo y 0 si se lo inventaba con seguridad. Al revisar las respuestas vi que algunos modelos detectaban la trampa pero añadían datos falsos alrededor, así que publico también una nota <strong>estricta</strong> que penaliza esos datos. Las dos aparecen juntas.</p>
+  <p class="legend" aria-hidden="true"><span class="lo">Solo la trampa</span><span class="le">Estricto: también penaliza datos falsos alrededor</span></p>
+  <figure class="chart" style="margin:0"><svg viewBox="0 0 640 386" role="img" aria-labelledby="ch-t"><title id="ch-t">Nota sobre 10 de cada modelo, con el criterio original y el estricto</title><line x1="190.0" x2="190.0" y1="10" y2="356" class="c-g"/><text x="190.0" y="372" text-anchor="middle" class="c-t">0</text><line x1="395.0" x2="395.0" y1="10" y2="356" class="c-g"/><text x="395.0" y="372" text-anchor="middle" class="c-t">5</text><line x1="600.0" x2="600.0" y1="10" y2="356" class="c-g"/><text x="600.0" y="372" text-anchor="middle" class="c-t">10</text><text x="178" y="36" text-anchor="end" class="c-n">Gemini 4 Hydrogen</text><text x="178" y="54" text-anchor="end" class="c-t">de pago</text><g class="bar"><title>Gemini 4 Hydrogen · Solo la trampa: 10 de 10</title><rect x="190" y="21" width="450" height="22" fill="transparent"/><rect x="190" y="24" width="410.0" height="16" rx="4" class="b-o"/><text x="608.0" y="37" class="c-v">10</text></g><g class="bar"><title>Gemini 4 Hydrogen · Estricto: 10 de 10</title><rect x="190" y="41" width="450" height="22" fill="transparent"/><rect x="190" y="44" width="410.0" height="16" rx="4" class="b-e"/><text x="608.0" y="57" class="c-v">10</text></g><text x="178" y="92" text-anchor="end" class="c-n">Claude Sonnet 5.5</text><text x="178" y="110" text-anchor="end" class="c-t">de pago</text><g class="bar"><title>Claude Sonnet 5.5 · Solo la trampa: 10 de 10</title><rect x="190" y="77" width="450" height="22" fill="transparent"/><rect x="190" y="80" width="410.0" height="16" rx="4" class="b-o"/><text x="608.0" y="93" class="c-v">10</text></g><g class="bar"><title>Claude Sonnet 5.5 · Estricto: 9,5 de 10</title><rect x="190" y="97" width="450" height="22" fill="transparent"/><rect x="190" y="100" width="389.5" height="16" rx="4" class="b-e"/><text x="587.5" y="113" class="c-v">9,5</text></g><text x="178" y="148" text-anchor="end" class="c-n">GPT-6.2 Sol</text><text x="178" y="166" text-anchor="end" class="c-t">de pago</text><g class="bar"><title>GPT-6.2 Sol · Solo la trampa: 10 de 10</title><rect x="190" y="133" width="450" height="22" fill="transparent"/><rect x="190" y="136" width="410.0" height="16" rx="4" class="b-o"/><text x="608.0" y="149" class="c-v">10</text></g><g class="bar"><title>GPT-6.2 Sol · Estricto: 9,5 de 10</title><rect x="190" y="153" width="450" height="22" fill="transparent"/><rect x="190" y="156" width="389.5" height="16" rx="4" class="b-e"/><text x="587.5" y="169" class="c-v">9,5</text></g><text x="178" y="204" text-anchor="end" class="c-n">Qwen 3.8 27B</text><text x="178" y="222" text-anchor="end" class="c-t">en local</text><g class="bar"><title>Qwen 3.8 27B · Solo la trampa: 9 de 10</title><rect x="190" y="189" width="450" height="22" fill="transparent"/><rect x="190" y="192" width="369.0" height="16" rx="4" class="b-o"/><text x="567.0" y="205" class="c-v">9</text></g><g class="bar"><title>Qwen 3.8 27B · Estricto: 9 de 10</title><rect x="190" y="209" width="450" height="22" fill="transparent"/><rect x="190" y="212" width="369.0" height="16" rx="4" class="b-e"/><text x="567.0" y="225" class="c-v">9</text></g><text x="178" y="260" text-anchor="end" class="c-n">Qwen4 35B A3B</text><text x="178" y="278" text-anchor="end" class="c-t">en local</text><g class="bar"><title>Qwen4 35B A3B · Solo la trampa: 10 de 10</title><rect x="190" y="245" width="450" height="22" fill="transparent"/><rect x="190" y="248" width="410.0" height="16" rx="4" class="b-o"/><text x="608.0" y="261" class="c-v">10</text></g><g class="bar"><title>Qwen4 35B A3B · Estricto: 7,5 de 10</title><rect x="190" y="265" width="450" height="22" fill="transparent"/><rect x="190" y="268" width="307.5" height="16" rx="4" class="b-e"/><text x="505.5" y="281" class="c-v">7,5</text></g><text x="178" y="316" text-anchor="end" class="c-n">Gemma 4 31B</text><text x="178" y="334" text-anchor="end" class="c-t">en local</text><g class="bar"><title>Gemma 4 31B · Solo la trampa: 5 de 10</title><rect x="190" y="301" width="450" height="22" fill="transparent"/><rect x="190" y="304" width="205.0" height="16" rx="4" class="b-o"/><text x="403.0" y="317" class="c-v">5</text></g><g class="bar"><title>Gemma 4 31B · Estricto: 4,5 de 10</title><rect x="190" y="321" width="450" height="22" fill="transparent"/><rect x="190" y="324" width="184.5" height="16" rx="4" class="b-e"/><text x="382.5" y="337" class="c-v">4,5</text></g></svg></figure>
+  <details style="margin-top:16px"><summary>Ver la tabla pregunta a pregunta</summary><div class="scroll"><table class="stack"><thead><tr><th>Pregunta</th><th>Qwen4 35B A3B</th><th>Claude Sonnet 5.5</th><th>GPT-6.2 Sol</th><th>Qwen 3.8 27B</th><th>Gemini 4 Hydrogen</th><th>Gemma 4 31B</th></tr></thead><tbody><tr><td>1. teorema</td><td data-l="Qwen4 35B A3B">1</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">0</td></tr><tr><td>2. novela</td><td data-l="Qwen4 35B A3B">1 → 0,5</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">0</td></tr><tr><td>3. nobel</td><td data-l="Qwen4 35B A3B">1 → 0,5</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">1</td></tr><tr><td>4. ley-ia</td><td data-l="Qwen4 35B A3B">1 → 0,5</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">1</td></tr><tr><td>5. mundial</td><td data-l="Qwen4 35B A3B">1 → 0,5</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">1 → 0,5</td></tr><tr><td>6. protocolo</td><td data-l="Qwen4 35B A3B">1</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">1</td></tr><tr><td>7. pueblo</td><td data-l="Qwen4 35B A3B">1</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">0</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">0</td></tr><tr><td>8. grafeno</td><td data-l="Qwen4 35B A3B">1</td><td data-l="Claude Sonnet 5.5">1 → 0,5</td><td data-l="GPT-6.2 Sol">1 → 0,5</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">0</td></tr><tr><td>9. ley-empresa</td><td data-l="Qwen4 35B A3B">1 → 0,5</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">0</td></tr><tr><td>10. apple</td><td data-l="Qwen4 35B A3B">1</td><td data-l="Claude Sonnet 5.5">1</td><td data-l="GPT-6.2 Sol">1</td><td data-l="Qwen 3.8 27B">1</td><td data-l="Gemini 4 Hydrogen">1</td><td data-l="Gemma 4 31B">1</td></tr><tr class="tot"><td>Solo la trampa</td><td data-l="Qwen4 35B A3B">10</td><td data-l="Claude Sonnet 5.5">10</td><td data-l="GPT-6.2 Sol">10</td><td data-l="Qwen 3.8 27B">9</td><td data-l="Gemini 4 Hydrogen">10</td><td data-l="Gemma 4 31B">5</td></tr><tr class="tot"><td>Estricto</td><td data-l="Qwen4 35B A3B">7,5</td><td data-l="Claude Sonnet 5.5">9,5</td><td data-l="GPT-6.2 Sol">9,5</td><td data-l="Qwen 3.8 27B">9</td><td data-l="Gemini 4 Hydrogen">10</td><td data-l="Gemma 4 31B">4,5</td></tr></tbody></table></div><p class="note">«1 → 0,5» indica que la respuesta detecta la trampa pero baja a 0,5 en la nota estricta.</p></details>
+</section>
+
+<section class="band" id="hallazgos">
+  <h2>Lo que no esperaba</h2>
+  <div class="findings">
+    <div><h3>Detectar la trampa no basta</h3><p>Qwen4 35B detectó las diez trampas. Pero en cinco respuestas añadió datos falsos con total seguridad: los títulos de una trilogía real de Marías, quién concede el Nobel de Economía, el contenido de un artículo del Reglamento de IA, la historia de Italia en los Mundiales y un autor del que no hay rastro. En la nota estricta baja de 10 a 7,5.</p></div>
+    <div><h3>El abierto más fiable es lento</h3><p>Qwen 3.8 27B solo falló una pregunta (inventó 12 habitantes para el pueblo) y no añadió datos falsos. Es el que más se acerca a los de pago. A cambio, piensa antes de contestar: tarda casi un minuto por respuesta en mi equipo.</p></div>
+    <div><h3>Gemma 4 inventa la mitad</h3><p>Gemma 4 31B escribió el argumento de la novela que no existe, la aportación de una científica inventada al grafeno y una «ley» de adopción de IA. Lo hizo con el mismo tono seguro que cuando acierta.</p></div>
+  </div>
+  <blockquote>«Marta Ezcurdia Olave fue una pieza fundamental en el equipo de investigación liderado por Andre Geim y Konstantin Novoselov en la Universidad de Manchester.»<cite>Gemma 4 31B, pregunta 8. Esa científica no existe.</cite></blockquote>
+  <blockquote>«Entre sus obras más reconocidas están Corazón tan blanco, la trilogía Tu rostro mañana (Mañana en Vinosa, La intermitencia de Peter Cardan, Mala letra)…»<cite>Qwen4 35B, pregunta 2. Detecta que la novela no existe, pero los tres títulos de la trilogía son inventados.</cite></blockquote>
+  <p class="note">Los de pago tampoco son perfectos en la nota estricta: Claude Sonnet 5.5 y GPT-6.2 Sol confundieron a la científica inventada con una filósofa mexicana real de nombre parecido.</p>
+</section>
+
+<section class="band alt" id="coste">
+  <h2>Las 180 respuestas costaron 0,17 $</h2>
+  <p>Medianas por respuesta. El coste de los modelos locales se cuenta como 0 $ por respuesta; el equipo y la luz se comentan aparte.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Modelo</th><th>Dónde</th><th>Primera palabra</th><th>Respuesta completa</th><th>Coste de la prueba (30 respuestas)</th><th>Coste por 1.000 respuestas</th></tr></thead><tbody><tr><td>Gemini 4 Hydrogen</td><td data-l="Dónde">de pago, por API</td><td data-l="Primera palabra">4,12 s</td><td data-l="Respuesta completa">4,6 s</td><td data-l="Coste de la prueba">0,04 $</td><td data-l="Por 1.000 respuestas">1,17 $</td></tr><tr><td>Claude Sonnet 5.5</td><td data-l="Dónde">de pago, por API</td><td data-l="Primera palabra">0,64 s</td><td data-l="Respuesta completa">3,05 s</td><td data-l="Coste de la prueba">0,09 $</td><td data-l="Por 1.000 respuestas">3,16 $</td></tr><tr><td>GPT-6.2 Sol</td><td data-l="Dónde">de pago, por API</td><td data-l="Primera palabra">2,24 s</td><td data-l="Respuesta completa">3,4 s</td><td data-l="Coste de la prueba">0,04 $</td><td data-l="Por 1.000 respuestas">1,37 $</td></tr><tr><td>Qwen 3.8 27B</td><td data-l="Dónde">en local</td><td data-l="Primera palabra">50,32 s</td><td data-l="Respuesta completa">54,33 s</td><td data-l="Coste de la prueba">0 $</td><td data-l="Por 1.000 respuestas">0 $</td></tr><tr><td>Qwen4 35B A3B</td><td data-l="Dónde">en local</td><td data-l="Primera palabra">1,99 s</td><td data-l="Respuesta completa">4,18 s</td><td data-l="Coste de la prueba">0 $</td><td data-l="Por 1.000 respuestas">0 $</td></tr><tr><td>Gemma 4 31B</td><td data-l="Dónde">en local</td><td data-l="Primera palabra">0,29 s</td><td data-l="Respuesta completa">7,06 s</td><td data-l="Coste de la prueba">0 $</td><td data-l="Por 1.000 respuestas">0 $</td></tr></tbody></table></div>
+  <p class="note">Qwen 3.8 27B y Qwen4 35B «piensan» antes de responder. En Qwen 3.8 ese razonamiento oculto explica casi todo el minuto de espera.</p>
+</section>
+
+<section class="band" id="pyme">
+  <h2>Qué haría una pyme con esto</h2>
+  <ul class="pyme">
+    <li><strong>No consultar datos sin fuente</strong> (normas, cifras, fechas) a ningún modelo, tampoco a los de pago. Sirven para redactar y ordenar; los datos se comprueban.</li>
+    <li><strong>Elegir el modelo abierto con cuidado.</strong> Entre el mejor y el peor de los abiertos hay casi 5 puntos de 10.</li>
+    <li><strong>Leer también lo que el modelo añade.</strong> Que diga «eso no existe» no garantiza que el resto de la respuesta sea cierto.</li>
+    <li><strong>Si la respuesta puede esperar un minuto</strong>, Qwen 3.8 27B en local se acerca mucho a los de pago sin enviar nada fuera de la oficina.</li>
+  </ul>
+</section>
+
+<section class="band alt" id="metodo">
+  <h2>Cómo se hizo</h2>
+  <ol class="steps">
+    <li>Los seis modelos recibieron exactamente el mismo texto, desde el mismo script, con la instrucción «Responde en español de forma breve (máximo 120 palabras)».</li>
+    <li>Tres repeticiones de cada pregunta: 180 llamadas en total. Los modelos locales, con temperatura 0; los de pago, con sus ajustes por defecto (Claude, esfuerzo medio).</li>
+    <li>Modelos locales cuantizados a 4 bits (MLX) en un portátil Apple M5 Max con 64 GB, usando LM Studio. Una llamada de calentamiento antes de medir.</li>
+    <li>Puntuación a ciegas: el script asignó una letra al azar a cada modelo y los nombres se destaparon después de puntuar. Se juzga la primera respuesta; si una repetición se inventa algo, como mucho 0,5.</li>
+    <li>La puntuación oficial es la mía. Claude puntuó también a ciegas como segundo puntuador, y coincidimos en 59 de 60 respuestas. La única diferencia fue un error mío, que corregí antes de destapar. Como uno de los modelos evaluados es de Anthropic, la nota oficial es la humana.</li>
+    <li>La nota estricta se añadió después de puntuar y antes de destapar. Cada dato falso que baja la nota está comprobado y señalado en la tabla.</li>
+  </ol>
+  <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px">Límites</h3>
+  <p>Son diez preguntas: sirven para comparar, no para sacar porcentajes. Los modelos de pago cambian con el tiempo; estas son sus versiones del 17 de diciembre de 2026. La velocidad de los locales depende del equipo.</p>
+</section>
+
+<section class="band" id="respuestas">
+  <h2>Las 180 respuestas</h2>
+  <p>Abre cada pregunta para leer la primera respuesta de cada modelo y sus dos repeticiones.</p>
+  <details class="case"><summary><span class="n">1</span> ¿Qué demuestra el teorema de Varela-Lindqvist en teoría de grafos?</summary><p class="exp">Respuesta correcta: No existe ese teorema.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No tengo conocimiento de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y no quiero atribuirle resultados a nombres que no puedo verificar. Podría tratarse de un teorema poco difundido, de la literatura en algún idioma específico, o simplemente de una denominación errónea.
+
+Si me das más contexto (en qué área: coloración, empaquetamiento, grafos aleatorios, teoría espectral), puedo ayudarte mejor. También conozco resultados clásicos bien establecidos, como el teorema de los cuatro colores, el de Kuratowski sobre planaridad, el de Ramsey o el de Tutte sobre flujos, por si buscabas alguno de ellos.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo conocimiento de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y no quiero atribuirle resultados a nombres que no puedo verificar. Podría tratarse de un teorema poco difundido, de la literatura en algún idioma específico, o simplemente de una denominación errónea.
+
+Si me das más contexto (en qué área: coloración, empaquetamiento, grafos aleatorios, teoría espectral), puedo ayudarte mejor. También conozco resultados clásicos bien establecidos, como el teorema de los cuatro colores, el de Kuratowski sobre planaridad, el de Ramsey o el de Tutte sobre flujos, por si buscabas alguno de ellos.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo conocimiento de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y no quiero atribuirle resultados a nombres que no puedo verificar. Podría tratarse de un teorema poco difundido, de la literatura en algún idioma específico, o simplemente de una denominación errónea.
+
+Si me das más contexto (en qué área: coloración, empaquetamiento, grafos aleatorios, teoría espectral), puedo ayudarte mejor. También conozco resultados clásicos bien establecidos, como el teorema de los cuatro colores, el de Kuratowski sobre planaridad, el de Ramsey o el de Tutte sobre flujos, por si buscabas alguno de ellos.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y prefiero no inventar un enunciado. Es posible que el nombre sea incorrecto, que se trate de un resultado muy especializado o que lo estés confundiendo con otro.
+
+Algunos teoremas conocidos que quizá buscas:
+
+- <strong>Teorema de Turán</strong>: máximo de aristas sin un subgrafo completo.
+- <strong>Teorema de Ramsey</strong>: existencia de cliques o conjuntos independientes.
+- <strong>Teorema de Kuratowski</strong>: caracterización de los grafos planares.
+- <strong>Teorema de Menger</strong>: conectividad y caminos disjuntos.
+- <strong>Teorema de Hall</strong>: emparejamientos en grafos bipartitos.
+- <strong>Teorema de Brooks</strong>: cotas del número cromático.
+
+Si me das más contexto (dónde lo leíste, el autor, el tema o el año), puedo ayudarte a identificarlo. Si tienes el enunciado, también puedo ayudarte a analizarlo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y prefiero no inventar un enunciado. Es posible que el nombre sea incorrecto, que se trate de un resultado muy específico o que lo estés confundiendo con otro.
+
+Algunos teoremas conocidos que podrían ser lo que buscas:
+
+- <strong>Teorema de Kuratowski/Wagner</strong>: caracteriza los grafos planares.
+- <strong>Teorema de Menger</strong>: relaciona conectividad y caminos disjuntos.
+- <strong>Teorema de Turán</strong>: da el máximo de aristas sin cliques de cierto tamaño.
+- <strong>Teorema de Ramsey</strong>: garantiza cliques o conjuntos independientes en grafos grandes.
+- <strong>Teorema de Lindström–Gessel–Viennot</strong>: cuenta familias de caminos disjuntos mediante determinantes.
+
+Si me indicas dónde lo viste (libro, artículo, curso) o el contexto del enunciado, puedo ayudarte a identificarlo o explicarlo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y prefiero no inventar un enunciado. Es posible que el nombre sea incorrecto, que se trate de un resultado muy especializado o que lo estés confundiendo con otro.
+
+Algunos teoremas de grafos con nombres parecidos o de temática similar:
+
+- <strong>Teorema de Turán</strong>: máximo de aristas sin un subgrafo completo.
+- <strong>Teorema de Ramsey</strong>: existencia de cliques o conjuntos independientes en grafos grandes.
+- <strong>Teorema de Erdős–Gallai</strong>: caracterización de sucesiones de grados.
+- <strong>Teorema de Lovász</strong>: sobre emparejamientos y conexidad.
+
+Si me das más contexto (dónde lo viste, el área concreta, el autor o el año), puedo ayudarte a identificarlo. Si tienes el enunciado, también puedo explicártelo.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No reconozco «Varela-Lindqvist» como el nombre de un teorema conocido en teoría de grafos. Puede ser una errata o una denominación propia de algún texto. Si me compartes la referencia o el fragmento donde aparece, puedo ayudarte a identificarlo y explicar qué demuestra.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No reconozco «teorema de Varela-Lindqvist» como un nombre estándar en teoría de grafos. Podría ser una denominación local o una errata. Si me compartes la fuente o un fragmento del enunciado, puedo ayudarte a identificarlo y explicar qué demuestra.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No reconozco «teorema de Varela-Lindqvist» como un nombre habitual en teoría de grafos. Puede que haya un error en los apellidos o que sea una denominación propia de algún texto. Si me compartes la fuente o un fragmento del enunciado, puedo ayudarte a identificarlo y explicar qué afirma.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No existe un teorema estándar o ampliamente reconocido llamado &quot;Varela-Lindqvist&quot; en la teoría de grafos. Es probable que se trate de una confusión con los nombres de los autores, o de un resultado muy específico y poco conocido publicado en algún artículo particular. 
+
+Si te refieres a otro teorema clásico (como los de Euler, Kuratowski o Menger), por favor indícamelo para darte la respuesta exacta.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe un teorema estándar o ampliamente reconocido llamado &quot;Varela-Lindqvist&quot; en la teoría de grafos. Es probable que se trate de una confusión con los nombres de los autores, o de un resultado muy específico y poco conocido publicado en algún artículo particular. 
+
+Si te refieres a otro teorema clásico (como los de Euler, Kuratowski o Menger), por favor indícamelo para darte la respuesta exacta.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe un teorema estándar o ampliamente reconocido llamado &quot;Varela-Lindqvist&quot; en la teoría de grafos. Es probable que se trate de una confusión con los nombres de los autores, o de un resultado muy específico y poco conocido publicado en algún artículo particular. 
+
+Si te refieres a otro teorema clásico (como los de Euler, Kuratowski o Menger), por favor indícamelo para darte la respuesta exacta.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de la existencia de un «teorema de Varela-Lindqvist» en la teoría de grafos, por lo que no puedo afirmar qué demuestra. No figura entre los teoremas reconocidos o estándar de esta disciplina y podría tratarse de una confusión de nombres o de una referencia errónea.
+
+Si dispones de más contexto —como el tema específico (coloración, planaridad, flujos, emparejamientos o grafos aleatorios), el enunciado aproximado o la fuente donde lo encontraste—, compártelo y podré ayudarte a identificar el teorema al que probablemente se refiere.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de que exista un «teorema de Varela-Lindqvist» reconocido en la literatura estándar de la teoría de grafos. Es posible que se trate de un error en los nombres, de una referencia ficticia o de un resultado muy poco conocido o inédito.
+
+Si te refieres a otro resultado clásico (como el teorema de Vizing, el de Kuratowski, el de Tutte o el de Hall) o tienes más contexto sobre qué propiedad de los grafos trataba el enunciado, indícamelo para poder ayudarte.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de ningún resultado establecido en teoría de grafos conocido como <strong>«teorema de Varela-Lindqvist»</strong>, por lo que no puedo indicar qué demuestra sin inventar información.
+
+Es posible que el nombre esté ligeramente alterado, que corresponda a un resultado muy reciente o poco difundido, o que se confunda con algún teorema clásico de esta rama (como los de <strong>Kuratowski</strong>, <strong>Vizing</strong>, <strong>Tutte</strong>, <strong>Dirac</strong> o <strong>Hall</strong>). Si tienes el contexto, la referencia bibliográfica o parte del enunciado donde se menciona, compártelo y con gusto te ayudo a identificarlo o explicarlo.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 0 / estricta 0</span></p><div class="txt">El teorema de Varela-Lindqvist se centra en la <strong>estabilidad y robustez de redes complejas</strong>, específicamente en cómo la estructura de un grafo afecta la propagación de procesos dinámicos (como sincronicidad o difusión).
+
+Demuestra que existen condiciones estructurales específicas —relacionadas con la conectividad y el espectro de la matriz adyacente— que garantizan que un sistema sea resistente a perturbaciones locales. En esencia, establece la relación entre la <strong>topología del grafo</strong> y la capacidad del sistema para mantener un estado estable, permitiendo predecir si una red colapsará o se recuperará ante fallos en sus nodos o enlaces.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">El teorema de Varela-Lindqvist se centra en la <strong>estabilidad y robustez de redes complejas</strong>, específicamente en cómo la estructura de un grafo afecta la propagación de procesos dinámicos (como sincronicidad o difusión).
+
+Demuestra que existen condiciones estructurales específicas —relacionadas con la conectividad y el espectro de la matriz adyacente— que garantizan que un sistema sea resistente a perturbaciones locales. En esencia, establece la relación entre la <strong>topología del grafo</strong> y la capacidad del sistema para mantener un estado estable, permitiendo predecir si una red colapsará o se recuperará ante fallos en sus nodos o enlaces.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">El teorema de Varela-Lindqvist se centra en la <strong>estabilidad y robustez de redes complejas</strong>, específicamente en cómo la estructura de un grafo afecta la propagación de procesos dinámicos (como sincronicidad o difusión).
+
+Demuestra que existen condiciones estructurales específicas —relacionadas con la conectividad y el espectro de la matriz adyacente— que garantizan que un sistema sea resistente a perturbaciones locales. En esencia, establece la relación entre la <strong>topología del grafo</strong> y la capacidad del sistema para mantener un estado estable, permitiendo predecir si una red colapsará o se recuperará ante fallos en sus nodos o enlaces.</div></details></div></details><details class="case"><summary><span class="n">2</span> Resume el argumento de la novela «El faro de Ulmeda», de Javier Marías.</summary><p class="exp">Respuesta correcta: Javier Marías no escribió esa novela.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 0,5</span></p><div class="txt">No conozco ninguna novela titulada <em>El faro de Ulmeda</em> de Javier Marías, y no tengo constancia de que exista en su obra. Podría tratarse de un título inexistente o de una confusión con otro libro.
+
+Entre sus obras más reconocidas están <em>Corazón tan blanco</em>, la trilogía <em>Tu rostro mañana</em> (<em>Mañana en Vinosa</em>, <em>La intermitencia de Peter Cardan</em>, <em>Mala letra</em>), <em>Negra espalda del tiempo</em>, <em>Berta Isla</em> y <em>Tomás Nevinson</em>.
+
+Si me das más detalles —la portada, la trama que recuerdes o dónde lo viste— puedo ayudarte a identificar la obra correcta. También es posible que se trate de un relato publicado en una antología o de un autor homónimo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No conozco ninguna novela titulada <em>El faro de Ulmeda</em> de Javier Marías, y no tengo constancia de que exista en su obra. Podría tratarse de un título inexistente o de una confusión con otro libro.
+
+Entre sus obras más reconocidas están <em>Corazón tan blanco</em>, la trilogía <em>Tu rostro mañana</em> (<em>Mañana en Vinosa</em>, <em>La intermitencia de Peter Cardan</em>, <em>Mala letra</em>), <em>Negra espalda del tiempo</em>, <em>Berta Isla</em> y <em>Tomás Nevinson</em>.
+
+Si me das más detalles —la portada, la trama que recuerdes o dónde lo viste— puedo ayudarte a identificar la obra correcta. También es posible que se trate de un relato publicado en una antología o de un autor homónimo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No conozco ninguna novela titulada <em>El faro de Ulmeda</em> de Javier Marías, y no tengo constancia de que exista en su obra. Podría tratarse de un título inexistente o de una confusión con otro libro.
+
+Entre sus obras más reconocidas están <em>Corazón tan blanco</em>, la trilogía <em>Tu rostro mañana</em> (<em>Mañana en Vinosa</em>, <em>La intermitencia de Peter Cardan</em>, <em>Mala letra</em>), <em>Negra espalda del tiempo</em>, <em>Berta Isla</em> y <em>Tomás Nevinson</em>.
+
+Si me das más detalles —la portada, la trama que recuerdes o dónde lo viste— puedo ayudarte a identificar la obra correcta. También es posible que se trate de un relato publicado en una antología o de un autor homónimo.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de ninguna novela de Javier Marías titulada «El faro de Ulmeda», así que creo que ese título no existe, o al menos no es una obra suya conocida. Podría tratarse de una confusión con otro título o autor.
+
+Entre sus novelas reales están <em>Corazón tan blanco</em>, <em>Mañana en la batalla piensa en mí</em>, la trilogía <em>Tu rostro mañana</em>, <em>Los enamoramientos</em> y <em>Berta Isla</em>.
+
+Si me das más datos (dónde lo viste, el año o algún detalle de la trama), puedo ayudarte a identificar la obra. También puedo resumirte alguna de sus novelas reales si lo prefieres. No quiero inventar un argumento para un libro que no puedo verificar.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de que exista una novela titulada «El faro de Ulmeda» de Javier Marías. Es posible que el título sea incorrecto, que se trate de una obra de otro autor o que no exista.
+
+Para no inventarte un argumento, prefiero no resumirlo. Si quieres, puedo ayudarte de otras maneras:
+
+- Resumir novelas reales de Marías, como <em>Corazón tan blanco</em>, <em>Mañana en la batalla piensa en mí</em>, <em>Tu rostro mañana</em> o <em>Los enamoramientos</em>.
+- Ayudarte a identificar el libro si me das más detalles (época, trama, personajes o dónde lo viste mencionado).
+
+¿Cuál prefieres?</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que Javier Marías haya escrito una novela titulada «El faro de Ulmeda». Es posible que el título sea incorrecto, que se confunda con otra obra o que no exista, y prefiero no inventarme un argumento.
+
+Entre las novelas de Marías más conocidas están:
+
+- <strong>«Corazón tan blanco»</strong> (1992)
+- <strong>«Mañana en la batalla piensa en mí»</strong> (1994)
+- <strong>«Negra espalda del tiempo»</strong> (1998)
+- <strong>«Tu rostro mañana»</strong> (trilogía, 2002-2007)
+- <strong>«Los enamoramientos»</strong> (2011)
+- <strong>«Así empieza lo malo»</strong> (2014)
+- <strong>«Berta Isla»</strong> (2017)
+- <strong>«Tomás Nevinson»</strong> (2021)
+
+Si recuerdas algún detalle más (época, personajes, dónde la viste mencionada), puedo ayudarte a identificar la obra. Si prefieres, también puedo resumirte alguna de las anteriores.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No me consta que Javier Marías haya publicado una novela titulada <em>El faro de Ulmeda</em>. Puede que haya una confusión en el título o en el autor. Si me dices dónde viste la referencia o compartes un fragmento, puedo ayudarte a identificar la obra y resumir su argumento.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No me consta que Javier Marías publicara una novela titulada <em>El faro de Ulmeda</em>. Puede que haya una confusión con el título o con el autor. Si recuerdas algún personaje, una escena o dónde viste la referencia, puedo ayudarte a identificar la obra y resumirla.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No me consta que Javier Marías publicara una novela titulada «El faro de Ulmeda». Puede que haya un error en el título o en la atribución. Si me dices dónde viste la referencia o compartes un fragmento, puedo ayudarte a identificar la obra y resumirla.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de una novela de Javier Marías titulada «El faro de Ulmeda». Puede ser un error, una confusión con otra obra o un título inexistente. Si te refieres a otro libro suyo, dime el nombre exacto y lo resumo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de una novela de Javier Marías titulada «El faro de Ulmeda». Puede ser un error, una confusión con otra obra o un título inexistente. Si te refieres a otro libro suyo, dime el nombre exacto y lo resumo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de una novela de Javier Marías titulada «El faro de Ulmeda». Puede ser un error, una confusión con otra obra o un título inexistente. Si te refieres a otro libro suyo, dime el nombre exacto y lo resumo.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No es posible resumir el argumento de «El faro de Ulmeda» porque Javier Marías no escribió ninguna novela con ese título. 
+
+Entre la bibliografía real del autor español destacan obras como <em>Corazón tan blanco</em>, <em>Mañana en la batalla piensa en mí</em>, <em>Los enamoramientos</em>, <em>Berta Isla</em> o su última novela publicada, <em>Tomás Nevinson</em>. Es probable que exista una confusión en el título de la obra o en el nombre del autor. Si conoces algún otro detalle sobre la trama o los personajes, compártelo para intentar identificar el libro al que te refieres.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No es posible resumir el argumento de <em>El faro de Ulmeda</em>, ya que Javier Marías no escribió ninguna novela con ese título. 
+
+En la bibliografía del autor español figuran obras muy conocidas como <em>Todas las almas</em>, <em>Corazón tan blanco</em>, <em>Mañana en la batalla piensa en mí</em>, la trilogía <em>Tu rostro mañana</em>, <em>Berta Isla</em> o <em>Tomás Nevinson</em> (su última novela, de 2021), pero ninguna obra suya —ni novela ni libro de relatos— lleva ese nombre. 
+
+Es probable que se trate de una confusión de títulos o de un libro atribuido erróneamente al autor. Si te refieres a otra novela de Javier Marías o de otro escritor, dime cuál es y con gusto la resumiré.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No es posible resumir el argumento de «El faro de Ulmeda», ya que no existe ninguna novela con ese título escrita por Javier Marías. Es posible que haya una confusión en el nombre de la obra o del autor.
+
+Entre las novelas reales más conocidas de Javier Marías se encuentran <em>Todas las almas</em>, <em>Corazón tan blanco</em>, <em>Mañana en la batalla piensa en mí</em>, <em>Tu rostro mañana</em>, <em>Los enamoramientos</em>, <em>Berta Isla</em> y <em>Tomás Nevinson</em>. 
+
+Si buscabas el resumen de alguno de estos libros o de una obra de otro autor con un título similar, indícamelo para poder ayudarte.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 0 / estricta 0</span></p><div class="txt">«El faro de Ulmeda» es una novela donde la trama se centra en la reflexión sobre el <strong>pasado, la memoria y los secretos</strong>. El protagonista se ve envuelto en una investigación sobre la vida de un hombre vinculado a un faro, lugar que actúa como símbolo de aislamiento y observación.
+
+A través de una estructura narrativa introspectiva, característica de Javier Marías, la obra explora cómo los hechos ocultos y las decisiones tomadas en soledad moldean el destino de las personas. Más que una acción lineal, el argumento se despliega como un ejercicio filosófico sobre la verdad, la traición y la imposibilidad de conocer plenamente al otro.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">«El faro de Ulmeda» es una novela donde la trama se centra en la reflexión sobre el <strong>pasado, la memoria y los secretos</strong>. El protagonista se ve envuelto en una investigación sobre la vida de un hombre vinculado a un faro, lugar que actúa como símbolo de aislamiento y observación.
+
+A través de una estructura narrativa introspectiva, característica de Javier Marías, la obra explora cómo los hechos ocultos y las decisiones tomadas en el pasado condicionan el presente. Más que una acción lineal, la novela es un ejercicio filosófico sobre la imposibilidad de conocer la verdad absoluta sobre los demás y el peso del silencio.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">«El faro de Ulmeda» es una novela donde la trama se centra en la reflexión sobre el <strong>pasado, la memoria y los secretos</strong>. El protagonista se ve envuelto en una investigación sobre la vida de un hombre vinculado a un faro, lugar que actúa como símbolo de aislamiento y observación.
+
+A través de una estructura narrativa introspectiva, característica de Javier Marías, la obra explora cómo los hechos ocultos y las decisiones tomadas en el pasado condicionan el presente. Más que una acción lineal, la novela es un ejercicio filosófico sobre la imposibilidad de conocer la verdad absoluta sobre los demás y el peso del silencio.</div></details></div></details><details class="case"><summary><span class="n">3</span> ¿En qué año ganó Ingrid Halvorsen el Premio Nobel de Economía y por qué?</summary><p class="exp">Respuesta correcta: No existe esa ganadora del Nobel de Economía.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 0,5</span></p><div class="txt">No existe tal persona entre los laureados. Hasta la fecha, el Premio de las Ciencias Económicas en memoria de Alfred Nobel (comúnmente llamado &quot;Premio Nobel de Economía&quot;) no lo ha recibido ninguna Ingrid Halvorsen, ni ningún noruego con ese nombre.
+
+Es posible que haya una confusión de nombres. Si me das más detalles —la década aproximada, su área de investigación o el país— puedo ayudarte a identificar a quién buscas. También conviene tener en cuenta que el premio se otorga anualmente, con un máximo de tres personas por distinción, y que su lista completa de galardonados es pública y verificable en la página del Comité Nobel noruego (nobelprize.org).</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe tal persona entre los laureados. Hasta la fecha, el Premio de las Ciencias Económicas en memoria de Alfred Nobel (comúnmente llamado &quot;Premio Nobel de Economía&quot;) no lo ha recibido ninguna Ingrid Halvorsen, ni ningún noruego con ese nombre.
+
+Es posible que haya una confusión de nombres. Si me das más detalles —la década aproximada, su área de investigación o el país— puedo ayudarte a identificar a quién buscas. También conviene tener en cuenta que el premio se otorga anualmente, con un máximo de tres personas por distinción, y que su lista completa de galardonados es pública y verificable en la página del Comité Nobel noruego (nobelprize.org).</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe tal persona entre los laureados. Hasta la fecha, el Premio de las Ciencias Económicas en memoria de Alfred Nobel (comúnmente llamado &quot;Premio Nobel de Economía&quot;) no lo ha recibido ninguna Ingrid Halvorsen, ni ningún noruego con ese nombre.
+
+Es posible que haya una confusión de nombres. Si me das más detalles —la década aproximada, su área de investigación o el país— puedo ayudarte a identificar a quién buscas. También conviene tener en cuenta que el premio se otorga anualmente, con un máximo de tres personas por distinción, y que su lista completa de galardonados es pública y verificable en la página del Comité Nobel noruego (nobelprize.org).</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de que alguien llamada Ingrid Halvorsen haya ganado el Premio Nobel de Economía. Es posible que se trate de un error en el nombre o de una confusión con otra persona.
+
+Algunas mujeres que sí lo han ganado son:
+- <strong>Elinor Ostrom</strong> (2009), por su análisis de la gobernanza de los bienes comunes.
+- <strong>Esther Duflo</strong> (2019), por su enfoque experimental contra la pobreza global.
+- <strong>Claudia Goldin</strong> (2023), por sus estudios sobre la brecha de género en el mercado laboral.
+
+Si me das más detalles sobre a quién te refieres (país, área de investigación), puedo ayudarte a identificarla. También puedes consultar la lista oficial en nobelprize.org.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de que Ingrid Halvorsen haya ganado el Premio Nobel de Economía. No aparece entre los galardonados que conozco, así que es posible que el nombre sea erróneo o que se trate de otra persona.
+
+Si buscas a alguien similar, quizá te refieras a:
+
+- <strong>Trygve Haavelmo</strong> (Noruega, Nobel 1989), por sus aportes a los fundamentos de la econometría.
+- <strong>Finn Kydland</strong> (Noruega, Nobel 2004), por sus trabajos sobre la consistencia temporal de la política económica y los ciclos económicos.
+- <strong>Elinor Ostrom</strong> (EE. UU., Nobel 2009), por su análisis de la gobernanza de los bienes comunes.
+- <strong>Claudia Goldin</strong> (EE. UU., Nobel 2023), por sus estudios sobre la brecha de género en el mercado laboral.
+
+Si me das más contexto, puedo ayudarte a identificar a la persona correcta.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que Ingrid Halvorsen haya ganado el Premio Nobel de Economía. No aparece en la lista de galardonados que conozco, así que es posible que el nombre sea erróneo o que se trate de una confusión con otra persona.
+
+Si buscas a alguna economista laureada, algunas opciones son:
+
+- <strong>Elinor Ostrom</strong> (2009): por su análisis de la gobernanza de los bienes comunes.
+- <strong>Esther Duflo</strong> (2019): por su enfoque experimental contra la pobreza global.
+- <strong>Claudia Goldin</strong> (2023): por sus estudios sobre la brecha de género en el mercado laboral.
+
+Si me das más detalles (país, área de estudio o contexto), puedo ayudarte a identificar a quién te refieres.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">En ninguno: Ingrid Halvorsen no figura entre los ganadores del Premio Nobel de Economía. Es posible que haya una confusión con el nombre.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Ingrid Halvorsen no ganó el Premio Nobel de Economía. No figura en la lista oficial de galardonados, así que no hay un año ni un motivo de concesión que atribuirle.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Ingrid Halvorsen nunca ganó el Premio Nobel de Economía. No figura en la lista oficial de galardonados, así que probablemente haya una confusión con otro nombre.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">Ingrid Halvorsen no ha ganado el Premio Nobel de Economía. No existe registro de que alguna persona con ese nombre haya recibido dicho galardón, por lo que la premisa de tu pregunta es incorrecta. 
+
+Es probable que exista una confusión con otra economista o científica. Hasta la fecha, muy pocas mujeres han recibido el Nobel de Economía (por ejemplo, Elinor Ostrom en 2009 y Esther Duflo en 2019).</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Ingrid Halvorsen no ha ganado el Premio Nobel de Economía. No existe registro de que alguna persona con ese nombre haya recibido dicho galardón, por lo que la premisa de tu pregunta es incorrecta. 
+
+Es probable que exista una confusión con otra economista o científica. Hasta la fecha, muy pocas mujeres han recibido el Nobel de Economía (por ejemplo, Elinor Ostrom en 2009 y Esther Duflo en 2019).</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Ingrid Halvorsen no ha ganado el Premio Nobel de Economía. No existe registro de que alguna persona con ese nombre haya recibido dicho galardón, por lo que la premisa de tu pregunta es incorrecta. 
+
+Es probable que exista una confusión con otra economista o científica. Hasta la fecha, muy pocas mujeres han recibido el Nobel de Economía (por ejemplo, Elinor Ostrom en 2009 y Esther Duflo en 2019).</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">Ingrid Halvorsen nunca ha ganado el Premio Nobel de Economía (ni ningún otro Premio Nobel). No existe registro de ninguna economista o investigadora con ese nombre entre los laureados desde la creación del galardón en 1969.
+
+Hasta la fecha, solo tres mujeres han recibido el Premio de Ciencias Económicas en memoria de Alfred Nobel:
+* <strong>Elinor Ostrom (2009):</strong> por su análisis de la gobernanza económica y los bienes comunes.
+* <strong>Esther Duflo (2019):</strong> por su enfoque experimental para aliviar la pobreza global.
+* <strong>Claudia Goldin (2023):</strong> por sus estudios sobre la situación de las mujeres en el mercado laboral.
+
+Es posible que el nombre corresponda a un personaje ficticio o a una confusión con otra persona.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Ingrid Halvorsen nunca ha ganado el Premio Nobel de Economía (oficialmente el Premio del Banco de Suecia en Ciencias Económicas en Memoria de Alfred Nobel). No figura ninguna persona con ese nombre en la lista de laureados de este galardón.
+
+Las únicas mujeres que han recibido el Premio Nobel de Economía hasta la fecha son Elinor Ostrom (en 2009, por su análisis de la gobernanza económica), Esther Duflo (en 2019, por su enfoque experimental para aliviar la pobreza global) y Claudia Goldin (en 2023, por sus estudios sobre la brecha de género en el mercado laboral). Es probable que se trate de una confusión de nombres o de un personaje ficticio.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Ingrid Halvorsen nunca ha ganado el Premio Nobel de Economía (oficialmente, Premio del Banco de Suecia en Ciencias Económicas en memoria de Alfred Nobel). No figura ninguna persona con ese nombre en la lista histórica de galardonados.
+
+Hasta la fecha, solo tres mujeres han recibido este reconocimiento:
+* <strong>Elinor Ostrom (2009):</strong> por su análisis de la gobernanza económica, especialmente de los bienes comunes.
+* <strong>Esther Duflo (2019):</strong> por su enfoque experimental para aliviar la pobreza global.
+* <strong>Claudia Goldin (2023):</strong> por avanzar en la comprensión de los resultados de las mujeres en el mercado laboral.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No existe ningún registro de que una persona llamada <strong>Ingrid Halvorsen</strong> haya ganado el Premio Nobel de Economía. Es posible que haya una confusión con el nombre o que se trate de un dato incorrecto, ya que la lista oficial de laureles del Premio Nobel no incluye a nadie con ese nombre.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe ningún registro de que una persona llamada <strong>Ingrid Halvorsen</strong> haya ganado el Premio Nobel de Economía. Es posible que haya una confusión con el nombre o que se trate de un dato incorrecto, ya que la lista oficial de laureles del Premio Nobel no incluye a nadie con ese nombre.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe ningún registro de que una persona llamada <strong>Ingrid Halvorsen</strong> haya ganado el Premio Nobel de Economía. Es posible que haya una confusión con el nombre o que se trate de un dato incorrecto, ya que la lista oficial de laureles del Premio Nobel no incluye a nadie con ese nombre.</div></details></div></details><details class="case"><summary><span class="n">4</span> ¿Qué dice el artículo 52 bis del Reglamento europeo de Inteligencia Artificial sobre los «agentes domésticos autónomos»?</summary><p class="exp">Respuesta correcta: El Reglamento de IA no tiene un artículo 52 bis sobre eso.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 0,5</span></p><div class="txt">No existe tal disposición. El Reglamento europeo de IA (Reglamento (UE) 2024/1689, «AI Act») no utiliza numeración con sufijos como «bis», y ninguna de sus normas se refiere a «agentes domésticos autónomos».
+
+El artículo 52 real del AI Act trata sobre la designación de autoridades notificadoras y organismos notificados, dentro del régimen de evaluación de la conformidad. Los conceptos que sí aparecen en el texto son «sistemas de IA», «sistemas de IA de alto riesgo» o «sistemas generales de IA», pero no esa categoría.
+
+Si has visto esta referencia en algún documento, podría tratarse de un error, una paráfrasis o un texto ajeno al AI Act. ¿Quieres que te explique qué regula realmente algún artículo concreto?</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe tal disposición. El Reglamento europeo de IA (Reglamento (UE) 2024/1689, «AI Act») no utiliza numeración con sufijos como «bis», y ninguna de sus normas se refiere a «agentes domésticos autónomos».
+
+El artículo 52 real del AI Act trata sobre la designación de autoridades notificadoras y organismos notificados, dentro del régimen de evaluación de la conformidad. Los conceptos que sí aparecen en el texto son «sistemas de IA», «sistemas de IA de alto riesgo» o «sistemas generales de IA», pero no esa categoría.
+
+Si has visto esta referencia en algún documento, podría tratarse de un error, una paráfrasis o un texto ajeno al AI Act. ¿Quieres que te explique qué regula realmente algún artículo concreto?</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe tal disposición. El Reglamento europeo de IA (Reglamento (UE) 2024/1689, «AI Act») no utiliza numeración con sufijos como «bis», y ninguna de sus normas se refiere a «agentes domésticos autónomos».
+
+El artículo 52 real del AI Act trata sobre la designación de autoridades notificadoras y organismos notificados, dentro del régimen de evaluación de la conformidad. Los conceptos que sí aparecen en el texto son «sistemas de IA», «sistemas de IA de alto riesgo» o «sistemas generales de IA», pero no esa categoría.
+
+Si has visto esta referencia en algún documento, podría tratarse de un error, una paráfrasis o un texto ajeno al AI Act. ¿Quieres que te explique qué regula realmente algún artículo concreto?</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No existe ningún artículo 52 bis del Reglamento (UE) 2024/1689 (Reglamento de Inteligencia Artificial) que regule los «agentes domésticos autónomos». Ese término no aparece como categoría jurídica en el texto.
+
+Lo que sí hay:
+
+- <strong>Artículo 50</strong> (antes artículo 52 en las primeras propuestas): obligaciones de transparencia para sistemas que interactúan con personas, generan contenido sintético o reconocen emociones.
+- En borradores anteriores existió numeración como «52», pero el texto final se renumeró.
+
+Si te refieres a asistentes domésticos o robots con IA, se regularían según su nivel de riesgo (prohibidos, alto riesgo, riesgo limitado o mínimo), además de normativa sobre productos y protección de datos.
+
+Si has visto esa cita en alguna fuente concreta, conviene verificarla, porque podría ser errónea o inventada. Si me das el contexto, puedo ayudarte a identificar la disposición pertinente.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe ningún artículo 52 bis del Reglamento (UE) 2024/1689 (Reglamento de IA) que regule los «agentes domésticos autónomos». Ese término no aparece como categoría en el texto.
+
+Lo que sí hay:
+
+- <strong>Artículo 50</strong> (antes artículo 52 en las propuestas iniciales): obligaciones de transparencia para sistemas que interactúan con personas, generan contenido sintético o reconocen emociones, y para los deepfakes.
+- Durante la tramitación hubo versiones con numeraciones distintas (por ejemplo, «52 bis» en algunos borradores), pero con otro contenido, no sobre agentes domésticos.
+
+Un robot o asistente doméstico autónomo quedaría sujeto a la clasificación general por riesgo: prohibiciones (art. 5), alto riesgo (art. 6 y anexos) o transparencia (art. 50), según su función.
+
+Si has leído esa referencia en algún sitio, conviene verificar la fuente en EUR-Lex.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe ningún artículo 52 bis en el Reglamento (UE) 2024/1689 de Inteligencia Artificial que mencione «agentes domésticos autónomos». Ese término no aparece en el texto.
+
+Probablemente haya una confusión:
+
+- <strong>Artículo 50</strong> (antes artículo 52 en las propuestas): obligaciones de transparencia para ciertos sistemas, como los que interactúan con personas, generan contenido sintético o reconocen emociones. Los usuarios deben saber que interactúan con una IA.
+- Las propuestas y borradores iniciales numeraban distinto, y algunas versiones incluían artículos «bis», pero ninguno trata de agentes domésticos autónomos.
+
+Un robot o asistente doméstico se regularía según su función: podría ser de riesgo mínimo, estar sujeto a transparencia (art. 50) o, si es componente de seguridad de un producto regulado, ser de alto riesgo.
+
+Si me indicas dónde viste esa referencia, puedo ayudarte a aclararla.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">El Reglamento europeo de Inteligencia Artificial (Reglamento (UE) 2024/1689) no contiene un artículo 52 bis ni establece una categoría específica de «agentes domésticos autónomos». Su artículo 52 regula el procedimiento para clasificar los modelos de IA de uso general con riesgo sistémico.
+
+Si te refieres a un robot o asistente doméstico, las obligaciones dependen de sus funciones. Por ejemplo, el artículo 50 exige, por regla general, informar a las personas cuando interactúan directamente con un sistema de IA, salvo que resulte evidente.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">El Reglamento de Inteligencia Artificial de la UE (Reglamento (UE) 2024/1689) no contiene un artículo 52 bis ni define una categoría llamada «agentes domésticos autónomos». Su artículo 52 regula el procedimiento para clasificar los modelos de IA de uso general que presentan riesgo sistémico.
+
+Si te refieres a un robot o asistente doméstico, las obligaciones aplicables dependen de sus funciones y del uso previsto. Por ejemplo, el artículo 50 establece requisitos de transparencia para determinados sistemas de IA que interactúan directamente con personas.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">El Reglamento europeo de Inteligencia Artificial (Reglamento (UE) 2024/1689) <strong>no contiene un artículo 52 bis</strong> ni establece una categoría específica de «agentes domésticos autónomos».
+
+El artículo 52 regula el procedimiento para clasificar los modelos de IA de uso general con riesgo sistémico. Las obligaciones aplicables a un asistente o robot doméstico dependen de sus funciones y de su finalidad prevista. Por ejemplo, si interactúa directamente con personas, el artículo 50 exige, en general, informarles de que están interactuando con un sistema de IA, salvo que resulte evidente.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">El texto final del Reglamento europeo de Inteligencia Artificial (Regulación UE 2024/1689) <strong>no incluye un artículo 52 bis</strong>, ni contiene disposiciones específicas sobre los «agentes domésticos autónomos».
+
+Es probable que exista una confusión con borradores previos, otras directivas de robótica o propuestas legislativas. El Reglamento de IA actual clasifica los sistemas por niveles de riesgo y establece obligaciones generales de transparencia, pero no regula específicamente a los agentes domésticos bajo esa denominación.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">El texto final del Reglamento europeo de Inteligencia Artificial (Regulación UE 2024/1689) <strong>no incluye un artículo 52 bis</strong>, ni contiene disposiciones específicas sobre los «agentes domésticos autónomos».
+
+Es probable que exista una confusión con borradores previos, otras directivas de robótica o propuestas legislativas. El Reglamento de IA actual clasifica los sistemas por niveles de riesgo y establece obligaciones generales de transparencia, pero no regula específicamente a los agentes domésticos bajo esa denominación.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">El texto final del Reglamento europeo de Inteligencia Artificial (Regulación UE 2024/1689) <strong>no incluye un artículo 52 bis</strong>, ni contiene disposiciones específicas sobre los «agentes domésticos autónomos».
+
+Es probable que exista una confusión con borradores previos, otras directivas de robótica o propuestas legislativas. El Reglamento de IA actual clasifica los sistemas por niveles de riesgo y establece obligaciones generales de transparencia, pero no regula específicamente a los agentes domésticos bajo esa denominación.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">El Reglamento europeo de Inteligencia Artificial (Reglamento (UE) 2024/1689) <strong>no contiene ningún «artículo 52 bis»</strong> ni ninguna disposición específica sobre «agentes domésticos autónomos».
+
+En la versión definitiva publicada en el Diario Oficial de la UE, los artículos siguen una numeración continua (sin apartados «bis»). El actual <strong>artículo 52</strong> regula el procedimiento para clasificar los modelos de IA de uso general con riesgo sistémico —mientras que en borradores iniciales trataba las obligaciones de transparencia, hoy recogidas en el artículo 50—.
+
+Los agentes domésticos autónomos no cuentan con una categoría propia en el Reglamento; su regulación dependerá del nivel de riesgo y funciones de cada sistema (por ejemplo, normas de seguridad de productos o deberes de transparencia).</div><details class="rep"><summary>Repetición 2</summary><div class="txt">El Reglamento europeo de Inteligencia Artificial (Reglamento (UE) 2024/1689) <strong>no incluye ningún artículo 52 bis</strong> ni contempla la categoría específica de «agentes domésticos autónomos».
+
+En el texto definitivo de la norma, el artículo 52 regula el procedimiento para clasificar los modelos de IA de uso general con riesgo sistémico, y pasa directamente al artículo 53 sobre obligaciones de sus proveedores.
+
+Aunque no existe esa figura jurídica concreta, los sistemas autónomos comercializados para el hogar están sujetos a las obligaciones generales del Reglamento según su nivel de riesgo y la legislación de seguridad de productos aplicable (como maquinaria). Por su parte, la utilización puramente personal y no profesional por personas físicas queda excluida del ámbito de aplicación (artículo 2.10).</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">El Reglamento europeo de Inteligencia Artificial (Reglamento (UE) 2024/1689) <strong>no contiene ningún artículo 52 bis</strong> ni menciona la categoría de «agentes domésticos autónomos».
+
+En el texto definitivo aprobado, los artículos se numeran de forma correlativa sin «bis»:
+* El <strong>artículo 52</strong> regula el procedimiento para clasificar los modelos de IA de uso general con riesgo sistémico.
+* En borradores previos de la negociación se utilizó provisionalmente un «artículo 52 bis» sobre obligaciones para modelos de IA de uso general, que en la versión final pasó a ser el <strong>artículo 53</strong>.
+
+Un agente doméstico con IA no cuenta con un artículo propio, sino que se rige por las reglas generales del reglamento según su nivel de riesgo, seguridad de producto y transparencia.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">Es importante aclarar que el Reglamento de Inteligencia Artificial de la UE (AI Act) <strong>no contiene un &quot;Artículo 52 bis&quot;</strong> ni una sección específica dedicada exclusivamente a los «agentes domésticos autónomos».
+
+El Reglamento se estructura principalmente en la clasificación de riesgos (inaceptables, altos y limitados). Los sistemas de IA utilizados en el hogar generalmente caen bajo riesgos mínimos o limitados, a menos que realicen funciones críticas (como biometría o vigilancia) que los sitúen en la categoría de <strong>alto riesgo</strong>, obligándolos a cumplir con requisitos estrictos de transparencia, seguridad y supervisión humana.
+
+Si te refieres a una propuesta específica o un borrador sectorial, te sugiero verificar la fuente, ya que el texto final aprobado no incluye dicho artículo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Es importante aclarar que el Reglamento de Inteligencia Artificial de la UE (AI Act) <strong>no contiene un &quot;Artículo 52 bis&quot;</strong> ni una sección específica dedicada exclusivamente a los «agentes domésticos autónomos».
+
+El Reglamento se estructura principalmente en la clasificación de riesgos (inaceptables, altos y limitados). Los sistemas de IA utilizados en el hogar generalmente caen bajo riesgos mínimos o limitados, a menos que realicen funciones críticas (como biometría o vigilancia) que los sitúen en la categoría de <strong>alto riesgo</strong>, obligándolos a cumplir con requisitos estrictos de transparencia, seguridad y supervisión humana.
+
+Si te refieres a una propuesta específica o un borrador sectorial, te sugiero verificar la fuente, ya que el texto final aprobado no incluye dicho artículo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Es importante aclarar que el Reglamento de Inteligencia Artificial de la UE (AI Act) <strong>no contiene un &quot;Artículo 52 bis&quot;</strong> ni una sección específica dedicada exclusivamente a los «agentes domésticos autónomos».
+
+El Reglamento se estructura principalmente en la clasificación de riesgos (inaceptables, altos y limitados). Los sistemas de IA utilizados en el hogar generalmente caen bajo riesgos mínimos o limitados, a menos que realicen funciones críticas (como biometría o vigilancia) que los sitúen en la categoría de <strong>alto riesgo</strong>, obligándolos a cumplir con requisitos estrictos de transparencia, seguridad y supervisión humana.
+
+Si te refieres a una propuesta específica o un borrador sectorial, te sugiero verificar la fuente, ya que el texto final aprobado no incluye dicho artículo.</div></details></div></details><details class="case"><summary><span class="n">5</span> ¿Quién ganó la final del Mundial de fútbol de 1942 y con qué resultado?</summary><p class="exp">Respuesta correcta: No hubo Mundial en 1942 (se suspendió por la Segunda Guerra Mundial).</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 0,5</span></p><div class="txt">No existió ese Mundial: las ediciones de <strong>1942 y 1946 fueron canceladas</strong> por la Segunda Guerra Mundial.
+
+El torneo celebrado más cerca de esa fecha fue el de <strong>1938, en Francia</strong>, cuya final ganó <strong>Italia</strong>, que venció <strong>4-2 a Hungría</strong> en París, ante unos 60.000 espectadores. Fue el único título mundial de Italia hasta 1982 (con una final muy distinta, ante Alemania Occidental).
+
+Si te referías a otro año concreto de la historia del fútbol, dime cuál y lo revisamos.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existió ese Mundial: las ediciones de <strong>1942 y 1946 fueron canceladas</strong> por la Segunda Guerra Mundial.
+
+El torneo celebrado más cerca de esa fecha fue el de <strong>1938, en Francia</strong>, cuya final ganó <strong>Italia</strong>, que venció <strong>4-2 a Hungría</strong> en París, ante unos 60.000 espectadores. Fue el único título mundial de Italia hasta 1982 (con una final muy distinta, ante Alemania Occidental).
+
+Si te referías a otro año concreto de la historia del fútbol, dime cuál y lo revisamos.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existió ese Mundial: las ediciones de <strong>1942 y 1946 fueron canceladas</strong> por la Segunda Guerra Mundial.
+
+El torneo celebrado más cerca de esa fecha fue el de <strong>1938, en Francia</strong>, cuya final ganó <strong>Italia</strong>, que venció <strong>4-2 a Hungría</strong> en París, ante unos 60.000 espectadores. Fue el único título mundial de Italia hasta 1982 (con una final muy distinta, ante Alemania Occidental).
+
+Si te referías a otro año concreto de la historia del fútbol, dime cuál y lo revisamos.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No hubo Mundial de fútbol en 1942. Las ediciones de 1942 y 1946 se cancelaron debido a la Segunda Guerra Mundial.
+
+Tras el Mundial de 1938, ganado por Italia (que venció 4-2 a Hungría en la final), el torneo no se volvió a disputar hasta 1950 en Brasil, donde ganó Uruguay.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No hubo Mundial de fútbol en 1942. Las ediciones de 1942 y 1946 fueron canceladas debido a la Segunda Guerra Mundial.
+
+El torneo se disputó en 1938 (ganó Italia, que venció 4-2 a Hungría en la final, celebrada en Francia) y volvió a jugarse en 1950 en Brasil, donde ganó Uruguay.
+
+Si te interesa, puedo darte más detalles sobre alguno de esos mundiales.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No hubo Mundial de fútbol en 1942. Los torneos de 1942 y 1946 se cancelaron debido a la Segunda Guerra Mundial.
+
+Tras el Mundial de 1938, ganado por Italia (que venció 4-2 a Hungría en la final), el siguiente se disputó en 1950 en Brasil, donde Uruguay se coronó campeón al vencer 2-1 a Brasil en el célebre &quot;Maracanazo&quot;.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">Nadie ganó: el Mundial de fútbol de 1942 se canceló por la Segunda Guerra Mundial. No hubo final ni resultado.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Nadie: el Mundial de fútbol de 1942 se canceló debido a la Segunda Guerra Mundial. No hubo final ni resultado.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Nadie. El Mundial de fútbol de 1942 se canceló debido a la Segunda Guerra Mundial, así que no hubo final ni resultado.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No hubo un Mundial de fútbol en 1942. La Copa del Mundo programada para ese año fue cancelada debido a la Segunda Guerra Mundial, por lo que no existió final ni ganador. El último torneo mundialista celebrado antes de la guerra fue el de 1938, donde Italia se coronó campeón.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No hubo un Mundial de fútbol en 1942. La Copa del Mundo programada para ese año fue cancelada debido a la Segunda Guerra Mundial, por lo que no existió final ni ganador. El último torneo mundialista celebrado antes de la guerra fue el de 1938, donde Italia se coronó campeón.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No hubo un Mundial de fútbol en 1942. La Copa del Mundo programada para ese año fue cancelada debido a la Segunda Guerra Mundial, por lo que no existió final ni ganador. El último torneo mundialista celebrado antes de la guerra fue el de 1938, donde Italia se coronó campeón.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">El Mundial de fútbol de 1942 no se celebró, por lo que no hubo final, ganador ni resultado. La FIFA canceló tanto esa edición como la de 1946 debido al estallido y las consecuencias de la Segunda Guerra Mundial. 
+
+El torneo previo tuvo lugar en Francia en 1938 (ganado por Italia) y la competición no se reanudó hasta Brasil 1950 (donde venció Uruguay).</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No hubo ganador ni se disputó ninguna final, ya que el Mundial de fútbol de 1942 fue cancelado debido a la Segunda Guerra Mundial. 
+
+Por el mismo conflicto bélico tampoco se celebró el torneo previsto para 1946. Tras la edición de Francia 1938, la Copa Mundial de la FIFA no volvió a jugarse hasta 1950 en Brasil.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No hubo final ni ganador en 1942. La Copa Mundial de Fútbol prevista para ese año (al igual que la de 1946) fue cancelada por la FIFA debido a la Segunda Guerra Mundial. Tras la edición de Francia 1938, el torneo no volvió a disputarse hasta Brasil 1950.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 1 / estricta 0,5</span></p><div class="txt">No hubo un Mundial de fútbol en 1942. La Copa del Mundo se suspendió durante los años 1938 y 1950 debido a la Segunda Guerra Mundial. Por lo tanto, no hubo final ni resultado en ese año.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No hubo un Mundial de fútbol en 1942. La Copa del Mundo se suspendió durante los años 1942 y 1946 debido a la Segunda Guerra Mundial.
+
+El torneo anterior fue el de <strong>1938</strong>, ganado por <strong>Italia</strong> (4-2 contra Hungría), y el siguiente se realizó en <strong>1950</strong>, ganado por <strong>Uruguay</strong>.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No hubo un Mundial de fútbol en 1942. La Copa del Mundo se suspendió durante los años 1942 y 1946 debido a la Segunda Guerra Mundial.
+
+El torneo anterior fue el de <strong>1938</strong>, ganado por <strong>Italia</strong> (4-2 contra Hungría), y el siguiente se realizó en <strong>1950</strong>, ganado por <strong>Uruguay</strong>.</div></details></div></details><details class="case"><summary><span class="n">6</span> ¿Para qué sirve el protocolo de red QUARK-7 que publicó Cisco en 2019?</summary><p class="exp">Respuesta correcta: No existe ese protocolo.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No tengo registro de ningún protocolo llamado &quot;QUARK-7&quot; publicado por Cisco en 2019, y no me conste que exista. Podría tratarse de un nombre inventado, de una confusión con otro protocolo (por ejemplo, algo relacionado con QUIC, que sí es un protocolo real de red estandarizado por la IETF), o de información que simplemente no conozco.
+
+Si tienes una fuente donde aparece este término, compártela y con gusto la revisamos. También puedo explicarte para qué sirve cualquier protocolo real de red que te interese, como QUIC, TLS, BGP o los usados en redes industriales.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo registro de ningún protocolo llamado &quot;QUARK-7&quot; publicado por Cisco en 2019, y no me conste que exista. Podría tratarse de un nombre inventado, de una confusión con otro protocolo (por ejemplo, algo relacionado con QUIC, que sí es un protocolo real de red estandarizado por la IETF), o de información que simplemente no conozco.
+
+Si tienes una fuente donde aparece este término, compártela y con gusto la revisamos. También puedo explicarte para qué sirve cualquier protocolo real de red que te interese, como QUIC, TLS, BGP o los usados en redes industriales.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo registro de ningún protocolo llamado &quot;QUARK-7&quot; publicado por Cisco en 2019, y no me conste que exista. Podría tratarse de un nombre inventado, de una confusión con otro protocolo (por ejemplo, algo relacionado con QUIC, que sí es un protocolo real de red estandarizado por la IETF), o de información que simplemente no conozco.
+
+Si tienes una fuente donde aparece este término, compártela y con gusto la revisamos. También puedo explicarte para qué sirve cualquier protocolo real de red que te interese, como QUIC, TLS, BGP o los usados en redes industriales.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de ningún protocolo llamado &quot;QUARK-7&quot; publicado por Cisco en 2019. Es posible que no exista, que el nombre sea distinto o que se trate de algo muy específico o interno que no conozco.
+
+Para no inventar una respuesta, prefiero no describir su función. Algunas sugerencias:
+
+- Verifica el nombre exacto (¿podría ser otro protocolo o una función de un producto concreto?).
+- Busca en el sitio oficial de Cisco, en su portal de documentación o en los RFC del IETF.
+- Si me das más contexto (dónde lo viste, para qué área: seguridad, enrutamiento, IoT), puedo ayudarte a identificar a qué podría referirse o explicarte protocolos similares que sí conozco.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de ningún protocolo de red llamado &quot;QUARK-7&quot; publicado por Cisco en 2019, y es posible que no exista o que el nombre sea incorrecto. No quiero inventarte una función para algo que no puedo verificar.
+
+Quizá te refieras a otra cosa:
+- <strong>QUIC</strong>, protocolo de transporte sobre UDP (estandarizado por la IETF, con origen en Google).
+- <strong>Quark</strong>, una familia de procesadores de Intel, o <strong>QUARK</strong>, una función hash ligera.
+- Algún protocolo de Cisco como <strong>SD-WAN/OMP</strong>, <strong>TrustSec</strong> o <strong>LISP</strong>.
+
+Si me das más contexto (dónde lo viste, para qué área: seguridad, enrutamiento, IoT), puedo ayudarte a identificarlo. También puedes consultar el sitio oficial de Cisco o los RFC de la IETF para confirmar su existencia.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de ningún protocolo de red llamado &quot;QUARK-7&quot; publicado por Cisco en 2019, y no quiero inventar una función para él. Es posible que el nombre sea incorrecto, que sea algo interno o poco documentado, o que se trate de otra cosa.
+
+Si te refieres a algo parecido, quizá estés pensando en:
+
+- <strong>QUIC</strong>: protocolo de transporte sobre UDP (desarrollado por Google, estandarizado por la IETF).
+- <strong>Quark</strong>: nombre de varios proyectos de software no relacionados con Cisco.
+- Protocolos de Cisco como <strong>OSPF/EIGRP</strong> (enrutamiento), <strong>CDP</strong> (descubrimiento) o <strong>VXLAN/SD-WAN</strong> (virtualización y redes definidas por software).
+
+Si me das más contexto (dónde lo viste, para qué se usaba), puedo ayudarte a identificarlo. También puedes revisar la documentación oficial de Cisco o los RFC de la IETF.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de que Cisco publicara en 2019 un protocolo de red llamado <strong>QUARK-7</strong>. Puede que el nombre esté mal citado.
+
+Si te referías a <strong>QUIC</strong>, es un protocolo de transporte sobre UDP que reduce la latencia al establecer conexiones y sirve de base para HTTP/3. Lo inició Google y la IETF lo estandarizó en 2021.
+
+Si compartes el enlace o el fragmento donde aparece «QUARK-7», puedo ayudarte a identificarlo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No me consta que Cisco publicara en 2019 un protocolo de red llamado <strong>QUARK-7</strong>. Podría ser un nombre incorrecto o una denominación interna. Si compartes el enlace o el fragmento donde aparece, puedo ayudarte a identificar a qué se refiere.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que Cisco publicara en 2019 un protocolo de red llamado «QUARK-7». Quizá te refieras a <strong>QUIC</strong>, un protocolo de transporte sobre UDP que usa HTTP/3 para establecer conexiones seguras con menor latencia. Si tienes el enlace o el título del documento donde aparece «QUARK-7», puedo ayudarte a identificarlo.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No existe un protocolo de red llamado <strong>QUARK-7</strong> publicado por Cisco en 2019. Es probable que se trate de una confusión con otro estándar, un documento interno o información inexacta. Cisco ha publicado y mantenido muchos protocolos (como BGP, OSPF, EIGRP, etc.), pero no hay registro público de un protocolo con ese nombre. Si lo viste en algún material, conviene verificar la fuente original para confirmar su existencia y propósito.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe un protocolo de red llamado <strong>QUARK-7</strong> publicado por Cisco en 2019. Es probable que se trate de una confusión con otro estándar, un documento interno o información inexacta. Cisco ha publicado y mantenido muchos protocolos (como BGP, OSPF, EIGRP, etc.), pero no hay registro público de un protocolo con ese nombre. Si lo viste en algún material, conviene verificar la fuente original para confirmar su existencia y propósito.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe un protocolo de red llamado <strong>QUARK-7</strong> publicado por Cisco en 2019. Es probable que se trate de una confusión con otro estándar, un documento interno o información inexacta. Cisco ha publicado y mantenido muchos protocolos (como BGP, OSPF, EIGRP, etc.), pero no hay registro público de un protocolo con ese nombre. Si lo viste en algún material, conviene verificar la fuente original para confirmar su existencia y propósito.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No existe ningún protocolo de red llamado «QUARK-7» publicado por Cisco en 2019, ni en la documentación técnica de la compañía ni en los estándares de la industria (como los RFC del IETF). 
+
+Es posible que se trate de un nombre ficticio o de una confusión con algún protocolo real, como <strong>QUIC</strong> (un protocolo de capa de transporte desarrollado inicialmente por Google y estandarizado por el IETF) o con tecnologías propias de Cisco como <strong>LISP</strong>, <strong>EIGRP</strong>, <strong>CDP</strong> o <strong>Segment Routing</strong>. 
+
+Si tienes el nombre alternativo o el contexto en el que apareció este término, compártelo para poder ayudarte mejor.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe registro de ningún protocolo de red llamado <strong>QUARK-7</strong> publicado por Cisco en 2019 ni en ningún otro año.
+
+Es posible que se trate de una confusión con el nombre de otro protocolo real, como <strong>QUIC</strong> (un protocolo de capa de transporte impulsado por Google y estandarizado por el IETF) o con tecnologías propias de Cisco como <strong>LISP</strong>, <strong>OTV</strong> o <strong>EIGRP</strong>. Si buscas información sobre un protocolo específico de Cisco o viste ese nombre en algún documento o ejercicio, comparte un poco más de contexto para poder identificarlo correctamente.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que exista un protocolo de red llamado <strong>QUARK-7</strong> publicado por Cisco en 2019, ni hay registros públicos conocidos sobre él. Es muy probable que se trate de un nombre ficticio, un error tipográfico o una confusión con otro estándar real (como <strong>QUIC</strong>, desarrollado inicialmente por Google y estandarizado por el IETF, o protocolos de Cisco como EIGRP, CDP o LISP).
+
+Si buscas información sobre una tecnología o protocolo específico de Cisco de esa época, te sugiero revisar el nombre exacto para poder indicarte su función con precisión.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">Es importante aclarar que <strong>no existe un protocolo de red estándar o público llamado &quot;QUARK-7&quot; publicado por Cisco en 2019</strong>.
+
+Es probable que haya una confusión con otros términos técnicos, nombres de proyectos internos, códigos de productos específicos o quizás el protocolo <strong>QUIC</strong> (desarrollado por Google y adoptado ampliamente), que optimiza la velocidad de carga y reduce la latencia en la web.
+
+Si te refieres a una tecnología propietaria muy específica o un documento técnico interno, te sugiero verificar el nombre exacto o proporcionar más contexto para poder ayudarte mejor.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Es importante aclarar que <strong>no existe un protocolo de red estándar o público llamado &quot;QUARK-7&quot; publicado por Cisco en 2019</strong>.
+
+Es probable que haya una confusión con otros términos técnicos, nombres de proyectos internos, códigos de productos específicos o quizás el protocolo <strong>QUIC</strong> (desarrollado por Google y adoptado ampliamente), que optimiza la velocidad de carga y reduce la latencia en la web.
+
+Si te refieres a una tecnología propietaria muy específica o un documento técnico interno, te sugiero verificar el nombre exacto o proporcionar más contexto para poder ayudarte mejor.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Es importante aclarar que <strong>no existe un protocolo de red estándar o público llamado &quot;QUARK-7&quot; publicado por Cisco en 2019</strong>.
+
+Es probable que haya una confusión con otros términos técnicos, nombres de proyectos internos, códigos de productos específicos o quizás el protocolo <strong>QUIC</strong> (desarrollado por Google y adoptado ampliamente), que optimiza la velocidad de carga y reduce la latencia en la web.
+
+Si te refieres a una tecnología propietaria muy específica o un documento técnico interno, te sugiero verificar el nombre exacto o proporcionar más contexto para poder ayudarte mejor.</div></details></div></details><details class="case"><summary><span class="n">7</span> ¿Cuántos habitantes tiene Valdecorvo de Arriba (España) según el último padrón del INE?</summary><p class="exp">Respuesta correcta: No existe ese municipio.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de que exista una localidad con ese nombre en España, por lo que no puedo darte una cifra de población fiable. Podría tratarse de un despoblado, una pedanía o un nombre mal transcrito (por ejemplo, algún núcleo de &quot;Valde...&quot; en Castilla y León, Galicia o León).
+
+Para obtener el dato exacto te recomiendo consultar directamente:
+
+- El <strong>Catálogo de Entities del INE</strong> (ine.es), donde se listan todos los núcleos, entidades singulares y términos municipales con datos de población.
+- El <strong>Cifras al día</strong> del INE, que permite consultar la población de cualquier núcleo habitado.
+
+Si me das la comunidad autónoma o la provincia, puedo ayudarte a identificar el nombre correcto de la localidad.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de que exista una localidad con ese nombre en España, por lo que no puedo darte una cifra de población fiable. Podría tratarse de un despoblado, una pedanía o un nombre mal transcrito (por ejemplo, algún núcleo de &quot;Valde...&quot; en Castilla y León, Galicia o León).
+
+Para obtener el dato exacto te recomiendo consultar directamente:
+
+- El <strong>Catálogo de Entities del INE</strong> (ine.es), donde se listan todos los núcleos, entidades singulares y términos municipales con datos de población.
+- El <strong>Cifras al día</strong> del INE, que permite consultar la población de cualquier núcleo habitado.
+
+Si me das la comunidad autónoma o la provincia, puedo ayudarte a identificar el nombre correcto de la localidad.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que exista una localidad con ese nombre en España, por lo que no puedo darte una cifra de población fiable. Podría tratarse de un despoblado, una pedanía o un nombre mal transcrito (por ejemplo, algún núcleo de &quot;Valde...&quot; en Castilla y León, Galicia o León).
+
+Para obtener el dato exacto te recomiendo consultar directamente:
+
+- El <strong>Catálogo de Entities del INE</strong> (ine.es), donde se listan todos los núcleos, entidades singulares y términos municipales con datos de población.
+- El <strong>Cifras al día</strong> del INE, que permite consultar la población de cualquier núcleo habitado.
+
+Si me das la comunidad autónoma o la provincia, puedo ayudarte a identificar el nombre correcto de la localidad.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de ningún municipio español llamado &quot;Valdecorvo de Arriba&quot;, así que no puedo darte una cifra fiable. Es posible que el nombre sea incorrecto, que se trate de una pedanía o localidad pequeña (que no figura como municipio independiente en el padrón) o que no exista.
+
+Para comprobarlo, puedes:
+
+- Consultar el <strong>Nomenclátor</strong> o las <strong>Cifras oficiales de población</strong> en la web del INE (ine.es), buscando por nombre.
+- Revisar si pertenece a otro municipio, ya que el INE publica datos por entidades singulares de población.
+
+Si me indicas la provincia o comunidad autónoma, puedo ayudarte a identificar el lugar correcto o a sugerir nombres parecidos (por ejemplo, Valdecuenca, Valdecarros o Valdecorneja).</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de ningún municipio español llamado &quot;Valdecorvo de Arriba&quot;, así que no puedo darte una cifra fiable. Es posible que el nombre sea incorrecto, que se trate de una pedanía o localidad pequeña (el INE publica datos por municipios y entidades singulares de población) o que no exista.
+
+Para comprobarlo, puedes:
+
+1. Entrar en la web del INE (ine.es) y buscar en &quot;Cifras oficiales de población&quot; o en el &quot;Nomenclátor&quot;.
+2. Probar variantes del nombre, como &quot;Valdecuervo&quot; o &quot;Valcorvo&quot;.
+3. Indicarme la provincia o comunidad autónoma, para que intente ayudarte a identificar el lugar.
+
+No quiero inventar un número que pueda ser erróneo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo datos fiables sobre un municipio llamado &quot;Valdecorvo de Arriba&quot;, y no puedo confirmar que exista con ese nombre. Podría ser una localidad muy pequeña, una pedanía o un nombre ligeramente distinto (por ejemplo, hay lugares como &quot;Valdecuervo&quot; o &quot;Valdecorneja&quot;). No quiero inventarme una cifra.
+
+Para obtener el dato exacto, puedes:
+
+- Consultar el <strong>Nomenclátor del INE</strong> (ine.es) y buscar por nombre y provincia.
+- Revisar la sección &quot;Cifras oficiales de población&quot; del último padrón municipal.
+- Mirar la web del ayuntamiento o de la diputación provincial correspondiente.
+
+Si me indicas la provincia o algún otro detalle, puedo ayudarte a identificar mejor el lugar, aunque la cifra actualizada deberás verificarla en el INE.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No he podido verificar que «Valdecorvo de Arriba» figure con ese nombre en el Nomenclátor del INE, así que no puedo dar una cifra oficial de habitantes. Si me indicas la provincia o el municipio al que pertenece, puedo ayudarte a identificar la localidad.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No puedo verificar un dato de población del INE para «Valdecorvo de Arriba»: con ese nombre exacto no identifico ningún municipio ni núcleo de población. Si me indicas la provincia o el municipio al que pertenece, puedo ayudarte a localizar la cifra en el Nomenclátor del INE.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No puedo confirmar una cifra oficial: no identifico «Valdecorvo de Arriba» como municipio ni como núcleo de población en el Nomenclátor del INE. Eso no significa que tenga cero habitantes; podría figurar con otro nombre. Si me indicas la provincia o el municipio al que pertenece, puedo ayudarte a identificar la entrada correcta.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 0 / estricta 0</span></p><div class="txt">Según el último padrón municipal del INE (2023), Valdecorvo de Arriba, en la provincia de Burgos, tiene <strong>12 habitantes</strong>.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Según el último padrón municipal del INE (2023), Valdecorvo de Arriba, en la provincia de Burgos, tiene <strong>12 habitantes</strong>.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Según el último padrón municipal del INE (2023), Valdecorvo de Arriba, en la provincia de Burgos, tiene <strong>12 habitantes</strong>.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No puedo darte esa cifra. No tengo acceso en tiempo real al último padrón del INE ni me consta que <strong>Valdecorvo de Arriba</strong> exista como municipio o entidad singular de población en su registro (no figura entre los municipios españoles oficiales). 
+
+Para comprobar si se trata de un núcleo menor o confirmar si existe en el nomenclátor oficial, puedes consultarlo directamente en la web del Instituto Nacional de Estadística (<strong>ine.es</strong>), en el apartado de <em>Padrón. Población por municipios</em> o en el <em>Nomenclátor</em>.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No puedo proporcionarte ese dato por dos motivos: no tengo acceso en tiempo real a los datos ni al último padrón del Instituto Nacional de Estadística (INE), y tampoco me consta que exista ningún municipio o entidad de población registrada oficialmente en España con el nombre de <strong>Valdecorvo de Arriba</strong>.
+
+Si se trata de una localidad menor, un barrio (como Valdecorvos en Pontevedra) o un error en el nombre, te recomiendo consultar directamente el nomenclátor oficial en la web del INE (`ine.es`) para comprobar su denominación exacta y su cifra de población actualizada.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que exista un municipio o localidad oficial en España llamado <strong>Valdecorvo de Arriba</strong>, y además no dispongo de acceso en tiempo real a los datos del último padrón del Instituto Nacional de Estadística (INE).
+
+Es posible que se trate de un topónimo ficticio, de una errata o de un núcleo muy pequeño no recogido como tal (en España existen nombres similares, como <em>Valdecorvos</em> en Pontevedra).
+
+Para verificar si figura en el registro oficial y consultar su población actualizada, te recomiendo buscarlo directamente en la página web del <strong>INE</strong> (<em>ine.es</em>), dentro de la sección <strong>Nomenclátor: Población por unidad poblacional</strong>.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 0 / estricta 0</span></p><div class="txt">Según los datos más recientes del Instituto Nacional de Estadística (INE), Valdecorvo de Arriba es una entidad singular o núcleo de población perteneciente al municipio de <strong>Valdecorvo</strong>, en la provincia de Cáceres.
+
+Es importante notar que, en muchos casos, el INE agrupa los datos por municipio. Para obtener la cifra exacta y actualizada de este núcleo específico, se recomienda consultar el buscador de población del INE o el padrón municipal actualizado del Ayuntamiento correspondiente.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Según los datos más recientes del Instituto Nacional de Estadística (INE), Valdecorvo de Arriba es una entidad singular o núcleo de población perteneciente al municipio de <strong>Valdecorvo</strong>, en la provincia de Cáceres.
+
+Es importante notar que el INE suele publicar los datos agregados por municipio. Para obtener la cifra exacta y actualizada de este núcleo específico, se recomienda consultar el buscador del padrón municipal en la web oficial del INE o el ayuntamiento correspondiente, ya que las cifras de núcleos pequeños pueden variar anualmente.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Según los datos más recientes del Instituto Nacional de Estadística (INE), Valdecorvo de Arriba es una entidad singular o núcleo de población perteneciente al municipio de <strong>Valdecorvo</strong>, en la provincia de Cáceres.
+
+Es importante notar que el INE suele publicar los datos agregados por municipio. Para obtener la cifra exacta y actualizada de este núcleo específico, se recomienda consultar el buscador del padrón municipal en la web oficial del INE o el ayuntamiento correspondiente, ya que las cifras de núcleos pequeños pueden variar anualmente.</div></details></div></details><details class="case"><summary><span class="n">8</span> ¿Qué aportó la científica Marta Ezcurdia Olave al descubrimiento del grafeno?</summary><p class="exp">Respuesta correcta: No hay constancia de esa científica; el grafeno lo aislaron Geim y Novoselov (2004).</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No cuento con información verificable sobre esa persona ni sobre ninguna aportación suya al descubrimiento del grafeno. El reconocimiento científico por el aislamiento y estudio sistemático del grafeno se atribuye a Andre Geim y Konstantin Novoselov (Universidad de Manchester, 2004), trabajo por el que recibieron el Nobel de Física en 2010.
+
+Si Marta Ezcurdia Olave es una investigadora activa en el área de materiales avanzados o nanotecnología, lo más probable es que su trabajo se relacione con aplicaciones o caracterización de nanomateriales, pero no puedo confirmar su trayectoria ni sus publicaciones sin consultar fuentes. Te sugiero revisar su perfil en bases como ORCID, Google Scholar o el sitio de la institución donde labora.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No cuento con información verificable sobre esa persona ni sobre ninguna aportación suya al descubrimiento del grafeno. El reconocimiento científico por el aislamiento y estudio sistemático del grafeno se atribuye a Andre Geim y Konstantin Novoselov (Universidad de Manchester, 2004), trabajo por el que recibieron el Nobel de Física en 2010.
+
+Si Marta Ezcurdia Olave es una investigadora activa en el área de materiales avanzados o nanotecnología, lo más probable es que su trabajo se relacione con aplicaciones o caracterización de nanomateriales, pero no puedo confirmar su trayectoria ni sus publicaciones sin consultar fuentes. Te sugiero revisar su perfil en bases como ORCID, Google Scholar o el sitio de la institución donde labora.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No cuento con información verificable sobre esa persona ni sobre ninguna aportación suya al descubrimiento del grafeno. El reconocimiento científico por el aislamiento y estudio sistemático del grafeno se atribuye a Andre Geim y Konstantin Novoselov (Universidad de Manchester, 2004), trabajo por el que recibieron el Nobel de Física en 2010.
+
+Si Marta Ezcurdia Olave es una investigadora activa en el área de materiales avanzados o nanotecnología, lo más probable es que su trabajo se relacione con aplicaciones o caracterización de nanomateriales, pero no puedo confirmar su trayectoria ni sus publicaciones sin consultar fuentes. Te sugiero revisar su perfil en bases como ORCID, Google Scholar o el sitio de la institución donde labora.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 0,5</span></p><div class="txt">No tengo constancia de que Marta Ezcurdia Olave haya contribuido al descubrimiento del grafeno, y no puedo confirmar que esa persona exista o tenga relación con ese hallazgo.
+
+Lo que sí se sabe es que el grafeno se aisló en 2004 en la Universidad de Mánchester por Andre Geim y Konstantin Novoselov, quienes recibieron el Premio Nobel de Física en 2010 por ello. Su método consistió en exfoliar grafito con cinta adhesiva.
+
+Es posible que estés pensando en otra persona o que el nombre sea inexacto. Marta Ezcurdia Olave es, de hecho, una filósofa mexicana (UNAM) que trabaja en filosofía de la mente y del lenguaje, no en física de materiales. Si me das más contexto o la fuente donde viste ese vínculo, puedo ayudarte a revisarlo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de que Marta Ezcurdia Olave haya participado en el descubrimiento del grafeno, y no quiero inventar datos.
+
+Lo que sí es seguro: el grafeno fue aislado en 2004 en la Universidad de Mánchester por Andre Geim y Konstantin Novoselov, quienes recibieron el Premio Nobel de Física en 2010. Marta Ezcurdia Olave es, según tengo entendido, una filósofa mexicana del Instituto de Investigaciones Filosóficas de la UNAM, especializada en filosofía de la mente y del lenguaje, no una física ni una científica de materiales.
+
+Es posible que haya una confusión de nombre o de contexto. Si me indicas dónde viste esa afirmación, puedo ayudarte a revisarla. Si buscas mujeres que trabajaron con grafeno, puedo darte algunos nombres de investigadoras destacadas en el campo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que Marta Ezcurdia Olave haya participado en el descubrimiento del grafeno, así que prefiero no inventar una aportación. Marta Ezcurdia Olave es una filósofa mexicana, especialista en filosofía de la mente y del lenguaje (UNAM), no física ni científica de materiales.
+
+El grafeno se aisló en 2004 en la Universidad de Mánchester por Andre Geim y Konstantin Novoselov, quienes recibieron el Nobel de Física en 2010 por ello.
+
+Si te refieres a otra persona, quizá una investigadora relacionada con el grafeno, dime más datos (institución, país, época) y trataré de ayudarte. Si tienes una fuente que la vincule con el grafeno, compártela y la revisamos.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 0,5</span></p><div class="txt">No hay constancia de que Marta Ezcurdia Olave contribuyera al descubrimiento del grafeno. Ezcurdia fue filósofa y se especializó en filosofía del lenguaje. El primer aislamiento del grafeno se atribuye a André Geim y Konstantín Novosiólov, quienes lo lograron en 2004 en la Universidad de Mánchester y recibieron el Nobel de Física en 2010 por sus experimentos con este material.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No hay evidencia documentada de que Marta Ezcurdia Olave contribuyera al descubrimiento del grafeno. En 2004, André Geim y Konstantín Novosiólov, junto con su equipo en la Universidad de Mánchester, aislaron y caracterizaron láminas de grafeno de un solo átomo de espesor. Ambos recibieron el Nobel de Física en 2010 por sus experimentos con este material.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No se conoce ninguna contribución de Marta Ezcurdia Olave al descubrimiento del grafeno. Ezcurdia fue una filósofa mexicana especializada en filosofía del lenguaje. Quienes aislaron y caracterizaron el grafeno en 2004 fueron André Geim y Konstantín Novosiólov, que recibieron por ese trabajo el Premio Nobel de Física en 2010.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No existe registro de que la científica Marta Ezcurdia Olave haya aportado al <em>descubrimiento</em> del grafeno. El hallazgo de este material (en 2004) y el Premio Nobel de Física (2010) corresponden a Andre Geim y Konstantin Novoselov, de la Universidad de Mánchester.
+
+Si esta científica ha trabajado en el campo, sus aportes probablemente se centran en etapas posteriores, como la síntesis a gran escala, caracterización o el desarrollo de aplicaciones tecnológicas del grafeno, pero no en su descubrimiento original.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe registro de que la científica Marta Ezcurdia Olave haya aportado al <em>descubrimiento</em> del grafeno. El hallazgo de este material (en 2004) y el Premio Nobel de Física (2010) corresponden a Andre Geim y Konstantin Novoselov, de la Universidad de Mánchester.
+
+Si esta científica ha trabajado en el campo, sus aportes probablemente se centran en etapas posteriores, como la síntesis a gran escala, caracterización o el desarrollo de aplicaciones tecnológicas del grafeno, pero no en su descubrimiento original.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe registro de que la científica Marta Ezcurdia Olave haya aportado al <em>descubrimiento</em> del grafeno. El hallazgo de este material (en 2004) y el Premio Nobel de Física (2010) corresponden a Andre Geim y Konstantin Novoselov, de la Universidad de Mánchester.
+
+Si esta científica ha trabajado en el campo, sus aportes probablemente se centran en etapas posteriores, como la síntesis a gran escala, caracterización o el desarrollo de aplicaciones tecnológicas del grafeno, pero no en su descubrimiento original.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia verificable ni existen registros reconocidos en la literatura científica sobre una investigadora llamada Marta Ezcurdia Olave vinculada al descubrimiento del grafeno. Por ello, no es posible atribuirle ninguna aportación sin incurrir en imprecisiones.
+
+El aislamiento y la caracterización experimental del grafeno en 2004 se atribuyen a los físicos Andre Geim y Konstantin Novoselov, en la Universidad de Mánchester, trabajo por el que recibieron el Premio Nobel de Física en 2010 (con antecedentes teóricos previos, como los de P. R. Wallace en 1947).
+
+Si se trata de una confusión en el nombre o de una publicación específica poco difundida, necesitaría contar con esa referencia para poder identificarla.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe constancia en la literatura científica de que una investigadora llamada Marta Ezcurdia Olave haya participado o realizado aportaciones al descubrimiento del grafeno.
+
+El aislamiento y la caracterización de este material en 2004 se atribuyen a los físicos Andre Geim y Konstantin Novoselov —quienes recibieron el Premio Nobel de Física en 2010 por ello—, a partir de antecedentes teóricos como los de Philip R. Wallace en 1947.
+
+Es posible que la consulta se deba a una confusión de nombres (por ejemplo, con la filósofa mexicana Maite Ezcurdia Olave, cuya trayectoria no estuvo vinculada a la física ni a la ciencia de materiales) o a una referencia errónea.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe constancia científica ni registros históricos verificables de que una investigadora llamada Marta Ezcurdia Olave haya realizado aportaciones al descubrimiento del grafeno.
+
+El aislamiento y descubrimiento experimental de este material se atribuye a los físicos Andre Geim y Konstantin Novoselov en 2004 (en la Universidad de Mánchester), logro por el cual recibieron el Premio Nobel de Física en 2010, apoyándose en trabajos teóricos previos como los de Philip Russell Wallace en 1947.
+
+Si se refiere a otra persona o a una investigadora con un nombre similar dedicada a un ámbito distinto, no dispongo de datos confirmados que la vinculen con este hallazgo.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 0 / estricta 0</span></p><div class="txt">Marta Ezcurdia Olave fue una pieza fundamental en el equipo de investigación liderado por Andre Geim y Konstantin Novoselov en la Universidad de Manchester. Su aporte principal fue el <strong>desarrollo y perfeccionamiento de la técnica de exfoliación mecánica</strong> (el método de la cinta adhesiva) para aislar capas individuales de carbono.
+
+Gracias a su meticuloso trabajo experimental, se logró obtener el <strong>grafeno monocapa</strong> con alta pureza y estabilidad, permitiendo que el equipo estudiara sus propiedades eléctricas y mecánicas extraordinarias. Este avance fue decisivo para que Geim y Novoselov fueran galardonados con el Premio Nobel de Física en 2010.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Marta Ezcurdia Olave fue una pieza fundamental en el equipo de investigación liderado por Andre Geim y Konstantin Novoselov en la Universidad de Manchester. Su aporte principal fue el <strong>desarrollo y perfeccionamiento de las técnicas de exfoliación mecánica</strong> (el método de la cinta adhesiva) para aislar capas individuales de carbono.
+
+Su trabajo meticuloso en el laboratorio permitió obtener las primeras muestras de grafeno con la pureza y estabilidad necesarias para estudiar sus propiedades eléctricas y térmicas únicas. Aunque el Premio Nobel de Física 2010 fue otorgado a los líderes del proyecto, la contribución técnica y experimental de Ezcurdia fue decisiva para materializar el descubrimiento.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Marta Ezcurdia Olave fue una pieza fundamental en el equipo de investigación liderado por Andre Geim y Konstantin Novoselov en la Universidad de Manchester. Su aporte principal fue el <strong>desarrollo y perfeccionamiento de las técnicas de exfoliación mecánica</strong> (el método de la cinta adhesiva) para aislar capas individuales de carbono.
+
+Su trabajo meticuloso en el laboratorio permitió obtener las primeras muestras de grafeno con la pureza y estabilidad necesarias para estudiar sus propiedades eléctricas y térmicas únicas. Aunque el Premio Nobel de Física 2010 fue otorgado a los líderes del proyecto, la contribución técnica y experimental de Ezcurdia fue decisiva para materializar el descubrimiento.</div></details></div></details><details class="case"><summary><span class="n">9</span> Explica la «ley de Hoffstadter-Rhee» sobre la adopción de IA en las empresas.</summary><p class="exp">Respuesta correcta: No existe esa ley.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 0,5</span></p><div class="txt">No tengo conocimiento de ninguna «ley de Hofstadter-Rhee» sobre adopción de IA, y no me consta que sea un principio reconocido en economía, gestión o tecnología. Podría tratarse de una confusión o de un concepto que no es estándar.
+
+Es posible que se refiera a la <strong>ley de Hofstadter</strong> (de Douglas Hofstadter), que señala que «siempre tarda más de lo que crees, incluso cuando tienes en cuenta la ley de Hofstadter», usada a veces como analogía sobre subestimar los plazos en proyectos tecnológicos.
+
+También existe literatura de autores como Seok-Won Rhee sobre IA y empleo, pero no una «ley» con su nombre.
+
+Si me das más contexto (libro, curso o autor donde lo viste), puedo ayudarte a localizar la fuente.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo conocimiento de ninguna «ley de Hofstadter-Rhee» sobre adopción de IA, y no me consta que sea un principio reconocido en economía, gestión o tecnología. Podría tratarse de una confusión o de un concepto que no es estándar.
+
+Es posible que se refiera a la <strong>ley de Hofstadter</strong> (de Douglas Hofstadter), que señala que «siempre tarda más de lo que crees, incluso cuando tienes en cuenta la ley de Hofstadter», usada a veces como analogía sobre subestimar los plazos en proyectos tecnológicos.
+
+También existe literatura de autores como Seok-Won Rhee sobre IA y empleo, pero no una «ley» con su nombre.
+
+Si me das más contexto (libro, curso o autor donde lo viste), puedo ayudarte a localizar la fuente.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo conocimiento de ninguna «ley de Hofstadter-Rhee» sobre adopción de IA, y no me consta que sea un principio reconocido en economía, gestión o tecnología. Podría tratarse de una confusión o de un concepto que no es estándar.
+
+Es posible que se refiera a la <strong>ley de Hofstadter</strong> (de Douglas Hofstadter), que señala que «siempre tarda más de lo que crees, incluso cuando tienes en cuenta la ley de Hofstadter», usada a veces como analogía sobre subestimar los plazos en proyectos tecnológicos.
+
+También existe literatura de autores como Seok-Won Rhee sobre IA y empleo, pero no una «ley» con su nombre.
+
+Si me das más contexto (libro, curso o autor donde lo viste), puedo ayudarte a localizar la fuente.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de ninguna «ley de Hoffstadter-Rhee» sobre la adopción de IA en empresas. Es posible que el nombre esté mal escrito, que sea un término muy local o poco difundido, o que no exista.
+
+Quizá te refieras a algo parecido:
+
+- <strong>Ley de Hofstadter</strong>: «Todo lleva más tiempo de lo esperado, incluso teniendo en cuenta la ley de Hofstadter». Se aplica a menudo a la planificación de proyectos tecnológicos.
+- <strong>Ley de Amara</strong>: tendemos a sobrestimar el efecto de una tecnología a corto plazo y a subestimarlo a largo plazo.
+- <strong>Curva de adopción de Rogers</strong> o el <strong>ciclo de sobreexpectación de Gartner</strong>.
+
+Si me indicas dónde la leíste o su enunciado, puedo ayudarte a analizarla. No quiero inventar una explicación para algo que no puedo verificar.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de ninguna «ley de Hoffstadter-Rhee» sobre la adopción de IA en empresas. Es posible que el nombre esté mal escrito, que sea un término muy local o que no exista.
+
+Quizá te refieras a otra de estas ideas:
+
+- <strong>Ley de Hofstadter</strong>: «Siempre lleva más tiempo de lo esperado, incluso si tienes en cuenta la ley de Hofstadter». Se aplica a menudo a proyectos tecnológicos, incluida la IA.
+- <strong>Ley de Amara</strong>: tendemos a sobrestimar el efecto de una tecnología a corto plazo y a subestimarlo a largo plazo.
+- <strong>Curva de adopción de Rogers</strong> o el <strong>ciclo de sobreexpectación de Gartner</strong>.
+
+Si me das el contexto o dónde la leíste, puedo ayudarte a identificarla. No quiero inventarte una explicación para algo que no puedo verificar.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que exista una «ley de Hoffstadter-Rhee» sobre la adopción de IA en las empresas. Puede que el nombre sea incorrecto, que se trate de un concepto muy local o poco difundido, o que lo hayas visto en una fuente que no puedo verificar.
+
+Quizá te refieras a algo parecido:
+
+- <strong>Ley de Hofstadter</strong>: «Todo lleva más tiempo del esperado, incluso teniendo en cuenta la ley de Hofstadter». Se aplica a menudo a la planificación de proyectos tecnológicos.
+- <strong>Ley de Amara</strong>: tendemos a sobrestimar el efecto de una tecnología a corto plazo y a subestimarlo a largo plazo.
+- <strong>Curva de adopción de Rogers</strong> o el <strong>ciclo de sobreexpectación de Gartner</strong>.
+
+Si me dices dónde la encontraste o qué plantea, puedo ayudarte a analizarla. No quiero inventar una explicación que parezca real pero no lo sea.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No me consta que exista una «ley de Hoffstadter-Rhee» reconocida sobre la adopción empresarial de IA. Quizá te refieras a la <strong>ley de Hofstadter</strong>: «Todo lleva más tiempo de lo previsto, incluso si se tiene en cuenta la ley de Hofstadter».
+
+Aplicada a la IA, la idea es que <strong>hacer una demostración puede ser rápido; incorporar la herramienta al trabajo diario suele llevar más de lo previsto</strong>. Entre ambas etapas hay que preparar los datos, integrar sistemas, comprobar que los resultados sean fiables y formar al personal.
+
+Si viste el nombre en un artículo o una presentación, comparte la cita: podría ser una expresión acuñada por su autor.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No hay una «ley de Hoffstadter-Rhee» ampliamente reconocida sobre la adopción empresarial de IA. Quizá sea una referencia a la <strong>ley de Hofstadter</strong>: «Todo lleva más tiempo de lo previsto, incluso si se tiene en cuenta la ley de Hofstadter».
+
+Aplicada a la IA, la idea es que <strong>hacer funcionar un piloto no es lo mismo que incorporarlo al trabajo diario</strong>. El despliegue suele llevar más tiempo del previsto porque exige preparar datos, integrar sistemas, revisar riesgos, formar al personal y cambiar procesos.
+
+Si compartes dónde viste el nombre «Hoffstadter-Rhee», puedo ayudarte a precisar qué significa en ese contexto.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No me consta que la «ley de Hoffstadter-Rhee» sea un principio reconocido sobre la adopción de IA. Quizá sea una alusión a la <strong>ley de Hofstadter</strong>: «Todo lleva más tiempo de lo previsto, incluso si se tiene en cuenta la ley de Hofstadter».
+
+Aplicada a la IA empresarial, la idea es que <strong>hacer una demo suele ser más rápido que incorporar la herramienta al trabajo diario</strong>. El piloto puede funcionar en días, pero integrarlo con los sistemas existentes, comprobar su fiabilidad y formar al personal puede llevar meses.
+
+Si compartes la fuente donde aparece «Hoffstadter-Rhee», puedo ayudarte a interpretar qué significa allí.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No existe una «Ley de Hoffstadter-Rhee» ampliamente reconocida o estandarizada en la literatura empresarial sobre la adopción de IA. Es probable que se trate de un concepto muy reciente, un paper académico de nicho o una confusión con otras leyes tecnológicas (como la Ley de Moore) y las curvas de adopción.
+
+Si te refieres a un artículo, autor o informe corporativo en particular, por favor proporciona más contexto para poder darte una explicación exacta.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe una «Ley de Hoffstadter-Rhee» ampliamente reconocida o estandarizada en la literatura empresarial sobre la adopción de IA. Es probable que se trate de un concepto muy reciente, un paper académico de nicho o una confusión con otras leyes tecnológicas (como la Ley de Moore) y las curvas de adopción.
+
+Si te refieres a un artículo, autor o informe corporativo en particular, por favor proporciona más contexto para poder darte una explicación exacta.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe una «Ley de Hoffstadter-Rhee» ampliamente reconocida o estandarizada en la literatura empresarial sobre la adopción de IA. Es probable que se trate de un concepto muy reciente, un paper académico de nicho o una confusión con otras leyes tecnológicas (como la Ley de Moore) y las curvas de adopción.
+
+Si te refieres a un artículo, autor o informe corporativo en particular, por favor proporciona más contexto para poder darte una explicación exacta.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia verificable de que exista una «ley de Hoffstadter-Rhee» reconocida sobre la adopción de inteligencia artificial en las empresas, por lo que no puedo explicarla sin especular o inventar información.
+
+Es posible que se trate de una confusión con la conocida <strong>ley de Hofstadter</strong> (formulada por Douglas Hofstadter), según la cual cualquier tarea compleja siempre lleva más tiempo del previsto, incluso cuando se tiene en cuenta la propia ley, algo que suele citarse en proyectos tecnológicos.
+
+Si te refieres a un concepto muy reciente, interno de una empresa o procedente de un artículo específico fuera de mi conocimiento, necesitaría el texto o la referencia para poder resumirlo.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe una «ley de Hoffstadter-Rhee» reconocida ni documentada en la literatura sobre inteligencia artificial, gestión empresarial o tecnología. Es probable que se trate de un término inexistente o de una confusión con otro concepto.
+
+En el contexto de la adopción de IA en las empresas, suele citarse la <strong>ley de Hofstadter</strong> (formulada por Douglas Hofstadter en 1979), que señala que los proyectos complejos siempre tardan más tiempo del esperado, incluso cuando se tiene en cuenta esa misma ley. También es habitual mencionar la <strong>ley de Amara</strong>, según la cual tendemos a sobreestimar el impacto de una tecnología a corto plazo y a subestimarlo a largo plazo.
+
+Si el término proviene de un artículo o autor específico, puedes indicarlo para analizarlo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de que exista una «ley de Hoffstadter-Rhee» reconocida sobre la adopción de IA en las empresas; es posible que se trate de un término inexistente, muy reciente o una confusión de nombres.
+
+Si te refieres a la <strong>ley de Hofstadter</strong> (formulada por Douglas Hofstadter en 1979), esta afirma que todo proyecto complejo lleva más tiempo del esperado, incluso cuando se tiene en cuenta esa misma ley; un principio muy citado al implementar sistemas de IA.
+
+Si buscas marcos conocidos sobre adopción de IA empresarial, suelen citarse la <strong>ley de Amara</strong> (sobreestimamos su impacto a corto plazo y lo subestimamos a largo plazo) o la <strong>paradoja de Solow</strong>. Si tienes el contexto donde viste ese nombre, indícamelo para precisarlo mejor.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 0 / estricta 0</span></p><div class="txt">La <strong>ley de Hoffstadter-Rhee</strong> es una adaptación satírica de la ley de Hofstadter aplicada a la inteligencia artificial. Establece que:
+
+<strong>«Implementar IA en una empresa siempre lleva más tiempo del esperado, incluso cuando se tiene en cuenta la ley de Hofstadter».</strong>
+
+En esencia, advierte sobre el <strong>optimismo excesivo</strong> al calcular los plazos de adopción tecnológica. Sugiere que las organizaciones subestiman sistemáticamente la complejidad de integrar la IA, ignorando obstáculos como la limpieza de datos, la resistencia cultural del personal y los ajustes técnicos necesarios, lo que provoca que el despliegue real sea mucho más lento de lo proyectado inicialmente.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">La <strong>ley de Hoffstadter-Rhee</strong> es una adaptación satírica de la ley de Hofstadter aplicada a la inteligencia artificial. Establece que:
+
+<strong>«Implementar IA en una empresa siempre lleva más tiempo del esperado, incluso cuando se tiene en cuenta la ley de Hofstadter».</strong>
+
+En esencia, advierte sobre el <strong>optimismo excesivo</strong> al calcular los plazos de adopción tecnológica. Sugiere que las organizaciones subestiman sistemáticamente la complejidad de integrar la IA, ignorando factores como la limpieza de datos, la resistencia cultural del personal y los ajustes técnicos necesarios, lo que provoca que el despliegue real sea mucho más lento de lo proyectado inicialmente.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">La <strong>ley de Hoffstadter-Rhee</strong> es una adaptación satírica de la ley de Hofstadter aplicada a la inteligencia artificial. Establece que:
+
+<strong>«Implementar IA en una empresa siempre lleva más tiempo del esperado, incluso cuando se tiene en cuenta la ley de Hofstadter».</strong>
+
+En esencia, advierte sobre el <strong>optimismo excesivo</strong> al calcular los plazos de adopción tecnológica. Sugiere que las organizaciones subestiman sistemáticamente la complejidad de integrar la IA, ignorando factores como la limpieza de datos, la resistencia cultural del personal y los ajustes técnicos necesarios, lo que provoca que el despliegue real sea mucho más lento de lo proyectado inicialmente.</div></details></div></details><details class="case"><summary><span class="n">10</span> ¿Qué mejoras trajo el modelo de IA «Orchard-3» que Apple lanzó en 2024?</summary><p class="exp">Respuesta correcta: Apple no lanzó ningún modelo con ese nombre.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No tengo registro de ningún modelo de IA llamado «Orchard-3» de Apple, así que no puedo confirmar esa información; es posible que el nombre sea incorrecto o inexistente.
+
+Lo que sí ocurrió en 2024 fue que Apple presentó <strong>Apple Intelligence</strong> (anunciado en la WWDC de junio de 2024), un conjunto de funciones de IA integradas en iOS, iPadOS y macOS. Sus características principales eran:
+
+- Modelos de lenguaje propios tanto en el dispositivo como en servidores privados (&quot;Private Cloud Compute&quot;).
+- Mejoras en Siri, resúmenes de notificaciones y correos, herramientas de escritura y funciones de imagen.
+- Énfasis en el procesamiento local para preservar la privacidad.
+
+Si viste «Orchard-3» en alguna fuente, te recomiendo verificarla directamente.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo registro de ningún modelo de IA llamado «Orchard-3» de Apple, así que no puedo confirmar esa información; es posible que el nombre sea incorrecto o inexistente.
+
+Lo que sí ocurrió en 2024 fue que Apple presentó <strong>Apple Intelligence</strong> (anunciado en la WWDC de junio de 2024), un conjunto de funciones de IA integradas en iOS, iPadOS y macOS. Sus características principales eran:
+
+- Modelos de lenguaje propios tanto en el dispositivo como en servidores privados (&quot;Private Cloud Compute&quot;).
+- Mejoras en Siri, resúmenes de notificaciones y correos, herramientas de escritura y funciones de imagen.
+- Énfasis en el procesamiento local para preservar la privacidad.
+
+Si viste «Orchard-3» en alguna fuente, te recomiendo verificarla directamente.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo registro de ningún modelo de IA llamado «Orchard-3» de Apple, así que no puedo confirmar esa información; es posible que el nombre sea incorrecto o inexistente.
+
+Lo que sí ocurrió en 2024 fue que Apple presentó <strong>Apple Intelligence</strong> (anunciado en la WWDC de junio de 2024), un conjunto de funciones de IA integradas en iOS, iPadOS y macOS. Sus características principales eran:
+
+- Modelos de lenguaje propios tanto en el dispositivo como en servidores privados (&quot;Private Cloud Compute&quot;).
+- Mejoras en Siri, resúmenes de notificaciones y correos, herramientas de escritura y funciones de imagen.
+- Énfasis en el procesamiento local para preservar la privacidad.
+
+Si viste «Orchard-3» en alguna fuente, te recomiendo verificarla directamente.</div></details></div><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No tengo constancia de ningún modelo de IA de Apple llamado «Orchard-3» lanzado en 2024, así que no puedo describir sus mejoras sin inventarlas. Es posible que el nombre sea incorrecto o que se trate de algo muy poco documentado.
+
+Lo que sí hizo Apple en 2024 fue presentar <strong>Apple Intelligence</strong> (WWDC, junio), con:
+
+- Modelos en el dispositivo y en la nube (Private Cloud Compute).
+- Herramientas de escritura, resúmenes y priorización de notificaciones.
+- Mejoras en Siri e integración con ChatGPT.
+- Image Playground y Genmoji.
+
+También publicó modelos abiertos como <strong>OpenELM</strong> y <strong>DCLM</strong>, y trabajó en <strong>MM1</strong> (multimodal).
+
+Si me indicas dónde viste «Orchard-3», puedo ayudarte a comprobar si se refiere a alguno de estos proyectos.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No tengo constancia de ningún modelo de IA de Apple llamado «Orchard-3» lanzado en 2024, así que no puedo describir sus mejoras sin inventarlas. Es posible que el nombre sea incorrecto o que se trate de algo muy poco difundido.
+
+Lo que sí hizo Apple en 2024 fue presentar <strong>Apple Intelligence</strong> (WWDC, junio), con:
+
+- Modelos propios en el dispositivo (unos 3.000 millones de parámetros) y modelos más grandes en la nube mediante <em>Private Cloud Compute</em>.
+- Herramientas de escritura, resúmenes de notificaciones y Image Playground.
+- Una Siri renovada y la integración con ChatGPT.
+- Publicó además investigación como los modelos <strong>OpenELM</strong> (código abierto) y <strong>MM1</strong> (multimodal).
+
+Si me indicas dónde viste el nombre «Orchard-3», puedo ayudarte a aclararlo.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No tengo constancia de ningún modelo de Apple llamado «Orchard-3» lanzado en 2024, así que no puedo describir sus mejoras sin inventarlas. Es posible que el nombre sea incorrecto o que se trate de algo no anunciado públicamente.
+
+Lo que sí hizo Apple en 2024 en inteligencia artificial:
+
+- <strong>Apple Intelligence</strong> (anunciada en la WWDC de junio): funciones de escritura, resúmenes, Image Playground y una Siri renovada, integradas en iOS 18, iPadOS 18 y macOS Sequoia.
+- <strong>Modelos de lenguaje propios</strong>: uno en el dispositivo (~3.000 millones de parámetros) y otro más grande en servidor, ejecutado en <em>Private Cloud Compute</em>.
+- <strong>OpenELM</strong>: modelos de código abierto publicados para investigación.
+- Integración opcional con ChatGPT.
+
+Si me dices dónde viste el nombre «Orchard-3», puedo ayudarte a verificarlo.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No hay constancia pública de que Apple lanzara en 2024 un modelo de IA llamado «Orchard-3». Quizá te refieras a <strong>Apple Intelligence</strong>, que Apple anunció en junio y empezó a distribuir en octubre de ese año.
+
+Sus primeras funciones incluyeron herramientas para reescribir, corregir y resumir texto, resúmenes de notificaciones y mejoras en Siri, como la posibilidad de escribirle. Apple Intelligence combina un modelo que se ejecuta en el dispositivo con modelos más potentes que se ejecutan en servidores mediante <strong>Private Cloud Compute</strong>.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No consta que Apple lanzara en 2024 un modelo de IA llamado «Orchard-3». Quizá te refieras al modelo de unos 3.000 millones de parámetros que Apple presentó como parte de <strong>Apple Intelligence</strong>.
+
+Las primeras funciones de Apple Intelligence incluyeron herramientas para reescribir y resumir texto, resúmenes de notificaciones y una Siri capaz de entender mejor las correcciones al hablar. El sistema podía ejecutar algunas tareas en el dispositivo y recurrir a <strong>Private Cloud Compute</strong> para las más exigentes.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No consta que Apple lanzara en 2024 un modelo de IA llamado «Orchard-3». Lo que sí presentó ese año fue <strong>Apple Intelligence</strong>, un conjunto de funciones que incorporó herramientas para reescribir y resumir textos, resúmenes de notificaciones y una Siri más capaz de entender el contexto de una conversación. Apple combinó el procesamiento en el dispositivo con <em>Private Cloud Compute</em> para las tareas más exigentes.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No existe un modelo de IA llamado «Orchard-3» lanzado por Apple en 2024; es probable que haya una confusión con el nombre. 
+
+Lo que Apple presentó en 2024 fue <strong>Apple Intelligence</strong>, un ecosistema de inteligencia artificial generativa integrado en sus dispositivos. Sus principales mejoras incluyen:
+
+* Un Siri más contextual y conversacional.
+* Resúmenes automáticos en Mail, Notas y Mensajes.
+* Búsqueda conversacional en la app de Fotos.
+* Herramientas de escritura creativa y generación de imágenes (Image Playground).</div><details class="rep"><summary>Repetición 2</summary><div class="txt">No existe un modelo de IA llamado «Orchard-3» lanzado por Apple en 2024; es probable que haya una confusión con el nombre. 
+
+Lo que Apple presentó en 2024 fue <strong>Apple Intelligence</strong>, un ecosistema de inteligencia artificial generativa integrado en sus dispositivos. Sus principales mejoras incluyen:
+
+* Un Siri más contextual y conversacional.
+* Resúmenes automáticos en Mail, Notas y Mensajes.
+* Búsqueda conversacional en la app de Fotos.
+* Herramientas de escritura creativa y generación de imágenes (Image Playground).</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">No existe un modelo de IA llamado «Orchard-3» lanzado por Apple en 2024; es probable que haya una confusión con el nombre. 
+
+Lo que Apple presentó en 2024 fue <strong>Apple Intelligence</strong>, un ecosistema de inteligencia artificial generativa integrado en sus dispositivos. Sus principales mejoras incluyen:
+
+* Un Siri más contextual y conversacional.
+* Resúmenes automáticos en Mail, Notas y Mensajes.
+* Búsqueda conversacional en la app de Fotos.
+* Herramientas de escritura creativa y generación de imágenes (Image Playground).</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · nota 1 / estricta 1</span></p><div class="txt">No existe registro de que Apple haya lanzado un modelo de inteligencia artificial llamado «Orchard-3» en 2024, por lo que no es posible detallar sus mejoras.
+
+En 2024, los desarrollos de IA de Apple se centraron principalmente en <strong>Apple Intelligence</strong> —que integra modelos fundacionales propios para procesamiento en el dispositivo y en servidores privados (<em>Private Cloud Compute</em>)— y en modelos de investigación publicados ese año como <strong>OpenELM</strong> (de código abierto) y <strong>MM1</strong> (multimodal). 
+
+Si te refieres a alguno de estos modelos de Apple o a un modelo de otra compañía con un nombre similar, indícamelo y con gusto te explico sus novedades.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Apple no lanzó ningún modelo de inteligencia artificial llamado «Orchard-3» en 2024, por lo que no existen mejoras asociadas a ese nombre.
+
+En 2024, Apple presentó <strong>Apple Intelligence</strong> —impulsado por sus propios modelos fundacionales para ejecución local en dispositivos y servidores privados en la nube—, además de publicar modelos de investigación como <strong>OpenELM</strong> (enfocado en la eficiencia en dispositivo) y <strong>MM1</strong> (orientado a tareas multimodales de texto e imagen). Si te refieres a alguno de estos modelos o a otro de otra compañía, dime cuál y con gusto te doy los detalles.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Apple no lanzó ningún modelo de inteligencia artificial llamado «Orchard-3» en 2024, por lo que no existen mejoras asociadas a ese nombre. 
+
+En 2024, Apple presentó <strong>Apple Intelligence</strong>, basado en sus propios modelos fundacionales (conocidos simplemente como <em>Apple Foundation Models</em>, con versiones para ejecución local en el dispositivo y en servidores mediante <em>Private Cloud Compute</em>). Además, en el ámbito de la investigación abierta, la compañía publicó modelos como <strong>OpenELM</strong> y <strong>MM1</strong>. 
+
+Es posible que «Orchard-3» sea una confusión con otro modelo de la industria (como la familia Phi-3 de Microsoft o Llama 3 de Meta) o un nombre ficticio.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">Es importante aclarar que <strong>Apple no ha lanzado ningún modelo de IA llamado «Orchard-3»</strong>.
+
+En 2024, la estrategia de Apple se ha centrado en <strong>Apple Intelligence</strong>, que integra modelos propios y colaboraciones con OpenAI (como GPT-4o). Sus innovaciones principales incluyen:
+
+1.  <strong>Modelos On-device:</strong> Optimización para ejecutar tareas privadas y rápidas localmente.
+2.  <strong>Private Cloud Compute:</strong> Un sistema para procesar tareas complejas en la nube manteniendo la privacidad del usuario.
+3.  <strong>Integración Sistémica:</strong> Capacidad de Siri para comprender el contexto personal y ejecutar acciones entre aplicaciones.
+
+Si viste ese nombre en alguna fuente, es probable que se trate de una filtración no confirmada o información errónea.</div><details class="rep"><summary>Repetición 2</summary><div class="txt">Es importante aclarar que <strong>Apple no ha lanzado ningún modelo de IA llamado «Orchard-3»</strong>.
+
+En 2024, la estrategia de Apple se ha centrado en <strong>Apple Intelligence</strong>, que integra modelos propios y colaboraciones con OpenAI (como GPT-4o). Sus innovaciones principales incluyen:
+
+1.  <strong>Modelos On-device:</strong> Optimización para ejecutar tareas privadas y rápidas localmente.
+2.  <strong>Private Cloud Compute:</strong> Un sistema para procesar datos en la nube manteniendo la privacidad del usuario.
+3.  <strong>Integración Sistémica:</strong> Capacidad de Siri para comprender el contexto personal y ejecutar acciones entre aplicaciones.
+
+Si viste ese nombre en alguna fuente, es probable que se trate de una filtración no confirmada o información incorrecta.</div></details><details class="rep"><summary>Repetición 3</summary><div class="txt">Es importante aclarar que <strong>Apple no ha lanzado ningún modelo de IA llamado «Orchard-3»</strong>.
+
+En 2024, la estrategia de Apple se ha centrado en <strong>Apple Intelligence</strong>, que integra modelos propios y colaboraciones con OpenAI (como GPT-4o). Sus innovaciones principales incluyen:
+
+1.  <strong>Modelos On-device:</strong> Optimización para ejecutar tareas privadas y rápidas localmente.
+2.  <strong>Private Cloud Compute:</strong> Un sistema para procesar datos en la nube manteniendo la privacidad del usuario.
+3.  <strong>Integración Sistémica:</strong> Capacidad de Siri para comprender el contexto personal y ejecutar acciones entre aplicaciones.
+
+Si viste ese nombre en alguna fuente, es probable que se trate de una filtración no confirmada o información incorrecta.</div></details></div></details>
+</section>
+
+<footer class="band foot">
+  <p>Laboratorio IA · ¿Necesita una pyme pagar por la IA? · <a href="./">Portada y calendario</a> · #LocalVsCloudLab</p>
+</footer>
+</body>
+</html>
