@@ -53,3 +53,4 @@ td:first-child{font-weight:600}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.plan li{grid-template-columns:70px minmax(0,1fr)}.plan .st{grid-column:2}}
 #por-que h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;margin:28px 0 4px}
 #por-que .three a{color:var(--muted);font-size:14px}
+.hero .sub{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--teal);margin:0 0 18px}
