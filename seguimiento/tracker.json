@@ -137,7 +137,7 @@
       "enlaces": [],
       "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)",
       "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQKAoLj1yCP4zhTAo2Mty5FJ",
-      "puntuacion": "Criterio original: A 10, B 10, C 10, D 9, E 10, F 5. Estricto (datos de más): A 5, B 9,5, C 9,5, D 9, E 10, F 4,5. Concordancia Nacho-Claude 59/60."
+      "puntuacion": "Criterio original: A 10, B 10, C 10, D 9, E 10, F 5. Estricto (datos de más): A 7,5, B 9,5, C 9,5, D 9, E 10, F 4,5. Concordancia Nacho-Claude 59/60."
     },
     {
       "n": 2,
