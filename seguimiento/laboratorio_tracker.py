@@ -217,7 +217,7 @@ def generar():
 
     page = (TEMPLATE.replace("{{TITULO}}", e(D.get("titulo", "Laboratorio IA")))
             .replace("{{OBJETIVO}}", e(D.get("objetivo", ""))).replace("{{PUBLICA}}", e(D.get("publicacion", "")))
-            .replace("{{WEB}}", e(D.get("web", "#"))).replace("{{GUIA}}", e(D.get("guia", "#"))).replace("{{TILES}}", tiles).replace("{{AGENDA}}", agenda)
+            .replace("{{WEB}}", e(D.get("web", "#"))).replace("{{GUIA}}", e(D.get("guia", "#"))).replace("{{MANUAL}}", e(D.get("manual", D.get("guia", "#")))).replace("{{TILES}}", tiles).replace("{{AGENDA}}", agenda)
             .replace("{{SEMANAS}}", "".join(sem)).replace("{{PRUEBAS}}", "".join(tarjeta(p, hoy) for p in pr))
             .replace("{{PRES}}", pres).replace("{{PAUSAS}}", pausas_html).replace("{{AVISO}}", aviso)
             .replace("{{ACT}}", e(D.get("actualizado", ""))).replace("{{HOY}}", corta(hoy, True)))
@@ -300,7 +300,7 @@ html{scroll-behavior:smooth}
     <div class="eyebrow">Laboratorio IA · seguimiento · {{HOY}}</div>
     <h1>{{TITULO}}</h1>
     <p>{{OBJETIVO}}</p>
-    <p>Publicación: {{PUBLICA}} · <a href="{{WEB}}">Web del laboratorio</a> · <a href="{{GUIA}}">Manual de uso</a></p>
+    <p>Publicación: {{PUBLICA}} · <a href="{{WEB}}">Web del laboratorio</a> · <a href="{{MANUAL}}">Manual práctico</a> · <a href="{{GUIA}}">Guía del método</a></p>
   </div>
   {{AVISO}}
   <section><div class="grid4">{{TILES}}</div></section>
