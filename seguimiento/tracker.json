@@ -124,7 +124,7 @@
       "necesita": [
         "Preguntas: hechas (pruebas/1-trampa.json)"
       ],
-      "estado": "puntuada",
+      "estado": "materiales",
       "fechas": {
         "ejecutar": "2026-12-17",
         "puntuar": "2026-12-20",
@@ -133,8 +133,13 @@
       "coste": 0.17,
       "hilo": "Prueba 1 - Preguntas trampa: puntuar y publicar",
       "nota": "Pruebas/2026-12-17 2212 Prueba 1 - Preguntas trampa",
-      "siguiente": "Corregir en la nota caso 7 · F a 0. Después, en Warp del M5: laboratorio destapar.",
-      "enlaces": [],
+      "siguiente": "Revisar post, informe y carrusel. El 7-ene: fusionar el PR del informe y publicar.",
+      "enlaces": [
+        {
+          "t": "Informe (PR, se publica el 7-ene)",
+          "u": "https://github.com/ignacio-depaz/local-vs-cloud-lab/pull/1"
+        }
+      ],
       "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)",
       "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQKAoLj1yCP4zhTAo2Mty5FJ",
       "puntuacion": "Criterio original: A 10, B 10, C 10, D 9, E 10, F 5. Estricto (datos de más): A 7,5, B 9,5, C 9,5, D 9, E 10, F 4,5. Concordancia Nacho-Claude 59/60."
