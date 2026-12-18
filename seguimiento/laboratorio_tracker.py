@@ -136,6 +136,9 @@ def tarjeta(p, hoy):
         enl.append('<a href="%s">Nota en Obsidian</a>' % e(obsidian(p["nota"])))
     for x in p.get("enlaces", []):
         enl.append('<a href="%s">%s</a>' % (e(x["u"]), e(x["t"])))
+    if p.get("datos"):
+        enl.append('<span class="hilo">Datos en bruto (en el M5): <code>%s</code>%s</span>' % (
+            e(p["datos"]), " · ábrelos solo después de destapar" if idx(p.get("estado")) < idx("puntuada") else ""))
     if p.get("hilo"):
         enl.append('<span class="hilo">Hilo en Claude: «%s»</span>' % e(p["hilo"]))
     coste = ("%.2f $" % p["coste"]) if p.get("coste") is not None else "—"
@@ -279,6 +282,7 @@ html{scroll-behavior:smooth}
 .plazos li.ko small{color:var(--critical);font-weight:600} .plazos li.warn small{color:var(--warning);font-weight:600}
 .sig{margin:12px 0 0;font-size:14px}
 .prueba footer{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13.5px}
+.prueba code{font-family:var(--mono);font-size:12.5px;background:var(--grid);padding:1px 6px;border-radius:6px}
 .coste{font-family:var(--mono);font-size:12.5px;color:var(--muted)} .hilo{color:var(--muted)}
 .pres li{grid-template-columns:1fr auto}
 .aviso{background:var(--warning-soft);color:var(--warning);padding:8px 12px;border-radius:10px;margin:0;font-size:13.5px}

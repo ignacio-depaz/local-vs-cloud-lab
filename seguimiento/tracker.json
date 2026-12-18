@@ -132,7 +132,8 @@
       "hilo": "Prueba trampa: puntuar y publicar",
       "nota": "Pruebas/2026-12-17 2212 Prueba 3 - Preguntas trampa",
       "siguiente": "Puntuar a ciegas en Obsidian y después «laboratorio destapar».",
-      "enlaces": []
+      "enlaces": [],
+      "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)"
     },
     {
       "n": 2,
@@ -152,7 +153,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Ejecutar: laboratorio correr velocidad.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 3,
@@ -174,7 +176,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Preparar la base de datos y las preguntas.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 4,
@@ -195,7 +198,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Reunir los documentos y la tabla correcta.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 5,
@@ -217,7 +221,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Elegir el informe.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 6,
@@ -237,7 +242,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Espera a las pruebas 4, 5 y 9.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 7,
@@ -258,7 +264,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Buscar 3 votantes.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 8,
@@ -280,7 +287,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Elegir notas y preguntas.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 9,
@@ -301,7 +309,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Escribir el caso.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     },
     {
       "n": 10,
@@ -322,7 +331,8 @@
       "hilo": "",
       "nota": "",
       "siguiente": "Definir la tarea.",
-      "enlaces": []
+      "enlaces": [],
+      "datos": ""
     }
   ]
 }
