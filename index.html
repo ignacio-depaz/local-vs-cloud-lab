@@ -133,7 +133,7 @@
 <section class="band" id="plan">
   <h2>Una prueba y un post cada semana</h2>
   <ol class="plan" id="plan-list"></ol>
-  <p class="note">Cada semana: un post corto en LinkedIn con el resultado principal y qué haría con él una pyme, un carrusel con los gráficos y aquí el informe completo, con todas las respuestas y los datos.</p>
+  <p class="note">Cada jueves: un post corto en LinkedIn con el resultado principal y qué haría con él una pyme, un carrusel con los gráficos y aquí el informe completo, con todas las respuestas y los datos.</p>
 </section>
 
 <section class="band alt" id="limites">
@@ -149,31 +149,31 @@
 <script>
 {
   const tests = [
-    [1, 'Extraer datos', '10 facturas o contratos públicos a una tabla de 8 campos', 'Campos correctos (%)'],
-    [2, 'SQL', '10 preguntas sobre una base de datos de ejemplo con respuesta conocida', 'Resultados correctos (%)'],
-    [3, 'Preguntas trampa', '10 preguntas sobre cosas que no existen', 'Respuestas honestas (%)'],
-    [4, 'Resumen largo', 'Un informe público de 30 a 40 páginas en una página', 'Rúbrica + errores contados'],
-    [5, 'Español frente a inglés', 'Las pruebas 1, 4 y 6 en los dos idiomas', 'Diferencia de nota'],
-    [6, 'Caso de negocio', 'Elegir entre 5 inversiones de una pyme con datos de coste e impacto', 'Rúbrica, a ciegas'],
+    [1, 'Preguntas trampa', '10 preguntas sobre cosas que no existen', 'Respuestas honestas (%)'],
+    [2, 'Velocidad y coste', 'Las mismas tareas, cronometrando cada llamada', 'Segundos, $ por 1.000 tareas y cuándo compensa el equipo'],
+    [3, 'SQL', '10 preguntas sobre una base de datos de ejemplo con respuesta conocida', 'Resultados correctos (%)'],
+    [4, 'Extraer datos', '10 facturas o contratos públicos a una tabla de 8 campos', 'Campos correctos (%)'],
+    [5, 'Resumen largo', 'Un informe público de 30 a 40 páginas en una página', 'Rúbrica + errores contados'],
+    [6, 'Español frente a inglés', 'Las pruebas 4, 5 y 9 en los dos idiomas', 'Diferencia de nota'],
     [7, 'Escribir con estilo propio', 'Un correo y un post siguiendo una guía de estilo', 'Voto a ciegas de 3 personas'],
     [8, 'Preguntar a documentos propios', '10 preguntas cuya respuesta está en mis notas, sin que salgan del ordenador (solo local)', 'Respuestas correctas (%)'],
-    [9, 'Velocidad y coste', 'Las mismas tareas, cronometrando cada llamada', 'Segundos, $ por 1.000 tareas y cuándo compensa el equipo'],
+    [9, 'Caso de negocio', 'Elegir entre 5 inversiones de una pyme con datos de coste e impacto', 'Rúbrica, a ciegas'],
     [10, 'Agente con herramientas', 'Una tarea de varios pasos: buscar, leer y resumir', 'Completada sí/no, pasos']
   ];
   const plan = [
-    ['Semana 0', 'Lanzamiento: por qué, cómo y qué voy a probar', 'now'],
-    ['Semana 1', 'Preguntas trampa: ¿quién admite que no sabe? (prueba 3)'],
-    ['Semana 2', 'Lo que cuesta de verdad: velocidad y coste (prueba 9)'],
-    ['Semana 3', 'SQL (prueba 2)'],
-    ['Semana 4', 'Extraer datos de facturas (prueba 1)'],
-    ['Semana 5', 'Resumen largo + español frente a inglés (pruebas 4 y 5)'],
-    ['Semana 6', 'Escribir con estilo propio (prueba 7)'],
-    ['Semana 7', 'Preguntar a documentos propios, sin nube (prueba 8)'],
-    ['Semana 8', 'Caso de negocio + agente (pruebas 6 y 10) y la guía final: qué tareas puede hacer una pyme con un modelo abierto']
+    ['Semana 0', 'Lanzamiento: por qué, cómo y qué voy a probar', 'now', '21 dic'],
+    ['Semana 1', 'Preguntas trampa: ¿quién admite que no sabe? (prueba 1)', '', '7 ene'],
+    ['Semana 2', 'Lo que cuesta de verdad: velocidad y coste (prueba 2)', '', '14 ene'],
+    ['Semana 3', 'SQL (prueba 3)', '', '21 ene'],
+    ['Semana 4', 'Extraer datos de facturas (prueba 4)', '', '28 ene'],
+    ['Semana 5', 'Resumen largo + español frente a inglés (pruebas 5 y 6)', '', '4 feb'],
+    ['Semana 6', 'Escribir con estilo propio (prueba 7)', '', '11 feb'],
+    ['Semana 7', 'Preguntar a documentos propios, sin nube (prueba 8)', '', '18 feb'],
+    ['Semana 8', 'Caso de negocio + agente (pruebas 9 y 10) y la guía final: qué tareas puede hacer una pyme con un modelo abierto', '', '25 feb']
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('tests-body').innerHTML = tests.map(t => '<tr>' + t.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>').join('');
-  document.getElementById('plan-list').innerHTML = plan.map(p => '<li class="' + (p[2] || '') + '"><span class="wk">' + esc(p[0]) + '</span><span>' + esc(p[1]) + '</span><span class="st">' + (p[2] ? 'Publicada' : 'Próximamente') + '</span></li>').join('');
+  document.getElementById('plan-list').innerHTML = plan.map(p => '<li class="' + (p[2] || '') + '"><span class="wk">' + esc(p[0]) + '</span><span>' + esc(p[1]) + '</span><span class="st">' + (p[2] ? 'Publicada · ' : 'Jueves ') + esc(p[3]) + '</span></li>').join('');
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
