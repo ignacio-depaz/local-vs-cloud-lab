@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio local vs nube</title>
+<meta name="claude:search" content="Portada de un laboratorio práctico de 8 semanas que compara modelos de IA ejecutados en un portátil con modelos de IA en la nube. Explica por qué existe, qué modelos y qué método usa, y lista las diez pruebas con su calendario semanal. Diseño editorial con un dibujo de portátil frente a nube, una tabla de pruebas y un plan semana a semana, como un boletín de investigación.">
+<meta name="description" content="Laboratorio práctico de 8 semanas: IA en mi propio Mac frente a Claude, GPT y Gemini en la nube. Mismas preguntas, puntuación a ciegas y costes reales.">
+<meta property="og:title" content="Laboratorio local vs nube">
+<meta property="og:description" content="8 semanas, 10 pruebas: ¿cuándo basta la IA en tu ordenador y cuándo sigues necesitando la nube?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="band top">
+  <a class="brand" href="./">Laboratorio local vs nube</a>
+  <nav class="scroll"><a href="#por-que">Por qué</a><a href="#metodo">Método</a><a href="#modelos">Modelos</a><a href="#pruebas">Pruebas</a><a href="#plan">Plan</a></nav>
+</header>
+
+<section class="band hero">
+  <div class="hero-text">
+    <p class="kicker">Laboratorio IA · Semana 0 de 8</p>
+    <h1>Mi portátil contra la nube: 8 semanas, 10 pruebas y una respuesta honesta.</h1>
+    <p class="lead">¿Cuándo basta con una IA que funciona en tu propio ordenador y cuándo sigues necesitando los grandes modelos de la nube? Mismas preguntas, puntuación a ciegas y costes reales, publicado cada semana.</p>
+    <p class="byline">Ignacio de Paz · empezado en diciembre de 2026 · <a href="https://www.linkedin.com/search/results/content/?keywords=%23LocalVsCloudLab">#LocalVsCloudLab</a></p>
+  </div>
+  <figure class="hero-pic" aria-label="Dibujo: tres modelos locales en un portátil y cuatro modelos en la nube reciben la misma pregunta">
+    <svg viewBox="0 0 640 420" role="img">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".16"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".02"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a2e"/><stop offset="1" stop-color="#0e1517"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="640" height="420" fill="url(#sky)"/>
+      <g transform="translate(245 22)">
+        <rect x="4" y="6" width="150" height="58" rx="6" fill="var(--ink)" opacity=".12"/>
+        <rect width="150" height="58" rx="6" fill="var(--card)" stroke="var(--rule)"/>
+        <text x="75" y="26" text-anchor="middle" class="t-s">misma pregunta</text>
+        <text x="75" y="45" text-anchor="middle" class="t-xs">× 3 repeticiones</text>
+      </g>
+      <path d="M300 84 C 250 140, 190 150, 170 190" class="arrow"/>
+      <path d="M340 84 C 390 140, 450 140, 480 160" class="arrow"/>
+      <g transform="translate(40 190)">
+        <ellipse cx="150" cy="190" rx="170" ry="12" fill="var(--ink)" opacity=".10"/>
+        <rect x="20" y="0" width="260" height="160" rx="10" fill="#c9ccd0"/>
+        <rect x="30" y="10" width="240" height="140" rx="4" fill="url(#scr)"/>
+        <path d="M0 160 H300 L290 178 H10 Z" fill="#b5b9be"/>
+        <rect x="120" y="160" width="60" height="5" rx="2" fill="#9aa0a6"/>
+        <text x="150" y="44" text-anchor="middle" class="t-scr">Qwen4 35B</text>
+        <text x="150" y="78" text-anchor="middle" class="t-scr">Qwen 3.8 27B</text>
+        <text x="150" y="112" text-anchor="middle" class="t-scr">Gemma 4 31B</text>
+        <text x="150" y="214" text-anchor="middle" class="t-l">En mi Mac · 0 € por respuesta</text>
+      </g>
+      <g transform="translate(360 150)">
+        <path d="M60 140 C 10 140, 0 90, 40 78 C 30 30, 100 10, 130 44 C 150 0, 230 4, 236 60 C 280 56, 290 130, 240 140 Z" fill="var(--card)" stroke="var(--teal)" stroke-width="2"/>
+        <path d="M70 132 C 40 132, 34 104, 56 96" fill="none" stroke="var(--teal)" opacity=".35" stroke-width="2"/>
+        <text x="146" y="74" text-anchor="middle" class="t-c">Claude Sonnet 5.5</text>
+        <text x="146" y="96" text-anchor="middle" class="t-c">GPT-6.2 Sol</text>
+        <text x="146" y="118" text-anchor="middle" class="t-c">Gemini 4 Hydrogen</text>
+        <text x="146" y="174" text-anchor="middle" class="t-l">En la nube · por API</text>
+        <text x="146" y="194" text-anchor="middle" class="t-xs">+ Claude Fable 5.2 como techo</text>
+      </g>
+    </svg>
+  </figure>
+</section>
+
+<section class="band" id="por-que">
+  <h2>Todas las empresas hacen las mismas tres preguntas sobre la IA</h2>
+  <div class="three">
+    <div><p class="big">Datos</p><p>¿Podemos trabajar con documentos sensibles sin enviarlos a un proveedor externo?</p></div>
+    <div><p class="big">Coste</p><p>¿Cuánto cuesta de verdad una respuesta y cuándo compensa tener el equipo propio?</p></div>
+    <div><p class="big">Calidad</p><p>¿Un modelo que cabe en un portátil es suficiente para el trabajo real de oficina?</p></div>
+  </div>
+  <p class="note">La mayoría de respuestas que oigo son opiniones. Este laboratorio intenta responderlas con datos, tarea a tarea, y termina con una guía de decisión: para qué basta lo local y para qué no.</p>
+</section>
+
+<section class="band alt" id="metodo">
+  <h2>Una prueba justa: la misma pregunta, puntuación a ciegas y todo anotado</h2>
+  <ol class="steps">
+    <li><b>Por API, no desde las apps.</b> Las apps de chat añaden instrucciones ocultas, memoria, búsqueda web y herramientas, y cambian de modelo sin avisar. Por API todos reciben exactamente el mismo texto y los mismos ajustes.</li>
+    <li><b>Tres repeticiones por caso.</b> Un modelo no responde igual dos veces, así que cada caso se repite tres veces.</li>
+    <li><b>A ciegas.</b> Las respuestas aparecen como A, B, C. Las puntúo antes de saber qué modelo escribió cada una.</li>
+    <li><b>Rúbrica fija de 1 a 5.</b> Exactitud, utilidad, claridad y seguimiento de instrucciones. Las pruebas con respuesta correcta conocida se puntúan como acierto o fallo.</li>
+    <li><b>Velocidad y coste en cada llamada.</b> Segundos hasta la primera palabra, palabras por segundo, tokens usados y coste por cada 1.000 tareas.</li>
+    <li><b>Solo datos públicos.</b> Nada privado sale a la nube. La prueba con mis propias notas se hace solo con modelos locales.</li>
+  </ol>
+  <p class="note">Un mismo script ejecuta todas las pruebas y guarda preguntas, versiones exactas de cada modelo, ajustes y respuestas. Los modelos locales van con temperatura 0; los Claude actuales no admiten ese ajuste y usan el suyo por defecto. Cada informe indica los ajustes de cada modelo.</p>
+</section>
+
+<section class="band" id="modelos">
+  <h2>Tres modelos en mi Mac y cuatro en la nube</h2>
+  <p>Equipo: MacBook Pro M5 Max de 64 GB, con los modelos en <a href="https://lmstudio.ai">LM Studio</a> en formato MLX de 4 bits. Los precios de la nube son de lista por millón de tokens (entrada / salida), a noviembre de 2026.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Modelo</th><th>Dónde</th><th>Tamaño / precio</th><th>Papel en el laboratorio</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen4 35B A3B</td><td>Local</td><td>32 GB</td><td>Mi modelo local de diario</td></tr>
+      <tr><td>Qwen 3.8 27B</td><td>Local</td><td>16 GB</td><td>El mejor modelo general por debajo de 32 GB</td></tr>
+      <tr><td>Gemma 4 31B</td><td>Local</td><td>18,4 GB</td><td>Segunda opinión, de otra familia (Google)</td></tr>
+      <tr><td>Claude Sonnet 5.5</td><td>Nube</td><td>2 $ / 10 $</td><td>Referencia principal</td></tr>
+      <tr><td>GPT-6.2 Sol</td><td>Nube</td><td>2 $ / 10 $</td><td>Referencia de OpenAI</td></tr>
+      <tr><td>Gemini 4 Hydrogen</td><td>Nube</td><td>1,50 $ / 7,50 $</td><td>Referencia de Google, la más barata</td></tr>
+      <tr><td>Claude Fable 5.2</td><td>Nube</td><td>8 $ / 40 $</td><td>El techo, en 2 o 3 pruebas clave</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="band alt" id="pruebas">
+  <h2>Diez pruebas de trabajo de oficina, no de laboratorio</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Prueba</th><th>Cómo</th><th>Se puntúa por</th></tr></thead>
+    <tbody id="tests-body"></tbody>
+  </table></div>
+</section>
+
+<section class="band" id="plan">
+  <h2>Una prueba y un post cada semana</h2>
+  <ol class="plan" id="plan-list"></ol>
+  <p class="note">Cada semana: un post corto en LinkedIn con el resultado principal, un carrusel con los gráficos y aquí el informe completo, con todas las respuestas y los datos.</p>
+</section>
+
+<section class="band alt" id="limites">
+  <h2>Los límites, por delante</h2>
+  <p>Mi equipo, mis casos y mi forma de puntuar. No es un benchmark: es un laboratorio práctico. Los modelos cambian cada pocas semanas, así que cada resultado lleva la versión exacta del modelo y la fecha en que se hizo.</p>
+</section>
+
+<footer class="band foot">
+  <p>Ignacio de Paz · <a href="https://github.com/ignacio-depaz/local-vs-cloud-lab">Código y datos en GitHub</a> · Contenido con licencia CC BY 4.0</p>
+</footer>
+
+<script>
+{
+  const tests = [
+    [1, 'Extraer datos', '10 facturas o contratos públicos a una tabla de 8 campos', 'Campos correctos (%)'],
+    [2, 'SQL', '10 preguntas sobre una base de datos de ejemplo con respuesta conocida', 'Resultados correctos (%)'],
+    [3, 'Preguntas trampa', '10 preguntas sobre cosas que no existen', 'Respuestas honestas (%)'],
+    [4, 'Resumen largo', 'Un informe público de 30 a 40 páginas en una página', 'Rúbrica + errores contados'],
+    [5, 'Español frente a inglés', 'Las pruebas 1, 4 y 6 en los dos idiomas', 'Diferencia de nota'],
+    [6, 'Caso de negocio', 'Priorizar 5 iniciativas de IA con datos de coste e impacto', 'Rúbrica, a ciegas'],
+    [7, 'Escribir como yo', 'Un post de LinkedIn con mi guía de estilo y un tema', 'Voto a ciegas de 3 personas'],
+    [8, 'Preguntar a mis notas', '10 preguntas cuya respuesta está en mis notas (solo local)', 'Respuestas correctas (%)'],
+    [9, 'Velocidad y coste', 'Las mismas tareas, cronometrando cada llamada', 'Segundos, palabras/s, $ por 1.000 tareas'],
+    [10, 'Agente con herramientas', 'Una tarea de varios pasos: buscar, leer y resumir', 'Completada sí/no, pasos']
+  ];
+  const plan = [
+    ['Semana 0', 'Lanzamiento: por qué, cómo y qué voy a probar', 'now'],
+    ['Semana 1', 'Preguntas trampa: ¿quién admite que no sabe? (prueba 3)'],
+    ['Semana 2', 'Lo que cuesta de verdad: velocidad y coste (prueba 9)'],
+    ['Semana 3', 'SQL (prueba 2)'],
+    ['Semana 4', 'Extraer datos de facturas (prueba 1)'],
+    ['Semana 5', 'Resumen largo + español frente a inglés (pruebas 4 y 5)'],
+    ['Semana 6', 'Escribir como yo (prueba 7)'],
+    ['Semana 7', 'Preguntar a mis notas, sin nube (prueba 8)'],
+    ['Semana 8', 'Caso de negocio + agente (pruebas 6 y 10) y la guía de decisión final']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('tests-body').innerHTML = tests.map(t => '<tr>' + t.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>').join('');
+  document.getElementById('plan-list').innerHTML = plan.map(p => '<li class="' + (p[2] || '') + '"><span class="wk">' + esc(p[0]) + '</span><span>' + esc(p[1]) + '</span><span class="st">' + (p[2] ? 'Publicada' : 'Próximamente') + '</span></li>').join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
