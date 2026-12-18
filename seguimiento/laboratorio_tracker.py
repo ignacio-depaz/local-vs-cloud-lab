@@ -136,11 +136,16 @@ def tarjeta(p, hoy):
         enl.append('<a href="%s">Nota en Obsidian</a>' % e(obsidian(p["nota"])))
     for x in p.get("enlaces", []):
         enl.append('<a href="%s">%s</a>' % (e(x["u"]), e(x["t"])))
-    if p.get("datos"):
-        enl.append('<span class="hilo">Datos en bruto (en el M5): <code>%s</code>%s</span>' % (
-            e(p["datos"]), " · ábrelos solo después de destapar" if idx(p.get("estado")) < idx("puntuada") else ""))
-    if p.get("hilo"):
+    if p.get("hilo_url"):
+        enl.append('<a href="%s">Hilo en Claude: «%s»</a>' % (e(p["hilo_url"]), e(p.get("hilo") or "abrir")))
+    elif p.get("hilo"):
         enl.append('<span class="hilo">Hilo en Claude: «%s»</span>' % e(p["hilo"]))
+    datos = p.get("datos") or "~/Laboratorio/resultados/"
+    if idx(p.get("estado")) < idx("ejecutada"):
+        enl.append('<span class="hilo">Datos en bruto: se guardarán en <code>%s</code> (M5)</span>' % e(datos))
+    else:
+        enl.append('<span class="hilo">Datos en bruto (M5): <code>%s</code>%s</span>' % (
+            e(datos), " · ábrelos solo después de destapar" if idx(p.get("estado")) < idx("puntuada") else ""))
     coste = ("%.2f $" % p["coste"]) if p.get("coste") is not None else "—"
     return ('<article class="card prueba" id="p%d"><header><span class="num">%d</span><h3>%s</h3>%s</header>'
             '<p class="mide">%s</p>'

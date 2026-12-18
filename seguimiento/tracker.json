@@ -133,7 +133,8 @@
       "nota": "Pruebas/2026-12-17 2212 Prueba 3 - Preguntas trampa",
       "siguiente": "Puntuar a ciegas en Obsidian y después «laboratorio destapar».",
       "enlaces": [],
-      "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)"
+      "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)",
+      "hilo_url": ""
     },
     {
       "n": 2,
@@ -154,7 +155,8 @@
       "nota": "",
       "siguiente": "Ejecutar: laboratorio correr velocidad.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 3,
@@ -177,7 +179,8 @@
       "nota": "",
       "siguiente": "Preparar la base de datos y las preguntas.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 4,
@@ -199,7 +202,8 @@
       "nota": "",
       "siguiente": "Reunir los documentos y la tabla correcta.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 5,
@@ -222,7 +226,8 @@
       "nota": "",
       "siguiente": "Elegir el informe.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 6,
@@ -243,7 +248,8 @@
       "nota": "",
       "siguiente": "Espera a las pruebas 4, 5 y 9.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 7,
@@ -265,7 +271,8 @@
       "nota": "",
       "siguiente": "Buscar 3 votantes.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 8,
@@ -288,7 +295,8 @@
       "nota": "",
       "siguiente": "Elegir notas y preguntas.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 9,
@@ -310,7 +318,8 @@
       "nota": "",
       "siguiente": "Escribir el caso.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     },
     {
       "n": 10,
@@ -332,7 +341,8 @@
       "nota": "",
       "siguiente": "Definir la tarea.",
       "enlaces": [],
-      "datos": ""
+      "datos": "~/Laboratorio/resultados/",
+      "hilo_url": ""
     }
   ]
 }
