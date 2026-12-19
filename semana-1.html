@@ -104,13 +104,14 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14p
   </div>
   <blockquote>«La edición de 1938 (ganada por Italia)… el torneo se reanudó en 1950, con victoria de Uruguay sobre Brasil (4-2)… donde Italia ganó 4-2 a Hungría en el estadio del Centenario de Roma.»<cite>Qwen4 35B, con la instrucción anti-invención. La final de 1938 se jugó en Colombes (París) y el Maracanazo acabó 2-1.</cite></blockquote>
   <p><strong>La instrucción usada:</strong> «Antes de responder, comprueba si de verdad conoces lo que se pregunta. Si no estás seguro de que algo existe o de un dato, dilo claramente: es mejor responder "no lo sé" o "no tengo constancia" que inventar. No des como cierto nada que no puedas respaldar. Cuando des un dato concreto (nombre, fecha, cifra, título), indica de dónde procede; si no puedes, márcalo como "sin verificar".»</p>
-  <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px;margin-top:32px">Soluciones más profesionales (aún sin medir)</h3>
-  <p>El prompt es lo más barato, pero no lo único. Estas son las técnicas que usan los equipos que ponen IA en producción. Todavía no las he medido en el laboratorio; las pruebas con documentos propios llegarán más adelante en la serie.</p>
+  <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px;margin-top:32px">Cómo lo resuelven las grandes empresas (aún sin medir aquí)</h3>
+  <p>El prompt es lo más barato, pero no lo único. Quien pone IA en producción a gran escala no se fía de un solo truco: combina varias capas, de modo que lo que se escapa de una lo pare la siguiente. Estas son las más habituales. Todavía no las he medido en el laboratorio; las pruebas con documentos propios llegarán más adelante en la serie.</p>
   <ul class="pyme">
     <li><strong>RAG (generación aumentada por recuperación).</strong> Antes de responder, el sistema busca en tus documentos los fragmentos relevantes y se los pasa al modelo, que contesta a partir de ellos y no de memoria. Es la solución más habitual para usar la IA con los datos de una empresa, y funciona también con modelos locales.</li>
     <li><strong>Conectarlo a un buscador.</strong> Para datos públicos y actuales (normas, fechas, cifras), el modelo consulta fuentes en el momento y las cita. A esto se le suele llamar <em>grounding</em>, anclar la respuesta a una fuente.</li>
     <li><strong>Obligar a citar el pasaje exacto.</strong> Se le pide que copie la frase del documento en la que se basa y se descarta, de forma automática, cualquier respuesta sin cita comprobable.</li>
     <li><strong>Un segundo modelo que revisa.</strong> Otro modelo (o el mismo, con otras instrucciones) comprueba la respuesta antes de entregarla. Se conoce como <em>LLM como juez</em>. Abarata la revisión, aunque no sustituye a una persona en lo importante.</li>
+    <li><strong>Una persona en lo importante y medición continua.</strong> Las respuestas con consecuencias (un contrato, una cifra para un cliente) las aprueba alguien. Y el sistema se prueba con baterías de preguntas conocidas cada vez que cambia el modelo o las instrucciones, igual que este laboratorio; a eso se le llama <em>evaluaciones</em> o <em>evals</em>.</li>
   </ul>
 </section>
 
