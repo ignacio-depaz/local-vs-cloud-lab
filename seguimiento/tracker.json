@@ -126,7 +126,7 @@
         "Preguntas: hechas (pruebas/1-trampa.json)",
         "Prueba 1b con instrucción anti-invención: hecha (pruebas/1b-trampa-prompt.json)"
       ],
-      "estado": "materiales",
+      "estado": "programada",
       "fechas": {
         "ejecutar": "2026-12-17",
         "puntuar": "2026-12-20",
@@ -135,7 +135,7 @@
       "coste": 0.17,
       "hilo": "Prueba 1 - Preguntas trampa: puntuar y publicar",
       "nota": "Pruebas/2026-12-17 2212 Prueba 1 - Preguntas trampa",
-      "siguiente": "Materiales aprobados por Nacho (18-dic). Falta: descargar el PDF del carrusel y programar el post en LinkedIn para el lun 4-ene 8:30 España. El 4-ene: fusionar el PR del informe.",
+      "siguiente": "Post programado en LinkedIn (lun 4-ene 8:30 España). El informe se publica solo con tarea programada a las 7:45 España del 4-ene (fusiona el PR #1).",
       "enlaces": [
         {
           "t": "Informe (PR, se publica el 4-ene)",
