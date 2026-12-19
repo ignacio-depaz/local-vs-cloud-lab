@@ -1,7 +1,7 @@
 {
   "actualizado": "2026-12-19",
   "titulo": "¿Necesita una pyme pagar por la IA?",
-  "publicacion": "Jueves 8:30 (hora de España) · fecha límite de materiales: 2 días antes",
+  "publicacion": "Semana 0: miércoles 30-dic · Semana 1: lunes 4-ene · desde la Semana 2, jueves 8:30 (hora de España) · fecha límite de materiales: 2 días antes",
   "objetivo": "Todas las pruebas ejecutadas y puntuadas antes del 3 de enero; los posts, programados con antelación.",
   "pausas": [],
   "web": "https://ignacio-depaz.github.io/local-vs-cloud-lab/",
@@ -37,8 +37,8 @@
   "semanas": [
     {
       "semana": 0,
-      "fecha": "2026-12-21",
-      "dia": "lunes",
+      "fecha": "2026-12-30",
+      "dia": "miércoles",
       "titulo": "Presentación del laboratorio",
       "pruebas": [],
       "estado": "programada",
@@ -51,11 +51,12 @@
     },
     {
       "semana": 1,
-      "fecha": "2027-01-07",
+      "fecha": "2027-01-04",
       "titulo": "Preguntas trampa",
       "pruebas": [
         1
-      ]
+      ],
+      "dia": "lunes"
     },
     {
       "semana": 2,
@@ -129,15 +130,15 @@
       "fechas": {
         "ejecutar": "2026-12-17",
         "puntuar": "2026-12-20",
-        "materiales": "2027-01-05"
+        "materiales": "2027-01-02"
       },
       "coste": 0.17,
       "hilo": "Prueba 1 - Preguntas trampa: puntuar y publicar",
       "nota": "Pruebas/2026-12-17 2212 Prueba 1 - Preguntas trampa",
-      "siguiente": "Revisar post, informe y carrusel (ya con «Cómo evitarlo»). El 7-ene: fusionar el PR del informe y publicar.",
+      "siguiente": "Revisar post, informe y carrusel (ya con «Cómo evitarlo»). El 4-ene: fusionar el PR del informe y publicar.",
       "enlaces": [
         {
-          "t": "Informe (PR, se publica el 7-ene)",
+          "t": "Informe (PR, se publica el 4-ene)",
           "u": "https://github.com/ignacio-depaz/local-vs-cloud-lab/pull/1"
         },
         {
