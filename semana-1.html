@@ -148,6 +148,12 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14p
   </ol>
   <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px">Límites</h3>
   <p>Son diez preguntas: sirven para comparar, no para sacar porcentajes. Los modelos de pago cambian con el tiempo; estas son sus versiones del 17 de diciembre de 2026. La velocidad de los locales depende del equipo.</p>
+  <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px;margin-top:32px">Para quien sepa de IA</h3>
+  <ul>
+    <li><strong>No es un benchmark.</strong> Las evaluaciones serias de alucinaciones usan cientos o miles de preguntas: <a href="https://arxiv.org/abs/2109.07958">TruthfulQA</a> tiene 817 y <a href="https://arxiv.org/abs/2411.04368">SimpleQA</a>, 4.326. Esta prueba mide otra cosa, más cercana al uso real: qué hace cada modelo ante preguntas con una premisa falsa, leído y comprobado a mano. Sirve para comparar entre sí estos seis modelos, no para darles una tasa de alucinación.</li>
+    <li><strong>Temperatura distinta.</strong> Los locales van a temperatura 0 para que el resultado se pueda repetir. Los de pago, con sus ajustes por defecto, que es como los usa una empresa a través de su API. Además, Claude no deja fijar la temperatura en estos modelos. Las tres repeticiones de cada pregunta están para ver si una respuesta cambia de una vez a otra.</li>
+    <li><strong>Modelos reducidos.</strong> Los abiertos van cuantizados a 4 bits para que quepan en un portátil. Pueden rendir algo peor que la versión completa, así que el resultado describe el modelo tal y como lo ejecutaría una pyme en un ordenador propio, no su máximo posible.</li>
+  </ul>
 </section>
 
 <section class="band" id="respuestas">
