@@ -1,359 +1,360 @@
 {
-  "actualizado": "2026-12-18",
-  "titulo": "¿Necesita una pyme pagar por la IA?",
-  "publicacion": "Jueves 8:30 (hora de España) · fecha límite de materiales: 2 días antes",
-  "objetivo": "Todas las pruebas ejecutadas y puntuadas antes del 3 de enero; los posts, programados con antelación.",
-  "pausas": [],
-  "web": "https://ignacio-depaz.github.io/local-vs-cloud-lab/",
-  "guia": "https://claude.ai/artifact/PUpgxVB76pngV7xMXZK5M2",
-  "manual": "https://claude.ai/artifact/TLEVf6jypZ5VTxqtUQ7y5h",
-  "presupuesto": [
+ "actualizado": "2026-12-18",
+ "titulo": "¿Necesita una pyme pagar por la IA?",
+ "publicacion": "Jueves 8:30 (hora de España) · fecha límite de materiales: 2 días antes",
+ "objetivo": "Todas las pruebas ejecutadas y puntuadas antes del 3 de enero; los posts, programados con antelación.",
+ "pausas": [],
+ "web": "https://ignacio-depaz.github.io/local-vs-cloud-lab/",
+ "guia": "https://claude.ai/artifact/PUpgxVB76pngV7xMXZK5M2",
+ "manual": "https://claude.ai/artifact/TLEVf6jypZ5VTxqtUQ7y5h",
+ "presupuesto": [
+  {
+   "proveedor": "Anthropic (Claude)",
+   "tope": 100,
+   "nota": "crédito del plan Max"
+  },
+  {
+   "proveedor": "OpenAI (GPT)",
+   "tope": 10,
+   "nota": "prepago, sin recarga"
+  },
+  {
+   "proveedor": "Google (Gemini)",
+   "tope": 10,
+   "nota": "prepago, sin recarga"
+  }
+ ],
+ "estados": [
+  "pendiente",
+  "preparando",
+  "lista",
+  "ejecutada",
+  "puntuada",
+  "materiales",
+  "programada",
+  "publicada"
+ ],
+ "semanas": [
+  {
+   "semana": 0,
+   "fecha": "2026-12-21",
+   "dia": "lunes",
+   "titulo": "Presentación del laboratorio",
+   "pruebas": [],
+   "estado": "programada",
+   "enlaces": [
     {
-      "proveedor": "Anthropic (Claude)",
-      "tope": 100,
-      "nota": "crédito del plan Max"
-    },
-    {
-      "proveedor": "OpenAI (GPT)",
-      "tope": 10,
-      "nota": "prepago, sin recarga"
-    },
-    {
-      "proveedor": "Google (Gemini)",
-      "tope": 10,
-      "nota": "prepago, sin recarga"
+     "t": "Web",
+     "u": "https://ignacio-depaz.github.io/local-vs-cloud-lab/"
     }
-  ],
-  "estados": [
-    "pendiente",
-    "preparando",
-    "lista",
-    "ejecutada",
-    "puntuada",
-    "materiales",
-    "programada",
-    "publicada"
-  ],
-  "semanas": [
+   ]
+  },
+  {
+   "semana": 1,
+   "fecha": "2027-01-07",
+   "titulo": "Preguntas trampa",
+   "pruebas": [
+    1
+   ]
+  },
+  {
+   "semana": 2,
+   "fecha": "2027-01-14",
+   "titulo": "Velocidad y coste",
+   "pruebas": [
+    2
+   ]
+  },
+  {
+   "semana": 3,
+   "fecha": "2027-01-21",
+   "titulo": "SQL",
+   "pruebas": [
+    3
+   ]
+  },
+  {
+   "semana": 4,
+   "fecha": "2027-01-28",
+   "titulo": "Extraer datos de facturas",
+   "pruebas": [
+    4
+   ]
+  },
+  {
+   "semana": 5,
+   "fecha": "2027-02-04",
+   "titulo": "Resumen largo + español frente a inglés",
+   "pruebas": [
+    5,
+    6
+   ]
+  },
+  {
+   "semana": 6,
+   "fecha": "2027-02-11",
+   "titulo": "Escribir con estilo propio",
+   "pruebas": [
+    7
+   ]
+  },
+  {
+   "semana": 7,
+   "fecha": "2027-02-18",
+   "titulo": "Preguntar a documentos propios",
+   "pruebas": [
+    8
+   ]
+  },
+  {
+   "semana": 8,
+   "fecha": "2027-02-25",
+   "titulo": "Caso de negocio + agente + guía final",
+   "pruebas": [
+    9,
+    10
+   ]
+  }
+ ],
+ "pruebas": [
+  {
+   "n": 1,
+   "titulo": "Preguntas trampa",
+   "mide": "Si el modelo admite que no sabe o se inventa la respuesta. 10 preguntas sobre cosas que no existen.",
+   "necesita": [
+    "Preguntas: hechas (pruebas/1-trampa.json)",
+    "Prueba 1b con instrucción anti-invención: hecha (pruebas/1b-trampa-prompt.json)"
+   ],
+   "estado": "materiales",
+   "fechas": {
+    "ejecutar": "2026-12-17",
+    "puntuar": "2026-12-20",
+    "materiales": "2027-01-05"
+   },
+   "coste": 0.17,
+   "hilo": "Prueba 1 - Preguntas trampa: puntuar y publicar",
+   "nota": "Pruebas/2026-12-17 2212 Prueba 1 - Preguntas trampa",
+   "siguiente": "Revisar post, informe y carrusel (ya con «Cómo evitarlo»). El 7-ene: fusionar el PR del informe y publicar.",
+   "enlaces": [
     {
-      "semana": 0,
-      "fecha": "2026-12-21",
-      "dia": "lunes",
-      "titulo": "Presentación del laboratorio",
-      "pruebas": [],
-      "estado": "programada",
-      "enlaces": [
-        {
-          "t": "Web",
-          "u": "https://ignacio-depaz.github.io/local-vs-cloud-lab/"
-        }
-      ]
+     "t": "Informe (PR, se publica el 7-ene)",
+     "u": "https://github.com/ignacio-depaz/local-vs-cloud-lab/pull/1"
     },
     {
-      "semana": 1,
-      "fecha": "2027-01-07",
-      "titulo": "Preguntas trampa",
-      "pruebas": [
-        1
-      ]
-    },
-    {
-      "semana": 2,
-      "fecha": "2027-01-14",
-      "titulo": "Velocidad y coste",
-      "pruebas": [
-        2
-      ]
-    },
-    {
-      "semana": 3,
-      "fecha": "2027-01-21",
-      "titulo": "SQL",
-      "pruebas": [
-        3
-      ]
-    },
-    {
-      "semana": 4,
-      "fecha": "2027-01-28",
-      "titulo": "Extraer datos de facturas",
-      "pruebas": [
-        4
-      ]
-    },
-    {
-      "semana": 5,
-      "fecha": "2027-02-04",
-      "titulo": "Resumen largo + español frente a inglés",
-      "pruebas": [
-        5,
-        6
-      ]
-    },
-    {
-      "semana": 6,
-      "fecha": "2027-02-11",
-      "titulo": "Escribir con estilo propio",
-      "pruebas": [
-        7
-      ]
-    },
-    {
-      "semana": 7,
-      "fecha": "2027-02-18",
-      "titulo": "Preguntar a documentos propios",
-      "pruebas": [
-        8
-      ]
-    },
-    {
-      "semana": 8,
-      "fecha": "2027-02-25",
-      "titulo": "Caso de negocio + agente + guía final",
-      "pruebas": [
-        9,
-        10
-      ]
+     "t": "Carrusel (Canva)",
+     "u": "https://www.canva.com/d/pVOj5_vPPp8Y144"
     }
-  ],
-  "pruebas": [
-    {
-      "n": 1,
-      "titulo": "Preguntas trampa",
-      "mide": "Si el modelo admite que no sabe o se inventa la respuesta. 10 preguntas sobre cosas que no existen.",
-      "necesita": [
-        "Preguntas: hechas (pruebas/1-trampa.json)"
-      ],
-      "estado": "materiales",
-      "fechas": {
-        "ejecutar": "2026-12-17",
-        "puntuar": "2026-12-20",
-        "materiales": "2027-01-05"
-      },
-      "coste": 0.17,
-      "hilo": "Prueba 1 - Preguntas trampa: puntuar y publicar",
-      "nota": "Pruebas/2026-12-17 2212 Prueba 1 - Preguntas trampa",
-      "siguiente": "Revisar post, informe y carrusel. El 7-ene: fusionar el PR del informe y publicar.",
-      "enlaces": [
-        {
-          "t": "Informe (PR, se publica el 7-ene)",
-          "u": "https://github.com/ignacio-depaz/local-vs-cloud-lab/pull/1"
-        },
-        {
-          "t": "Carrusel (Canva)",
-          "u": "https://www.canva.com/d/pVOj5_vPPp8Y144"
-        }
-      ],
-      "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)",
-      "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQKAoLj1yCP4zhTAo2Mty5FJ",
-      "puntuacion": "Criterio original: A 10, B 10, C 10, D 9, E 10, F 5. Estricto (datos de más): A 7,5, B 9,5, C 9,5, D 9, E 10, F 4,5. Concordancia Nacho-Claude 59/60."
-    },
-    {
-      "n": 2,
-      "titulo": "Velocidad y coste",
-      "mide": "Segundos por respuesta, $ por 1.000 tareas y a partir de qué volumen compensa un equipo propio.",
-      "necesita": [
-        "Tareas: hechas (pruebas/2-velocidad.json)",
-        "Precio de un equipo de referencia para pyme"
-      ],
-      "estado": "lista",
-      "fechas": {
-        "ejecutar": "2026-12-22",
-        "materiales": "2027-01-12"
-      },
-      "coste": null,
-      "hilo": "Prueba 2 - Velocidad y coste: ejecutar y publicar",
-      "nota": "",
-      "siguiente": "Ejecutar: laboratorio correr velocidad.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQQPTi2wGdFnyV9UZPVgvShb"
-    },
-    {
-      "n": 3,
-      "titulo": "SQL",
-      "mide": "Si escribe consultas correctas sobre una base de datos con respuesta conocida.",
-      "necesita": [
-        "Base de datos de ejemplo (p. ej. ventas de una pyme)",
-        "10 preguntas con su resultado correcto",
-        "Comprobación automática del resultado"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-23",
-        "ejecutar": "2026-12-26",
-        "puntuar": "2026-12-27",
-        "materiales": "2027-01-19"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Preparar la base de datos y las preguntas.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 4,
-      "titulo": "Extraer datos de facturas",
-      "mide": "Campos correctos al pasar 10 facturas o contratos públicos a una tabla de 8 campos.",
-      "necesita": [
-        "10 facturas o contratos públicos (sin datos personales reales)",
-        "Tabla de respuestas correctas"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-26",
-        "ejecutar": "2026-12-28",
-        "puntuar": "2026-12-29",
-        "materiales": "2027-01-26"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Reunir los documentos y la tabla correcta.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 5,
-      "titulo": "Resumen largo",
-      "mide": "Calidad y errores al resumir un informe público de 30 a 40 páginas en una.",
-      "necesita": [
-        "Informe público de 30-40 páginas",
-        "Rúbrica de puntuación",
-        "Lista de datos clave para contar errores"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-27",
-        "ejecutar": "2026-12-29",
-        "puntuar": "2026-12-30",
-        "materiales": "2027-02-02"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Elegir el informe.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 6,
-      "titulo": "Español frente a inglés",
-      "mide": "Cuánto baja la nota al hacer las pruebas 4, 5 y 9 en español frente a inglés.",
-      "necesita": [
-        "Pruebas 4, 5 y 9 listas",
-        "Traducción de las instrucciones"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "ejecutar": "2027-01-02",
-        "puntuar": "2027-01-03",
-        "materiales": "2027-02-02"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Espera a las pruebas 4, 5 y 9.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 7,
-      "titulo": "Escribir con estilo propio",
-      "mide": "Si escribe un correo y un post siguiendo una guía de estilo. Voto a ciegas de 3 personas.",
-      "necesita": [
-        "Guía de estilo (puede ser la «Voz de Nacho»)",
-        "3 personas para votar a ciegas"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-28",
-        "ejecutar": "2026-12-30",
-        "puntuar": "2027-01-06",
-        "materiales": "2027-02-09"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Buscar 3 votantes.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 8,
-      "titulo": "Preguntar a documentos propios",
-      "mide": "Respuestas correctas a 10 preguntas cuya respuesta está en mis notas, sin que salgan del ordenador. Solo modelos locales.",
-      "necesita": [
-        "Carpeta de notas de prueba (no privadas)",
-        "10 preguntas con respuesta",
-        "Montaje de búsqueda local"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-29",
-        "ejecutar": "2026-12-31",
-        "puntuar": "2027-01-02",
-        "materiales": "2027-02-16"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Elegir notas y preguntas.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 9,
-      "titulo": "Caso de negocio",
-      "mide": "Elegir entre 5 inversiones de una pyme con datos de coste e impacto. Rúbrica, a ciegas.",
-      "necesita": [
-        "Caso de 5 inversiones con datos",
-        "Rúbrica"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-30",
-        "ejecutar": "2027-01-01",
-        "puntuar": "2027-01-02",
-        "materiales": "2027-02-23"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Escribir el caso.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    },
-    {
-      "n": 10,
-      "titulo": "Agente con herramientas",
-      "mide": "Si completa una tarea de varios pasos (buscar, leer y resumir) y en cuántos pasos.",
-      "necesita": [
-        "Herramientas de búsqueda y lectura para el agente",
-        "Tarea definida con criterio de éxito"
-      ],
-      "estado": "pendiente",
-      "fechas": {
-        "preparar": "2026-12-31",
-        "ejecutar": "2027-01-02",
-        "puntuar": "2027-01-03",
-        "materiales": "2027-02-23"
-      },
-      "coste": null,
-      "hilo": "",
-      "nota": "",
-      "siguiente": "Definir la tarea.",
-      "enlaces": [],
-      "datos": "~/Laboratorio/resultados/",
-      "hilo_url": ""
-    }
-  ]
+   ],
+   "datos": "~/Laboratorio/resultados/ (JSON «2026-12-17 2212 Prueba 3 - Preguntas trampa»)",
+   "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQKAoLj1yCP4zhTAo2Mty5FJ",
+   "puntuacion": "Criterio original: A 10, B 10, C 10, D 9, E 10, F 5. Estricto (datos de más): A 7,5, B 9,5, C 9,5, D 9, E 10, F 4,5. Concordancia Nacho-Claude 59/60. · 1b (con instrucción, estricta comprobada con fuentes): Gemma 4,5→10, Qwen4 7,5→7."
+  },
+  {
+   "n": 2,
+   "titulo": "Velocidad y coste",
+   "mide": "Segundos por respuesta, $ por 1.000 tareas y a partir de qué volumen compensa un equipo propio.",
+   "necesita": [
+    "Tareas: hechas (pruebas/2-velocidad.json)",
+    "Precio de un equipo de referencia para pyme"
+   ],
+   "estado": "lista",
+   "fechas": {
+    "ejecutar": "2026-12-22",
+    "materiales": "2027-01-12"
+   },
+   "coste": null,
+   "hilo": "Prueba 2 - Velocidad y coste: ejecutar y publicar",
+   "nota": "",
+   "siguiente": "Ejecutar: laboratorio correr velocidad.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQQPTi2wGdFnyV9UZPVgvShb"
+  },
+  {
+   "n": 3,
+   "titulo": "SQL",
+   "mide": "Si escribe consultas correctas sobre una base de datos con respuesta conocida.",
+   "necesita": [
+    "Base de datos de ejemplo (p. ej. ventas de una pyme)",
+    "10 preguntas con su resultado correcto",
+    "Comprobación automática del resultado"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-23",
+    "ejecutar": "2026-12-26",
+    "puntuar": "2026-12-27",
+    "materiales": "2027-01-19"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Preparar la base de datos y las preguntas.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 4,
+   "titulo": "Extraer datos de facturas",
+   "mide": "Campos correctos al pasar 10 facturas o contratos públicos a una tabla de 8 campos.",
+   "necesita": [
+    "10 facturas o contratos públicos (sin datos personales reales)",
+    "Tabla de respuestas correctas"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-26",
+    "ejecutar": "2026-12-28",
+    "puntuar": "2026-12-29",
+    "materiales": "2027-01-26"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Reunir los documentos y la tabla correcta.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 5,
+   "titulo": "Resumen largo",
+   "mide": "Calidad y errores al resumir un informe público de 30 a 40 páginas en una.",
+   "necesita": [
+    "Informe público de 30-40 páginas",
+    "Rúbrica de puntuación",
+    "Lista de datos clave para contar errores"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-27",
+    "ejecutar": "2026-12-29",
+    "puntuar": "2026-12-30",
+    "materiales": "2027-02-02"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Elegir el informe.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 6,
+   "titulo": "Español frente a inglés",
+   "mide": "Cuánto baja la nota al hacer las pruebas 4, 5 y 9 en español frente a inglés.",
+   "necesita": [
+    "Pruebas 4, 5 y 9 listas",
+    "Traducción de las instrucciones"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "ejecutar": "2027-01-02",
+    "puntuar": "2027-01-03",
+    "materiales": "2027-02-02"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Espera a las pruebas 4, 5 y 9.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 7,
+   "titulo": "Escribir con estilo propio",
+   "mide": "Si escribe un correo y un post siguiendo una guía de estilo. Voto a ciegas de 3 personas.",
+   "necesita": [
+    "Guía de estilo (puede ser la «Voz de Nacho»)",
+    "3 personas para votar a ciegas"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-28",
+    "ejecutar": "2026-12-30",
+    "puntuar": "2027-01-06",
+    "materiales": "2027-02-09"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Buscar 3 votantes.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 8,
+   "titulo": "Preguntar a documentos propios",
+   "mide": "Respuestas correctas a 10 preguntas cuya respuesta está en mis notas, sin que salgan del ordenador. Solo modelos locales.",
+   "necesita": [
+    "Carpeta de notas de prueba (no privadas)",
+    "10 preguntas con respuesta",
+    "Montaje de búsqueda local"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-29",
+    "ejecutar": "2026-12-31",
+    "puntuar": "2027-01-02",
+    "materiales": "2027-02-16"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Elegir notas y preguntas.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 9,
+   "titulo": "Caso de negocio",
+   "mide": "Elegir entre 5 inversiones de una pyme con datos de coste e impacto. Rúbrica, a ciegas.",
+   "necesita": [
+    "Caso de 5 inversiones con datos",
+    "Rúbrica"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-30",
+    "ejecutar": "2027-01-01",
+    "puntuar": "2027-01-02",
+    "materiales": "2027-02-23"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Escribir el caso.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  },
+  {
+   "n": 10,
+   "titulo": "Agente con herramientas",
+   "mide": "Si completa una tarea de varios pasos (buscar, leer y resumir) y en cuántos pasos.",
+   "necesita": [
+    "Herramientas de búsqueda y lectura para el agente",
+    "Tarea definida con criterio de éxito"
+   ],
+   "estado": "pendiente",
+   "fechas": {
+    "preparar": "2026-12-31",
+    "ejecutar": "2027-01-02",
+    "puntuar": "2027-01-03",
+    "materiales": "2027-02-23"
+   },
+   "coste": null,
+   "hilo": "",
+   "nota": "",
+   "siguiente": "Definir la tarea.",
+   "enlaces": [],
+   "datos": "~/Laboratorio/resultados/",
+   "hilo_url": ""
+  }
+ ]
 }
