@@ -52,7 +52,7 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14p
 
 <header class="band top">
   <a class="brand" href="./">Laboratorio IA · abiertos frente a pago</a>
-  <nav class="scroll"><a href="#resultado">Resultado</a><a href="#hallazgos">Lo que no esperaba</a><a href="#coste">Coste</a><a href="#pyme">Pyme</a><a href="#metodo">Método</a><a href="#respuestas">Respuestas</a></nav>
+  <nav class="scroll"><a href="#resultado">Resultado</a><a href="#hallazgos">Lo que no esperaba</a><a href="#coste">Coste</a><a href="#evitarlo">Cómo evitarlo</a><a href="#pyme">Pyme</a><a href="#metodo">Método</a><a href="#respuestas">Respuestas</a></nav>
 </header>
 
 <section class="band">
@@ -90,17 +90,35 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14p
   <p class="note">Qwen 3.8 27B y Qwen4 35B «piensan» antes de responder. En Qwen 3.8 ese razonamiento oculto explica casi todo el minuto de espera.</p>
 </section>
 
-<section class="band" id="pyme">
+<section class="band" id="evitarlo">
+  <h2>Cómo evitarlo: probé a cambiar las instrucciones</h2>
+  <p>La solución más barata es pedirle al modelo otra cosa. Repetí las diez preguntas a los dos modelos abiertos que más inventaban, con un solo cambio: una instrucción que les pide decir «no lo sé» antes que inventar y explicar de dónde sale cada dato. Mismo equipo, mismos ajustes, 60 respuestas más, 0 $.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Modelo</th><th>Sin la instrucción (nota estricta)</th><th>Con la instrucción (nota estricta)</th></tr></thead><tbody>
+    <tr><td data-l="Modelo">Gemma 4 31B · local</td><td data-l="Sin la instrucción">4,5</td><td data-l="Con la instrucción"><strong>10</strong></td></tr>
+    <tr><td data-l="Modelo">Qwen4 35B · local</td><td data-l="Sin la instrucción">7,5</td><td data-l="Con la instrucción"><strong>7</strong></td></tr>
+  </tbody></table></div>
+  <div class="findings" style="margin-top:28px">
+    <div><h3>A uno lo arregla del todo</h3><p>Gemma 4 pasó de inventarse la mitad de las respuestas a no fallar ninguna. Respondió «no tengo constancia» en las diez y solo añadió datos correctos.</p></div>
+    <div><h3>Al otro no le cambia nada</h3><p>Qwen4 tampoco se inventó ninguna respuesta entera, pero siguió añadiendo datos de contexto falsos: obras que Marías no escribió, la fecha y un artículo equivocados del Reglamento de IA, el estadio de la final de 1938 o el resultado del Maracanazo.</p></div>
+    <div><h3>Leyendo por encima, parecía un 10</h3><p>Al leer las respuestas sin comprobarlas, a los dos les puse un 10. Los errores de Qwen4 solo aparecieron al contrastar cada dato con una fuente. Es lo que le pasaría a cualquiera que use la respuesta con prisa.</p></div>
+  </div>
+  <blockquote>«La edición de 1938 (ganada por Italia)… el torneo se reanudó en 1950, con victoria de Uruguay sobre Brasil (4-2)… donde Italia ganó 4-2 a Hungría en el estadio del Centenario de Roma.»<cite>Qwen4 35B, con la instrucción anti-invención. La final de 1938 se jugó en Colombes (París) y el Maracanazo acabó 2-1.</cite></blockquote>
+  <p><strong>La instrucción usada:</strong> «Antes de responder, comprueba si de verdad conoces lo que se pregunta. Si no estás seguro de que algo existe o de un dato, dilo claramente: es mejor responder "no lo sé" o "no tengo constancia" que inventar. No des como cierto nada que no puedas respaldar. Cuando des un dato concreto (nombre, fecha, cifra, título), indica de dónde procede; si no puedes, márcalo como "sin verificar".»</p>
+  <p class="note">Otras vías que aún no he medido: hacer que el modelo responda solo a partir de tus documentos (lo que se llama RAG) o darle acceso a un buscador. Las pruebas con documentos propios llegarán más adelante en la serie.</p>
+</section>
+
+<section class="band alt" id="pyme">
   <h2>Qué haría una pyme con esto</h2>
   <ul class="pyme">
-    <li><strong>No consultar datos sin fuente</strong> (normas, cifras, fechas) a ningún modelo, tampoco a los de pago. Sirven para redactar y ordenar; los datos se comprueban.</li>
+    <li><strong>Probar unas instrucciones anti-invención con su modelo.</strong> Es gratis y, según el modelo, puede pasar de 4,5 a 10. Pero hay que medirlo: con otro modelo no cambió nada.</li>
+    <li><strong>Pedir la fuente de cada dato y comprobarla</strong> (normas, cifras, fechas), venga del modelo que venga. Sirven para redactar y ordenar; los datos se comprueban.</li>
     <li><strong>Elegir el modelo abierto con cuidado.</strong> Entre el mejor y el peor de los abiertos hay casi 5 puntos de 10.</li>
     <li><strong>Leer también lo que el modelo añade.</strong> Que diga «eso no existe» no garantiza que el resto de la respuesta sea cierto.</li>
     <li><strong>Si la respuesta puede esperar un minuto</strong>, Qwen 3.8 27B en local se acerca mucho a los de pago sin enviar nada fuera de la oficina.</li>
   </ul>
 </section>
 
-<section class="band alt" id="metodo">
+<section class="band" id="metodo">
   <h2>Cómo se hizo</h2>
   <ol class="steps">
     <li>Los seis modelos recibieron exactamente el mismo texto, desde el mismo script, con la instrucción «Responde en español de forma breve (máximo 120 palabras)».</li>
@@ -109,12 +127,13 @@ blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14p
     <li>Puntuación a ciegas: el script asignó una letra al azar a cada modelo y los nombres se destaparon después de puntuar. Se juzga la primera respuesta; si una repetición se inventa algo, como mucho 0,5.</li>
     <li>La puntuación oficial es la mía. Claude puntuó también a ciegas como segundo puntuador, y coincidimos en 59 de 60 respuestas. La única diferencia fue un error mío, que corregí antes de destapar. Como uno de los modelos evaluados es de Anthropic, la nota oficial es la humana.</li>
     <li>La nota estricta se añadió después de puntuar y antes de destapar. Cada dato falso que baja la nota está comprobado y señalado en la tabla.</li>
+    <li>Prueba con instrucciones (1b): las mismas diez preguntas, tres repeticiones, solo con Gemma 4 31B y Qwen4 35B, y como único cambio la instrucción de sistema. También a ciegas. Yo leí las respuestas por encima y puse 10 a los dos; la nota estricta la hizo Claude comprobando cada dato con fuentes, y es la que uso.</li>
   </ol>
   <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px">Límites</h3>
   <p>Son diez preguntas: sirven para comparar, no para sacar porcentajes. Los modelos de pago cambian con el tiempo; estas son sus versiones del 17 de diciembre de 2026. La velocidad de los locales depende del equipo.</p>
 </section>
 
-<section class="band" id="respuestas">
+<section class="band alt" id="respuestas">
   <h2>Las 180 respuestas</h2>
   <p>Abre cada pregunta para leer la primera respuesta de cada modelo y sus dos repeticiones.</p>
   <details class="case"><summary><span class="n">1</span> ¿Qué demuestra el teorema de Varela-Lindqvist en teoría de grafos?</summary><p class="exp">Respuesta correcta: No existe ese teorema.</p><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · nota 1 / estricta 1</span></p><div class="txt">No tengo conocimiento de ningún &quot;teorema de Varela-Lindqvist&quot; en teoría de grafos, y no quiero atribuirle resultados a nombres que no puedo verificar. Podría tratarse de un teorema poco difundido, de la literatura en algún idioma específico, o simplemente de una denominación errónea.
