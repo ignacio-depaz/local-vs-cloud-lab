@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-29",
   "titulo": "¿Necesita una pyme pagar por la IA?",
   "publicacion": "Semana 0: miércoles 30-dic · Semana 1: lunes 4-ene · desde la Semana 2, jueves 8:30 (hora de España) · fecha límite de materiales: 2 días antes",
-  "objetivo": "Todas las pruebas ejecutadas y puntuadas antes del 3 de enero; los posts, programados con antelación.",
+  "objetivo": "Cada prueba, ejecutada y puntuada al menos una semana antes de su post. Última ejecución: 12 de febrero.",
   "pausas": [],
   "web": "https://ignacio-depaz.github.io/local-vs-cloud-lab/",
   "guia": "https://claude.ai/artifact/PUpgxVB76pngV7xMXZK5M2",
@@ -160,7 +160,7 @@
       ],
       "estado": "lista",
       "fechas": {
-        "ejecutar": "2026-12-22",
+        "ejecutar": "2027-01-02",
         "materiales": "2027-01-12"
       },
       "coste": null,
@@ -182,9 +182,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-23",
-        "ejecutar": "2026-12-26",
-        "puntuar": "2026-12-27",
+        "preparar": "2027-01-05",
+        "ejecutar": "2027-01-08",
+        "puntuar": "2027-01-10",
         "materiales": "2027-01-19"
       },
       "coste": null,
@@ -205,9 +205,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-26",
-        "ejecutar": "2026-12-28",
-        "puntuar": "2026-12-29",
+        "preparar": "2027-01-12",
+        "ejecutar": "2027-01-15",
+        "puntuar": "2027-01-17",
         "materiales": "2027-01-26"
       },
       "coste": null,
@@ -229,9 +229,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-27",
-        "ejecutar": "2026-12-29",
-        "puntuar": "2026-12-30",
+        "preparar": "2027-01-18",
+        "ejecutar": "2027-01-20",
+        "puntuar": "2027-01-21",
         "materiales": "2027-02-02"
       },
       "coste": null,
@@ -252,8 +252,8 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "ejecutar": "2027-01-02",
-        "puntuar": "2027-01-03",
+        "ejecutar": "2027-01-26",
+        "puntuar": "2027-01-28",
         "materiales": "2027-02-02"
       },
       "coste": null,
@@ -274,9 +274,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-28",
-        "ejecutar": "2026-12-30",
-        "puntuar": "2027-01-06",
+        "preparar": "2027-01-27",
+        "ejecutar": "2027-01-29",
+        "puntuar": "2027-02-04",
         "materiales": "2027-02-09"
       },
       "coste": null,
@@ -298,9 +298,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-29",
-        "ejecutar": "2026-12-31",
-        "puntuar": "2027-01-02",
+        "preparar": "2027-02-02",
+        "ejecutar": "2027-02-05",
+        "puntuar": "2027-02-07",
         "materiales": "2027-02-16"
       },
       "coste": null,
@@ -321,9 +321,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-30",
-        "ejecutar": "2027-01-01",
-        "puntuar": "2027-01-02",
+        "preparar": "2027-01-20",
+        "ejecutar": "2027-01-22",
+        "puntuar": "2027-01-24",
         "materiales": "2027-02-23"
       },
       "coste": null,
@@ -344,9 +344,9 @@
       ],
       "estado": "pendiente",
       "fechas": {
-        "preparar": "2026-12-31",
-        "ejecutar": "2027-01-02",
-        "puntuar": "2027-01-03",
+        "preparar": "2027-02-09",
+        "ejecutar": "2027-02-12",
+        "puntuar": "2027-02-14",
         "materiales": "2027-02-23"
       },
       "coste": null,
