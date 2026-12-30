@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto tarda y cuánto cuesta la IA? · Semana 2 · Laboratorio IA</title>
+<meta name="description" content="Semana 2 del laboratorio: tres tareas de oficina a 3 modelos abiertos en local y 3 de pago. Segundos por respuesta, coste por 1.000 tareas y cuándo compensa un equipo propio.">
+<meta property="og:title" content="¿Cuánto tarda y cuánto cuesta la IA? · Semana 2">
+<meta property="og:description" content="La nube cuesta de 3 a 7 $ por 1.000 tareas. En local, un modelo MoE va casi tan rápido como la nube y otro denso tarda 2,5 minutos en un correo.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ignacio-depaz.github.io/local-vs-cloud-lab/semana-2.html">
+<meta property="og:image" content="https://ignacio-depaz.github.io/local-vs-cloud-lab/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+
+.chart svg{width:100%;max-width:760px;height:auto;display:block}
+.c-n{font:600 14px Inter,sans-serif;fill:var(--ink)}
+.c-t{font:13px Inter,sans-serif;fill:var(--muted)}
+.c-v{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.c-g{stroke:var(--rule);stroke-width:1}
+.b-1{fill:light-dark(#c5d6d7,#2c4447)}
+.b-2{fill:light-dark(#7fa7aa,#4f8589)}
+.b-3{fill:var(--teal)}
+.bar:hover rect:not([fill=transparent]){opacity:.8}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin:0 0 8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.legend .l1::before{background:light-dark(#c5d6d7,#2c4447)}
+.legend .l2::before{background:light-dark(#7fa7aa,#4f8589)}
+.legend .l3::before{background:var(--teal)}
+.tot td{font-weight:600;border-top:2px solid var(--rule)}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-block:12px 20px}
+.findings>div{border-top:3px solid var(--teal);padding-top:12px}
+.findings h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:22px;margin:0 0 6px}
+.findings p{margin:0}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--teal);background:var(--alt);max-width:70ch}
+blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:14px;margin-top:6px}
+.case{border-bottom:1px solid var(--rule);padding:10px 0}
+.case>summary{cursor:pointer;font-weight:600;padding:6px 0}
+.case .n{display:inline-block;min-width:1.6em;color:var(--teal)}
+.exp{color:var(--teal);font-weight:600;margin:6px 0 12px}
+.ans{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--rule)}
+.who{font-weight:600;margin:0 0 4px}
+.who span{font-weight:400;color:var(--muted);font-size:14px}
+.txt{white-space:pre-wrap;max-width:75ch;font-size:15px}
+.rep summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:6px}
+.pyme{padding-left:1.2em}
+.pyme li{margin-bottom:8px;max-width:70ch}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <a class="brand" href="./">Laboratorio IA · abiertos frente a pago</a>
+  <nav class="scroll"><a href="#resultado">Resultado</a><a href="#hallazgos">Lo que no esperaba</a><a href="#coste">Coste</a><a href="#trampa">Una trampa</a><a href="#pyme">Pyme</a><a href="#glosario">Glosario</a><a href="#metodo">Método</a><a href="#respuestas">Respuestas</a></nav>
+</header>
+
+<section class="band">
+  <p class="kicker">Laboratorio IA · Semana 2 de 8 · Prueba 2: velocidad y coste</p>
+  <h1>¿Cuánto tarda y cuánto cuesta la IA?</h1>
+  <p class="sub" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--teal);margin:0 0 18px">La nube es baratísima. En local, elegir bien el modelo importa más que el ordenador.</p>
+  <p class="lead">Di a seis modelos tres tareas normales de oficina: una respuesta de una frase, un correo de 150 palabras y un informe de 600 palabras para un comité de dirección. Esta vez no juzgué la calidad. Solo medí el reloj y la factura.</p>
+  <p class="byline">Ignacio de Paz · 14 de enero de 2027 · <a href="./">Volver al laboratorio</a></p>
+</section>
+
+<section class="band alt" id="resultado">
+  <h2>La nube, entre 1 y 25 segundos. En local, de 1 segundo a casi 3 minutos</h2>
+  <p>Segundos hasta tener la respuesta completa (mediana de tres repeticiones). Cuanto más corta la barra, mejor.</p>
+  <p class="legend" aria-hidden="true"><span class="l1">Respuesta corta</span><span class="l2">Correo</span><span class="l3">Informe de 600 palabras</span></p>
+  <figure class="chart" style="margin:0"><svg viewBox="0 0 640 502" role="img" aria-labelledby="ch-t"><title id="ch-t">Segundos hasta tener la respuesta completa, por modelo y tarea</title><line x1="190.0" x2="190.0" y1="10" y2="472" class="c-g"/><text x="190.0" y="488" text-anchor="middle" class="c-t">0 s</text><line x1="326.7" x2="326.7" y1="10" y2="472" class="c-g"/><text x="326.7" y="488" text-anchor="middle" class="c-t">60 s</text><line x1="463.3" x2="463.3" y1="10" y2="472" class="c-g"/><text x="463.3" y="488" text-anchor="middle" class="c-t">120 s</text><line x1="600.0" x2="600.0" y1="10" y2="472" class="c-g"/><text x="600.0" y="488" text-anchor="middle" class="c-t">180 s</text><text x="178" y="38" text-anchor="end" class="c-n">Claude Sonnet 5.5</text><text x="178" y="56" text-anchor="end" class="c-t">de pago</text><g class="bar"><title>Claude Sonnet 5.5 · Respuesta corta: 1,0 s</title><rect x="190" y="18" width="450" height="20" fill="transparent"/><rect x="190" y="20" width="2.3" height="15" rx="3" class="b-1"/><text x="198.3" y="32" class="c-v">1,0</text></g><g class="bar"><title>Claude Sonnet 5.5 · Correo: 4,3 s</title><rect x="190" y="38" width="450" height="20" fill="transparent"/><rect x="190" y="40" width="9.9" height="15" rx="3" class="b-2"/><text x="205.9" y="52" class="c-v">4,3</text></g><g class="bar"><title>Claude Sonnet 5.5 · Informe de 600 palabras: 13,5 s</title><rect x="190" y="58" width="450" height="20" fill="transparent"/><rect x="190" y="60" width="30.7" height="15" rx="3" class="b-3"/><text x="226.7" y="72" class="c-v">13,5</text></g><text x="178" y="114" text-anchor="end" class="c-n">GPT-6.2 Sol</text><text x="178" y="132" text-anchor="end" class="c-t">de pago</text><g class="bar"><title>GPT-6.2 Sol · Respuesta corta: 2,0 s</title><rect x="190" y="94" width="450" height="20" fill="transparent"/><rect x="190" y="96" width="4.5" height="15" rx="3" class="b-1"/><text x="200.5" y="108" class="c-v">2,0</text></g><g class="bar"><title>GPT-6.2 Sol · Correo: 3,8 s</title><rect x="190" y="114" width="450" height="20" fill="transparent"/><rect x="190" y="116" width="8.7" height="15" rx="3" class="b-2"/><text x="204.7" y="128" class="c-v">3,8</text></g><g class="bar"><title>GPT-6.2 Sol · Informe de 600 palabras: 12,8 s</title><rect x="190" y="134" width="450" height="20" fill="transparent"/><rect x="190" y="136" width="29.1" height="15" rx="3" class="b-3"/><text x="225.1" y="148" class="c-v">12,8</text></g><text x="178" y="190" text-anchor="end" class="c-n">Gemini 4 Hydrogen</text><text x="178" y="208" text-anchor="end" class="c-t">de pago</text><g class="bar"><title>Gemini 4 Hydrogen · Respuesta corta: 3,1 s</title><rect x="190" y="170" width="450" height="20" fill="transparent"/><rect x="190" y="172" width="7.0" height="15" rx="3" class="b-1"/><text x="203.0" y="184" class="c-v">3,1</text></g><g class="bar"><title>Gemini 4 Hydrogen · Correo: 5,8 s</title><rect x="190" y="190" width="450" height="20" fill="transparent"/><rect x="190" y="192" width="13.3" height="15" rx="3" class="b-2"/><text x="209.3" y="204" class="c-v">5,8</text></g><g class="bar"><title>Gemini 4 Hydrogen · Informe de 600 palabras: 25,2 s</title><rect x="190" y="210" width="450" height="20" fill="transparent"/><rect x="190" y="212" width="57.5" height="15" rx="3" class="b-3"/><text x="253.5" y="224" class="c-v">25,2</text></g><text x="178" y="266" text-anchor="end" class="c-n">Qwen4 35B A3B</text><text x="178" y="284" text-anchor="end" class="c-t">en local</text><g class="bar"><title>Qwen4 35B A3B · Respuesta corta: 0,9 s</title><rect x="190" y="246" width="450" height="20" fill="transparent"/><rect x="190" y="248" width="2.0" height="15" rx="3" class="b-1"/><text x="198.0" y="260" class="c-v">0,9</text></g><g class="bar"><title>Qwen4 35B A3B · Correo: 7,2 s</title><rect x="190" y="266" width="450" height="20" fill="transparent"/><rect x="190" y="268" width="16.4" height="15" rx="3" class="b-2"/><text x="212.4" y="280" class="c-v">7,2</text></g><g class="bar"><title>Qwen4 35B A3B · Informe de 600 palabras: 19,9 s</title><rect x="190" y="286" width="450" height="20" fill="transparent"/><rect x="190" y="288" width="45.3" height="15" rx="3" class="b-3"/><text x="241.3" y="300" class="c-v">19,9</text></g><text x="178" y="342" text-anchor="end" class="c-n">Gemma 4 31B</text><text x="178" y="360" text-anchor="end" class="c-t">en local</text><g class="bar"><title>Gemma 4 31B · Respuesta corta: 1,5 s</title><rect x="190" y="322" width="450" height="20" fill="transparent"/><rect x="190" y="324" width="3.4" height="15" rx="3" class="b-1"/><text x="199.4" y="336" class="c-v">1,5</text></g><g class="bar"><title>Gemma 4 31B · Correo: 9,6 s</title><rect x="190" y="342" width="450" height="20" fill="transparent"/><rect x="190" y="344" width="21.8" height="15" rx="3" class="b-2"/><text x="217.8" y="356" class="c-v">9,6</text></g><g class="bar"><title>Gemma 4 31B · Informe de 600 palabras: 46,5 s</title><rect x="190" y="362" width="450" height="20" fill="transparent"/><rect x="190" y="364" width="106.0" height="15" rx="3" class="b-3"/><text x="302.0" y="376" class="c-v">46,5</text></g><text x="178" y="418" text-anchor="end" class="c-n">Qwen 3.8 27B</text><text x="178" y="436" text-anchor="end" class="c-t">en local</text><g class="bar"><title>Qwen 3.8 27B · Respuesta corta: 5,0 s</title><rect x="190" y="398" width="450" height="20" fill="transparent"/><rect x="190" y="400" width="11.5" height="15" rx="3" class="b-1"/><text x="207.5" y="412" class="c-v">5,0</text></g><g class="bar"><title>Qwen 3.8 27B · Correo: 155,6 s</title><rect x="190" y="418" width="450" height="20" fill="transparent"/><rect x="190" y="420" width="354.3" height="15" rx="3" class="b-2"/><text x="550.3" y="432" class="c-v">155,6</text></g><g class="bar"><title>Qwen 3.8 27B · Informe de 600 palabras: 174,4 s</title><rect x="190" y="438" width="450" height="20" fill="transparent"/><rect x="190" y="440" width="397.3" height="15" rx="3" class="b-3"/><text x="593.3" y="452" class="c-v">174,4</text></g></svg></figure>
+  <div class="scroll"><table class="stack"><thead><tr><th>Modelo</th><th>Dónde</th><th>Respuesta corta</th><th>Correo</th><th>Informe</th><th>Espera hasta la 1.ª palabra (informe)</th><th>Tokens por segundo</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td data-l="Dónde">de pago, por API</td><td data-l="Respuesta corta">1,0 s</td><td data-l="Correo">4,3 s</td><td data-l="Informe de 600 palabras">13,5 s</td><td data-l="Primera palabra (informe)">0,7 s</td><td data-l="Tokens/s">104</td></tr><tr><td>GPT-6.2 Sol</td><td data-l="Dónde">de pago, por API</td><td data-l="Respuesta corta">2,0 s</td><td data-l="Correo">3,8 s</td><td data-l="Informe de 600 palabras">12,8 s</td><td data-l="Primera palabra (informe)">0,9 s</td><td data-l="Tokens/s">53</td></tr><tr><td>Gemini 4 Hydrogen</td><td data-l="Dónde">de pago, por API</td><td data-l="Respuesta corta">3,1 s</td><td data-l="Correo">5,8 s</td><td data-l="Informe de 600 palabras">25,2 s</td><td data-l="Primera palabra (informe)">23,0 s</td><td data-l="Tokens/s">31</td></tr><tr><td>Qwen4 35B A3B</td><td data-l="Dónde">en local</td><td data-l="Respuesta corta">0,9 s</td><td data-l="Correo">7,2 s</td><td data-l="Informe de 600 palabras">19,9 s</td><td data-l="Primera palabra (informe)">8,9 s</td><td data-l="Tokens/s">76</td></tr><tr><td>Gemma 4 31B</td><td data-l="Dónde">en local</td><td data-l="Respuesta corta">1,5 s</td><td data-l="Correo">9,6 s</td><td data-l="Informe de 600 palabras">46,5 s</td><td data-l="Primera palabra (informe)">0,2 s</td><td data-l="Tokens/s">20</td></tr><tr><td>Qwen 3.8 27B</td><td data-l="Dónde">en local</td><td data-l="Respuesta corta">5,0 s</td><td data-l="Correo">155,6 s</td><td data-l="Informe de 600 palabras">174,4 s</td><td data-l="Primera palabra (informe)">144,2 s</td><td data-l="Tokens/s">26</td></tr></tbody></table></div>
+  <p class="note">Los tokens por segundo miden lo rápido que escribe el modelo una vez que empieza. La espera hasta la primera palabra incluye el tiempo que el modelo pasa razonando sin mostrar nada.</p>
+</section>
+
+<section class="band" id="hallazgos">
+  <h2>Lo que no esperaba</h2>
+  <div class="findings">
+    <div><h3>Dos minutos y medio para un correo</h3><p>Qwen 3.8 27B tardó unos 155 segundos en escribir un correo de 150 palabras. Por dos motivos. Antes de escribir, razona por dentro unos 3.800 tokens que no se ven. Y es un modelo denso: sus 27.000 millones de parámetros trabajan en cada token, así que escribe a solo 26 tokens por segundo.</p></div>
+    <div><h3>El más grande de los abiertos es el más rápido</h3><p>Qwen4 35B A3B tiene más parámetros que los otros dos abiertos, pero es un modelo MoE: en cada token solo trabajan unos 3.000 millones de sus 35.000 millones (eso significa «A3B»). Escribe a 76 tokens por segundo, el triple que Qwen 3.8, y termina el correo en 7 segundos, cerca de los de pago.</p></div>
+    <div><h3>La nube tampoco es instantánea</h3><p>Gemini 4 Hydrogen esperó unos 23 segundos antes de escribir la primera palabra del informe, porque también razona antes de contestar. Gemma 4 31B, en cambio, empieza en 0,2 segundos, aunque luego escribe despacio. Que un modelo «piense» se nota más en la espera que la diferencia entre local y nube.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="coste">
+  <h2>Mil tareas cuestan entre 3 y 7 $ en la nube</h2>
+  <p>Las 54 respuestas costaron 0,12 $ en total. El coste por 1.000 tareas es la media de las tres tareas, con los precios públicos por token de diciembre de 2026. En local, cada respuesta cuesta 0 $, pero el equipo de pruebas costó unos 4.800 $ (impuestos incluidos).</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Modelo</th><th>Dónde</th><th>Coste de la prueba (9 respuestas)</th><th>Coste por 1.000 tareas</th><th>El equipo de pruebas se paga a partir de</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5</td><td data-l="Dónde">de pago, por API</td><td data-l="Coste de la prueba">0,067 $</td><td data-l="Por 1.000 tareas">7,45 $</td><td data-l="El equipo se paga a partir de">640.000 tareas</td></tr><tr><td>GPT-6.2 Sol</td><td data-l="Dónde">de pago, por API</td><td data-l="Coste de la prueba">0,032 $</td><td data-l="Por 1.000 tareas">3,52 $</td><td data-l="El equipo se paga a partir de">1.360.000 tareas</td></tr><tr><td>Gemini 4 Hydrogen</td><td data-l="Dónde">de pago, por API</td><td data-l="Coste de la prueba">0,024 $</td><td data-l="Por 1.000 tareas">2,72 $</td><td data-l="El equipo se paga a partir de">1.760.000 tareas</td></tr><tr><td>Qwen4 35B A3B</td><td data-l="Dónde">en local</td><td data-l="Coste de la prueba">0 $</td><td data-l="Por 1.000 tareas">0 $</td><td data-l="El equipo se paga a partir de">—</td></tr><tr><td>Gemma 4 31B</td><td data-l="Dónde">en local</td><td data-l="Coste de la prueba">0 $</td><td data-l="Por 1.000 tareas">0 $</td><td data-l="El equipo se paga a partir de">—</td></tr><tr><td>Qwen 3.8 27B</td><td data-l="Dónde">en local</td><td data-l="Coste de la prueba">0 $</td><td data-l="Por 1.000 tareas">0 $</td><td data-l="El equipo se paga a partir de">—</td></tr></tbody></table></div>
+  <div class="findings" style="margin-top:28px">
+    <div><h3>Cuándo compensa un equipo propio</h3><p>Frente al modelo de pago más caro, el equipo se paga solo a partir de unas 640.000 tareas. Frente al más barato, a partir de 1,8 millones. Repartido en tres años, son entre 850 y 2.300 tareas cada día laborable.</p></div>
+    <div><h3>Podría con ello, pero pocas pymes llegan</h3><p>Qwen4 en local hace una tarea media en unos 9 segundos: unas 3.000 al día de una en una, en una jornada de 8 horas. Le da para ese volumen. Lo difícil es tenerlo: pocas pymes generan cientos de tareas de IA cada día.</p></div>
+    <div><h3>El ahorro no es el argumento</h3><p>Con estos precios, ir en local para ahorrar solo tiene sentido con mucho volumen. El motivo de peso para una pyme será otro: que los datos no salgan de la empresa.</p></div>
+  </div>
+  <p class="note">No incluye la luz, el mantenimiento ni el tiempo de quien lo monta, y el equipo sirve para más cosas que la IA.</p>
+</section>
+
+<section class="band" id="trampa">
+  <h2>Una trampa que me encontré: el límite de tokens</h2>
+  <p>En la primera ronda limité cada respuesta a 4.000 tokens, que parecían de sobra para un informe de 600 palabras. No lo eran para todos:</p>
+  <ul class="pyme">
+    <li><strong>Gemini 4 Hydrogen devolvió el informe en blanco</strong> las tres veces. Se gastó el límite razonando y no llegó a escribir nada.</li>
+    <li><strong>Qwen 3.8 27B lo dejó a medias</strong>, en unas 195 palabras de 600, por el mismo motivo.</li>
+  </ul>
+  <p>Subí el límite a 16.000 tokens y repetí la prueba entera, para que todos los resultados salgan de una sola ejecución con los mismos ajustes. A los modelos que ya terminaban bien no les cambió nada. La lección vale para cualquiera que use estos modelos: razonar se paga en tiempo y, en la nube, en tokens. Si el límite es corto, la respuesta puede salir vacía sin dar ningún error.</p>
+</section>
+
+<section class="band alt" id="pyme">
+  <h2>Qué haría una pyme con esto</h2>
+  <ul class="pyme">
+    <li><strong>Si la duda es el dinero, la nube.</strong> Mil tareas de oficina cuestan menos que un menú del día.</li>
+    <li><strong>Si la duda es la privacidad, en local, con un modelo MoE.</strong> Así la espera es parecida a la de la nube sin enviar nada fuera de la oficina.</li>
+    <li><strong>Mirar cuánto razona un modelo antes de elegirlo.</strong> Es lo que más se nota en la espera, tanto en local como en la nube.</li>
+    <li><strong>Revisar el límite de tokens</strong> si se usan modelos que razonan. Una respuesta vacía no siempre avisa.</li>
+    <li><strong>No fiarse del tamaño de la etiqueta.</strong> 35B puede ir más rápido que 27B. Lo que cuenta es cuántos parámetros trabajan de verdad en cada token.</li>
+  </ul>
+</section>
+
+<section class="band" id="glosario">
+  <h2>Palabras de la semana</h2>
+  <dl style="max-width:70ch;margin:0">
+    <dt style="font-weight:600;margin-top:12px">Token</dt><dd style="margin:4px 0 0">El trozo de texto con el que trabaja un modelo de IA. Una palabra suele ocupar uno o dos tokens. La velocidad se mide en tokens por segundo y la nube cobra por tokens, tanto los que se envían como los que se reciben.</dd>
+    <dt style="font-weight:600;margin-top:16px">Modelo denso</dt><dd style="margin:4px 0 0">Un modelo que usa todos sus parámetros para generar cada token. Cuanto más grande, más lento. Qwen 3.8 27B y Gemma 4 31B son densos.</dd>
+    <dt style="font-weight:600;margin-top:16px">MoE (mezcla de expertos)</dt><dd style="margin:4px 0 0">Del inglés <em>Mixture of Experts</em>. El modelo está dividido en partes especializadas y, para cada token, solo se activan unas pocas. Por eso puede ser grande y rápido a la vez. Qwen4 35B A3B es MoE: tiene 35.000 millones de parámetros y usa unos 3.000 millones en cada token.</dd>
+  </dl>
+</section>
+
+<section class="band alt" id="metodo">
+  <h2>Cómo se hizo</h2>
+  <ol class="steps">
+    <li>Los seis modelos recibieron exactamente el mismo texto, desde el mismo script, con la instrucción «Responde en español, con claridad y sin rodeos».</li>
+    <li>Tres tareas, tres repeticiones de cada una: 54 llamadas. Límite de 16.000 tokens por respuesta (ver «Una trampa»). Todas las respuestas terminaron de forma normal.</li>
+    <li>Modelos locales cuantizados a 4 bits (MLX) en un portátil Apple M5 Max con 64 GB, usando LM Studio, enchufado y sin otras aplicaciones pesadas abiertas. Cada modelo local se cargó en memoria con una llamada de calentamiento que no cuenta.</li>
+    <li>Tiempos medidos con streaming desde el mismo equipo: espera hasta la primera palabra, tokens por segundo y tiempo total. Uso la mediana de las tres repeticiones.</li>
+    <li>Coste de la nube calculado con los tokens que devuelve cada API y los precios públicos de diciembre de 2026. Locales: 0 $ por respuesta.</li>
+    <li>No se puntúa la calidad. Todas las respuestas están abajo para quien quiera compararlas.</li>
+  </ol>
+  <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px">Límites</h3>
+  <p>Son tres tareas en un solo equipo: sirven para comparar, no para sacar cifras exactas. Las tareas se hicieron de una en una; con varias personas a la vez, un equipo local se reparte entre todas. Los tiempos de la nube dependen de la conexión y de la carga del proveedor en ese momento. Los modelos de pago cambian con el tiempo; estas son sus versiones del 30 de diciembre de 2026.</p>
+  <h3 style="font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px;margin-top:32px">Para quien sepa de IA</h3>
+  <ul>
+    <li><strong>Razonamiento oculto.</strong> En los modelos locales, los tokens de razonamiento se cuentan dentro de los tokens de salida. En la nube, cada proveedor los informa a su manera y no siempre aparecen en la cuenta de tokens de salida, así que el coste de los modelos que razonan podría estar algo infravalorado. El orden de magnitud no cambia.</li>
+    <li><strong>Temperatura distinta.</strong> Los locales van a temperatura 0, por eso sus tres repeticiones son casi idénticas. Los de pago, con sus ajustes por defecto (Claude, esfuerzo medio).</li>
+    <li><strong>Sin concurrencia ni lotes.</strong> No probé varias peticiones a la vez ni el procesamiento por lotes con descuento que ofrecen algunos proveedores, que abarataría aún más la nube.</li>
+    <li><strong>Cuantización.</strong> A 4 bits los modelos ocupan menos memoria y van más rápido que la versión completa, a cambio de algo de calidad.</li>
+  </ul>
+</section>
+
+<section class="band" id="respuestas">
+  <h2>Las 54 respuestas</h2>
+  <p>Abre cada tarea para leer la primera respuesta de cada modelo, sus dos repeticiones, y el tiempo, los tokens y el coste de cada una.</p>
+  <details class="case"><summary><span class="n">1</span> Respuesta corta</summary><p class="exp">En una sola frase: ¿qué es un modelo de lenguaje?</p><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · 1,3 s · 88 tokens · 0,98 $ por 1.000</span></p><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado con grandes cantidades de texto para predecir qué palabra (o fragmento de texto) viene a continuación, lo que le permite comprender y generar lenguaje humano.</div><details class="rep"><summary>Repetición 2 · 1,0 s · 85 tokens · 0,95 $ por 1.000</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado con grandes cantidades de texto para predecir qué palabras o fragmentos vienen a continuación, lo que le permite comprender y generar lenguaje humano.</div></details><details class="rep"><summary>Repetición 3 · 1,0 s · 79 tokens · 0,89 $ por 1.000</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado con grandes cantidades de texto para predecir y generar palabras, lo que le permite comprender y producir lenguaje humano de forma coherente.</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · 2,0 s · 26 tokens · 0,33 $ por 1.000</span></p><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial que aprende patrones del lenguaje para predecir y generar texto.</div><details class="rep"><summary>Repetición 2 · 2,0 s · 26 tokens · 0,33 $ por 1.000</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial que aprende patrones del lenguaje para predecir y generar texto.</div></details><details class="rep"><summary>Repetición 3 · 1,6 s · 30 tokens · 0,37 $ por 1.000</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial que aprende patrones del lenguaje a partir de datos para predecir y generar texto.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · 3,8 s · 36 tokens · 0,37 $ por 1.000</span></p><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado con grandes cantidades de texto para predecir secuencias de palabras, lo que le permite comprender y generar lenguaje humano.</div><details class="rep"><summary>Repetición 2 · 2,8 s · 28 tokens · 0,31 $ por 1.000</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado con grandes cantidades de texto para comprender, predecir y generar lenguaje humano.</div></details><details class="rep"><summary>Repetición 3 · 3,1 s · 34 tokens · 0,35 $ por 1.000</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado con grandes cantidades de texto para procesar, entender y generar lenguaje humano mediante la predicción estadística de palabras.</div></details></div><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · 0,9 s · 62 tokens · 0 $</span></p><div class="txt">Un modelo de lenguaje es un sistema informático entrenado con grandes cantidades de texto para predecir y generar secuencias de palabras, permitiéndole comprender y producir lenguaje humano.</div><details class="rep"><summary>Repetición 2 · 0,9 s · 62 tokens · 0 $</summary><div class="txt">Un modelo de lenguaje es un sistema informático entrenado con grandes cantidades de texto para predecir y generar secuencias de palabras, permitiéndole comprender y producir lenguaje humano.</div></details><details class="rep"><summary>Repetición 3 · 0,9 s · 62 tokens · 0 $</summary><div class="txt">Un modelo de lenguaje es un sistema informático entrenado con grandes cantidades de texto para predecir y generar secuencias de palabras, permitiéndole comprender y producir lenguaje humano.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · 1,5 s · 39 tokens · 0 $</span></p><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado para predecir la siguiente palabra en una secuencia, permitiéndole comprender y generar texto coherente basado en patrones estadísticos.</div><details class="rep"><summary>Repetición 2 · 1,5 s · 39 tokens · 0 $</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado para predecir la siguiente palabra en una secuencia, permitiéndole comprender y generar texto coherente basado en patrones estadísticos.</div></details><details class="rep"><summary>Repetición 3 · 1,8 s · 39 tokens · 0 $</summary><div class="txt">Un modelo de lenguaje es un sistema de inteligencia artificial entrenado para predecir la siguiente palabra en una secuencia, permitiéndole comprender y generar texto coherente basado en patrones estadísticos.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · 5,0 s · 163 tokens · 0 $</span></p><div class="txt">Un modelo de lenguaje es un sistema computacional que aprende patrones estadísticos de textos para predecir o generar lenguaje.</div><details class="rep"><summary>Repetición 2 · 5,0 s · 163 tokens · 0 $</summary><div class="txt">Un modelo de lenguaje es un sistema computacional que aprende patrones estadísticos de textos para predecir o generar lenguaje.</div></details><details class="rep"><summary>Repetición 3 · 5,0 s · 163 tokens · 0 $</summary><div class="txt">Un modelo de lenguaje es un sistema computacional que aprende patrones estadísticos de textos para predecir o generar lenguaje.</div></details></div></details><details class="case"><summary><span class="n">2</span> Correo</summary><p class="exp">Escribe un correo de unas 150 palabras a un equipo de ventas explicando que a partir del lunes las propuestas comerciales se revisarán con un asistente de IA antes de enviarse al cliente. Tono cercano y profesional.</p><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · 4,1 s · 438 tokens · 4,60 $ por 1.000</span></p><div class="txt"><strong>Asunto:</strong> Novedad desde el lunes: revisión de propuestas con asistente de IA
+
+Hola equipo:
+
+A partir del próximo lunes, todas las propuestas comerciales pasarán por un asistente de IA antes de enviarse al cliente.
+
+El objetivo es sencillo: darnos un segundo par de ojos rápido. La herramienta revisará ortografía, coherencia de precios y condiciones, tono y claridad del mensaje, y señalará posibles errores o puntos mejorables.
+
+Lo que no cambia: la propuesta sigue siendo vuestra. La IA sugiere, pero vosotros decidís qué aceptar y qué no. Tampoco sustituye la revisión de vuestro responsable cuando el importe o la complejidad lo requieran.
+
+Cómo funcionará:
+1. Terminad vuestro borrador como siempre.
+2. Pasadlo por el asistente y aplicad los cambios que os parezcan útiles.
+3. Enviadlo al cliente.
+
+Os compartiré una guía breve con ejemplos, y el jueves a las 11:00 haremos una sesión de 30 minutos para resolver dudas.
+
+Si tenéis cualquier comentario antes, escribidme sin problema.
+
+Un saludo,
+[Tu nombre]</div><details class="rep"><summary>Repetición 2 · 4,8 s · 475 tokens · 4,97 $ por 1.000</summary><div class="txt"><strong>Asunto:</strong> Novedad desde el lunes: revisión de propuestas con IA
+
+Hola equipo:
+
+A partir del próximo lunes, todas las propuestas comerciales pasarán por un asistente de IA antes de enviarse al cliente.
+
+¿Qué buscamos? Que cada propuesta salga limpia, coherente y sin errores: erratas, cifras que no cuadran, condiciones contradictorias o un tono que no encaje con el cliente. Es una segunda mirada rápida, no un sustituto de vuestro criterio.
+
+<strong>Cómo funcionará:</strong>
+- Terminad vuestra propuesta como siempre.
+- Subidla al asistente y revisad sus sugerencias (tarda pocos minutos).
+- Aceptad lo que os parezca útil y descartad el resto. La decisión final es vuestra.
+- Enviadla al cliente.
+
+Os pido un poco de paciencia las primeras semanas: es normal que haya que ajustar el proceso. Si algo no funciona o tenéis ideas para mejorarlo, contádmelo; vuestro feedback será clave.
+
+El jueves a las 10:00 haremos una sesión de 30 minutos para ver una demostración y resolver dudas. Os envío la invitación hoy.
+
+Gracias por vuestra colaboración, y a seguir cerrando buenos negocios.
+
+Un abrazo,
+[Tu nombre]</div></details><details class="rep"><summary>Repetición 3 · 4,3 s · 451 tokens · 4,73 $ por 1.000</summary><div class="txt"><strong>Asunto:</strong> Novedad desde el lunes: revisión de propuestas con IA
+
+Hola equipo:
+
+A partir del próximo lunes, todas las propuestas comerciales pasarán por un asistente de IA antes de enviarse al cliente.
+
+La idea es sencilla: tener una segunda mirada rápida que detecte erratas, incoherencias en precios o plazos, datos que falten y frases poco claras. No sustituye vuestro criterio ni el de vuestro responsable; es una ayuda para que lo que llegue al cliente sea lo más pulido posible.
+
+Cómo funcionará:
+
+1. Terminad la propuesta como siempre.
+2. Subidla al asistente y revisad sus sugerencias (tardará pocos minutos).
+3. Aplicad los cambios que tengan sentido y enviadla.
+
+Os pedimos que no incluyáis datos personales sensibles del cliente más allá de lo estrictamente necesario.
+
+El jueves a las 12:00 haremos una sesión breve de 20 minutos para enseñaros el proceso y resolver dudas. Si antes os surge algo, escribidme sin problema.
+
+Gracias por vuestra colaboración. Estoy seguro de que nos ahorrará tiempo y mejorará nuestra imagen.
+
+Un abrazo,
+[Tu nombre]</div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · 3,8 s · 212 tokens · 2,26 $ por 1.000</span></p><div class="txt"><strong>Asunto: A partir del lunes, revisaremos las propuestas con IA</strong>
+
+Hola, equipo:
+
+A partir del lunes, antes de enviar una propuesta comercial al cliente, la revisaremos con un asistente de IA. El objetivo es detectar errores, aclarar mensajes y asegurarnos de que la propuesta responde a lo que el cliente necesita.
+
+Cuando tengáis listo el borrador, utilizad el asistente para revisar la redacción, la estructura y la coherencia. Después, valorad sus sugerencias e incorporad solo las que aporten algo. La revisión final sigue siendo vuestra: comprobad los precios, los plazos y las condiciones antes de enviar la propuesta. Recordad también que no debéis introducir información confidencial del cliente en el asistente.
+
+La idea es que este paso nos ahorre tiempo en las correcciones de última hora sin perder el toque personal de cada propuesta. Si durante los primeros días os surge alguna duda o veis algo que podemos mejorar, compartidlo con el equipo.
+
+¡Gracias por vuestra colaboración!</div><details class="rep"><summary>Repetición 2 · 3,9 s · 206 tokens · 2,20 $ por 1.000</summary><div class="txt"><strong>Asunto: Nuevo paso en la revisión de propuestas comerciales</strong>
+
+Hola, equipo:
+
+A partir del lunes, revisaremos todas las propuestas comerciales con un asistente de IA antes de enviarlas al cliente. Queremos usarlo como una segunda lectura para detectar errores, aclarar mensajes y comprobar que cada propuesta responde a lo que el cliente nos ha pedido.
+
+El proceso es sencillo: cuando tengáis listo el borrador, pasadlo por el asistente, valorad sus sugerencias e incorporad solo las que aporten valor. La decisión final sigue siendo vuestra: comprobad los precios, plazos y compromisos antes de enviar la propuesta. Y recordad usar únicamente la herramienta autorizada y no introducir datos confidenciales del cliente.
+
+La idea es que este paso nos ayude a ahorrar tiempo y a enviar propuestas más claras, sin perder el toque personal. Si durante los primeros días os surgen dudas o veis algo que podamos mejorar, compartidlo con el equipo.
+
+¡Gracias por vuestra colaboración!</div></details><details class="rep"><summary>Repetición 3 · 3,8 s · 205 tokens · 2,19 $ por 1.000</summary><div class="txt"><strong>Asunto: Nuevo paso en la revisión de propuestas comerciales</strong>
+
+Hola, equipo:
+
+A partir del lunes, revisaremos todas las propuestas comerciales con un asistente de IA antes de enviarlas al cliente. El objetivo es detectar errores, aclarar mensajes y comprobar que cada propuesta responde a lo que el cliente nos ha pedido.
+
+Cuando tengáis listo el borrador, utilizad el asistente para revisar la claridad del texto, la coherencia entre secciones y si falta algún punto importante. Después, valorad sus sugerencias e incorporad solo las que aporten valor. La revisión final sigue siendo vuestra: comprobad los precios, los plazos y las condiciones antes de enviar la propuesta.
+
+No se trata de cambiar vuestra forma de vender ni de añadir una aprobación más. Queremos que este paso os ayude a preparar mejores propuestas sin perder el toque personal.
+
+Si durante los primeros días surge alguna duda o veis algo que podamos mejorar, compartidlo con el equipo.
+
+¡Gracias por vuestra colaboración!</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · 5,6 s · 205 tokens · 1,68 $ por 1.000</span></p><div class="txt"><strong>Asunto:</strong> Nueva herramienta para nuestras propuestas desde el lunes
+
+Hola equipo,
+
+Les escribo para contarles una novedad que aplicaremos a partir del próximo lunes: antes de enviar cualquier propuesta comercial a un cliente, la revisaremos con nuestro nuevo asistente de IA.
+
+La idea es muy sencilla: ayudarnos a pulir textos, detectar errores de último minuto y asegurar que cada documento sea claro y persuasivo. No buscamos sumar burocracia, sino darnos un respaldo ágil para ahorrar tiempo y mejorar nuestra tasa de cierre.
+
+El proceso tomará solo un par de minutos. El lunes a primera hora les enviaré el enlace de acceso y una guía rápida para que vean lo fácil que es utilizarlo.
+
+Como siempre, su criterio comercial sigue siendo lo más importante; la IA es solo un apoyo extra. Si tienen dudas, las vemos en la reunión semanal o me escriben directo.
+
+¡Mucho éxito con los cierres de esta semana!
+
+Un abrazo,  
+[Tu nombre]</div><details class="rep"><summary>Repetición 2 · 5,8 s · 200 tokens · 1,65 $ por 1.000</summary><div class="txt"><strong>Asunto:</strong> Novedad en el envío de propuestas a partir del lunes
+
+Hola equipo,
+
+A partir del próximo lunes implementaremos una mejora en nuestro proceso: todas las propuestas comerciales deberán revisarse con nuestro nuevo asistente de IA antes de enviarse al cliente. 
+
+El objetivo es daros una herramienta práctica que os facilite el trabajo diario, no añadir burocracia. Este asistente nos ayudará a pulir el tono según cada cliente, evitar erratas y asegurar que nuestra propuesta de valor destaque desde el primer momento. Así ganaremos agilidad y mejoraremos nuestras opciones de cierre.
+
+Es un paso muy sencillo que solo os llevará un par de minutos. El mismo lunes por la mañana os enviaré el enlace de acceso junto con una guía rápida de uso.
+
+Cualquier duda o comentario que surja cuando empecéis a utilizarlo, contad conmigo para revisarlo juntos. 
+
+¡Mucho éxito esta semana! 
+
+Un saludo,  
+[Tu nombre]</div></details><details class="rep"><summary>Repetición 3 · 6,6 s · 195 tokens · 1,61 $ por 1.000</summary><div class="txt"><strong>Asunto:</strong> Novedad desde el lunes: revisión de propuestas con IA
+
+Hola, equipo:
+
+A partir de este lunes incorporamos un cambio en nuestro proceso: antes de enviar una propuesta comercial al cliente, la revisaremos con un asistente de IA.
+
+El objetivo es agilizar nuestro trabajo y evitar fallos. La herramienta analizará cada documento en segundos para detectar erratas, comprobar datos o sugerir mejoras de redacción, garantizando que enviemos propuestas impecables. No sustituye vuestro criterio comercial ni el trato cercano con el cliente, sino que funciona como un apoyo rápido de control de calidad.
+
+Usarlo os llevará menos de dos minutos. Esta semana os enviaré una guía sencilla paso a paso y el lunes por la mañana haremos una demostración breve para ver cómo funciona y resolver cualquier duda que tengáis.
+
+Gracias por vuestra colaboración. ¡Seguimos a por los objetivos!
+
+Un abrazo,
+
+[Tu nombre]</div></details></div><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · 7,2 s · 544 tokens · 0 $</span></p><div class="txt"><strong>Asunto:</strong> Nueva revisión de propuestas con apoyo de IA
+
+Hola a todos:
+
+Os cuento una novedad que entra en vigor este lunes. A partir de ahora, todas las propuestas comerciales pasarán por una revisión previa con un asistente de IA antes de enviarse al cliente.
+
+El objetivo no es sustituir vuestro criterio, sino ayudaros a detectar errores, incoherencias de precios o fallos de redacción antes de que salgan fuera. Se trata de llegar al cliente con propuestas más limpias y consistentes.
+
+En la práctica, funciona así: cuando la propuesta esté lista, la cargaréis en la herramienta [nombre] y recibiréis un informe con observaciones y sugerencias. La decisión final sigue siendo vuestra; nadie más aprueba ni modifica lo que enviáis.
+
+Cualquier duda, la comentamos en la reunión del lunes o me escribís directamente.
+
+Gracias y buena semana,
+
+[Nombre]
+[Cargo]</div><details class="rep"><summary>Repetición 2 · 7,1 s · 544 tokens · 0 $</summary><div class="txt"><strong>Asunto:</strong> Nueva revisión de propuestas con apoyo de IA
+
+Hola a todos:
+
+Os cuento una novedad que entra en vigor este lunes. A partir de ahora, todas las propuestas comerciales pasarán por una revisión previa con un asistente de IA antes de enviarse al cliente.
+
+El objetivo no es sustituir vuestro criterio, sino ayudaros a detectar errores, incoherencias de precios o fallos de redacción antes de que salgan fuera. Se trata de llegar al cliente con propuestas más limpias y consistentes.
+
+En la práctica, funciona así: cuando la propuesta esté lista, la cargaréis en la herramienta [nombre] y recibiréis un informe con observaciones y sugerencias. La decisión final sigue siendo vuestra; nadie más aprueba ni modifica lo que enviáis.
+
+Cualquier duda, la comentamos en la reunión del lunes o me escribís directamente.
+
+Gracias y buena semana,
+
+[Nombre]
+[Cargo]</div></details><details class="rep"><summary>Repetición 3 · 7,2 s · 544 tokens · 0 $</summary><div class="txt"><strong>Asunto:</strong> Nueva revisión de propuestas con apoyo de IA
+
+Hola a todos:
+
+Os cuento una novedad que entra en vigor este lunes. A partir de ahora, todas las propuestas comerciales pasarán por una revisión previa con un asistente de IA antes de enviarse al cliente.
+
+El objetivo no es sustituir vuestro criterio, sino ayudaros a detectar errores, incoherencias de precios o fallos de redacción antes de que salgan fuera. Se trata de llegar al cliente con propuestas más limpias y consistentes.
+
+En la práctica, funciona así: cuando la propuesta esté lista, la cargaréis en la herramienta [nombre] y recibiréis un informe con observaciones y sugerencias. La decisión final sigue siendo vuestra; nadie más aprueba ni modifica lo que enviáis.
+
+Cualquier duda, la comentamos en la reunión del lunes o me escribís directamente.
+
+Gracias y buena semana,
+
+[Nombre]
+[Cargo]</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · 10,1 s · 198 tokens · 0 $</span></p><div class="txt">Asunto: Nueva herramienta de apoyo para nuestras propuestas comerciales 🚀
+
+Hola equipo,
+
+Espero que estén teniendo una excelente semana.
+
+Con el objetivo de optimizar nuestros tiempos y elevar la calidad de nuestras entregas, les informo que a partir del próximo <strong>lunes</strong>, implementaremos un proceso de revisión asistida por IA para todas las propuestas comerciales antes de ser enviadas al cliente.
+
+La idea no es sustituir su criterio experto, sino contar con un apoyo tecnológico que nos ayude a pulir la redacción, asegurar la coherencia y detectar posibles omisiones. Queremos que nuestras ofertas sean impecables y más persuasivas, permitiéndoles a ustedes enfocarse más en la estrategia y el cierre de ventas.
+
+Próximamente les compartiré la guía rápida sobre cómo integrar este paso en su flujo de trabajo. Si tienen cualquier duda, estoy disponible para conversar.
+
+¡Sigamos impulsando los resultados!
+
+Saludos,
+
+[Tu Nombre]</div><details class="rep"><summary>Repetición 2 · 9,6 s · 192 tokens · 0 $</summary><div class="txt">Asunto: Nueva herramienta de apoyo para nuestras propuestas comerciales 🚀
+
+Hola equipo,
+
+Espero que estén teniendo una excelente semana.
+
+Con el objetivo de optimizar nuestros tiempos y elevar la calidad de nuestras entregas, les informo que a partir del próximo <strong>lunes</strong>, implementaremos un proceso de revisión asistida por IA para todas las propuestas comerciales antes de ser enviadas al cliente.
+
+La idea no es sustituir su criterio experto, sino contar con un apoyo tecnológico que nos ayude a pulir la redacción, detectar posibles errores y asegurar que nuestra propuesta de valor sea clara y persuasiva.
+
+Próximamente les compartiré la guía rápida de uso y el flujo de trabajo para que la transición sea sencilla. Estoy convencido de que esta herramienta nos permitirá cerrar más ventas con menor esfuerzo operativo.
+
+Cualquier duda, estoy a su disposición. ¡Seguimos adelante!
+
+Saludos,
+
+[Tu Nombre]</div></details><details class="rep"><summary>Repetición 3 · 9,6 s · 192 tokens · 0 $</summary><div class="txt">Asunto: Nueva herramienta de apoyo para nuestras propuestas comerciales 🚀
+
+Hola equipo,
+
+Espero que estén teniendo una excelente semana.
+
+Con el objetivo de optimizar nuestros tiempos y elevar la calidad de nuestras entregas, les informo que a partir del próximo <strong>lunes</strong>, implementaremos un proceso de revisión asistida por IA para todas las propuestas comerciales antes de ser enviadas al cliente.
+
+La idea no es sustituir su criterio experto, sino contar con un apoyo tecnológico que nos ayude a pulir la redacción, detectar posibles errores y asegurar que nuestra propuesta de valor sea clara y persuasiva.
+
+Próximamente les compartiré la guía rápida de uso y el flujo de trabajo para que la transición sea sencilla. Estoy convencido de que esta herramienta nos permitirá cerrar más ventas con menor esfuerzo operativo.
+
+Cualquier duda, estoy a su disposición. ¡Seguimos adelante!
+
+Saludos,
+
+[Tu Nombre]</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · 128,6 s · 3975 tokens · 0 $</span></p><div class="txt">Estimado equipo de ventas,
+
+A partir del lunes, incorporaremos un asistente de IA para revisar las propuestas comerciales antes de enviarlas al cliente. Este proceso tiene como objetivo mejorar la calidad, detectar posibles errores y asegurar que cada propuesta sea clara, coherente y alineada con nuestros estándares.
+
+La revisión será automática y complementaria: el asistente revisará aspectos como ortografía, formato, consistencia de datos y tono, pero la responsabilidad final seguirá siendo de cada uno de ustedes. Por favor, suban las propuestas en el sistema antes de las 17:00 para que la revisión se complete a tiempo.
+
+Confiamos en que esta herramienta nos ayudará a ganar agilidad y confianza con nuestros clientes. Durante la primera semana, estaremos atentos para acompañarles en el uso de la herramienta y resolver cualquier incidencia que pueda surgir. Si tienen dudas o comentarios, estamos disponibles para resolverlas.
+
+Gracias por su colaboración.
+
+Un saludo,
+Equipo de Operaciones</div><details class="rep"><summary>Repetición 2 · 155,6 s · 3975 tokens · 0 $</summary><div class="txt">Estimado equipo de ventas,
+
+A partir del lunes, incorporaremos un asistente de IA para revisar las propuestas comerciales antes de enviarlas al cliente. Este proceso tiene como objetivo mejorar la calidad, detectar posibles errores y asegurar que cada propuesta sea clara, coherente y alineada con nuestros estándares.
+
+La revisión será automática y complementaria: el asistente revisará aspectos como ortografía, formato, consistencia de datos y tono, pero la responsabilidad final seguirá siendo de cada uno de ustedes. Por favor, suban las propuestas en el sistema antes de las 17:00 para que la revisión se complete a tiempo.
+
+Confiamos en que esta herramienta nos ayudará a ganar agilidad y confianza con nuestros clientes. Durante la primera semana, estaremos atentos para acompañarles en el uso de la herramienta y resolver cualquier incidencia que pueda surgir. Si tienen dudas o comentarios, estamos disponibles para resolverlas.
+
+Gracias por su colaboración.
+
+Un saludo,
+Equipo de Operaciones</div></details><details class="rep"><summary>Repetición 3 · 156,5 s · 3975 tokens · 0 $</summary><div class="txt">Estimado equipo de ventas,
+
+A partir del lunes, incorporaremos un asistente de IA para revisar las propuestas comerciales antes de enviarlas al cliente. Este proceso tiene como objetivo mejorar la calidad, detectar posibles errores y asegurar que cada propuesta sea clara, coherente y alineada con nuestros estándares.
+
+La revisión será automática y complementaria: el asistente revisará aspectos como ortografía, formato, consistencia de datos y tono, pero la responsabilidad final seguirá siendo de cada uno de ustedes. Por favor, suban las propuestas en el sistema antes de las 17:00 para que la revisión se complete a tiempo.
+
+Confiamos en que esta herramienta nos ayudará a ganar agilidad y confianza con nuestros clientes. Durante la primera semana, estaremos atentos para acompañarles en el uso de la herramienta y resolver cualquier incidencia que pueda surgir. Si tienen dudas o comentarios, estamos disponibles para resolverlas.
+
+Gracias por su colaboración.
+
+Un saludo,
+Equipo de Operaciones</div></details></div></details><details class="case"><summary><span class="n">3</span> Informe de 600 palabras</summary><p class="exp">Explica en unas 600 palabras, para un comité de dirección sin conocimientos técnicos, las ventajas e inconvenientes de ejecutar modelos de IA en ordenadores propios frente a usarlos en la nube. Incluye coste, privacidad, calidad y mantenimiento.</p><div class="ans"><p class="who">Claude Sonnet 5.5 <span>· de pago · 13,9 s · 1730 tokens · 17,55 $ por 1.000</span></p><div class="txt"># IA en servidores propios frente a IA en la nube: guía para la decisión
+
+## Qué significa cada opción
+
+<strong>IA en la nube:</strong> pagamos a un proveedor (OpenAI, Google, Microsoft, Anthropic, etc.) por usar sus modelos a través de internet. Nuestros datos viajan a sus servidores, se procesan allí y recibimos la respuesta.
+
+<strong>IA en ordenadores propios (o &quot;local&quot;):</strong> instalamos un modelo, normalmente de código abierto, en servidores que controlamos, ya sea en nuestras oficinas o en un centro de datos contratado en exclusiva. Nada sale de nuestra infraestructura.
+
+## Coste
+
+<strong>Nube.</strong> Se paga por uso. No hay inversión inicial y el gasto crece de forma proporcional a la actividad. Es ideal para empezar, probar ideas o cubrir un uso moderado. El riesgo es que, con un uso intensivo y constante, la factura mensual puede crecer mucho y volverse impredecible.
+
+<strong>Propio.</strong> Exige una inversión inicial considerable: servidores con tarjetas gráficas especializadas, que son caras y a veces difíciles de conseguir. A cambio, el coste marginal de cada consulta es bajo. Solo compensa si el uso es alto y sostenido. Con un uso ocasional, el equipo pasa buena parte del tiempo parado y resulta más caro que la nube.
+
+<strong>Regla práctica:</strong> la nube gana con uso bajo o incierto; lo propio puede ganar con uso masivo y estable, normalmente tras uno o dos años.
+
+## Privacidad y control
+
+<strong>Nube.</strong> Los proveedores serios ofrecen contratos que prohíben usar nuestros datos para entrenar sus modelos, y cuentan con certificaciones de seguridad. Aun así, la información sale de la empresa, lo que puede plantear problemas con el RGPD, secretos industriales o sectores regulados (banca, salud, defensa). Además, dependemos de sus condiciones, que pueden cambiar.
+
+<strong>Propio.</strong> Es la opción más sólida en confidencialidad: los datos no salen de casa y nosotros fijamos las reglas de acceso. Es especialmente valioso para información muy sensible. Eso sí, la seguridad pasa a ser responsabilidad nuestra: si la protegemos mal, el riesgo es mayor que en un proveedor especializado.
+
+## Calidad de los resultados
+
+<strong>Nube.</strong> Da acceso a los modelos más potentes del mercado, que suelen rendir mejor en razonamiento complejo, redacción, análisis y manejo de varios idiomas. Se actualizan solos y mejoran sin esfuerzo por nuestra parte.
+
+<strong>Propio.</strong> Los modelos abiertos han avanzado mucho y para tareas concretas (clasificar documentos, resumir, responder sobre información interna) pueden ser suficientes. Pero los modelos más avanzados no suelen estar disponibles para instalar, y los que sí lo están, a menudo requieren hardware muy costoso para dar su mejor rendimiento. Contrapartida: podemos adaptarlos a nuestro negocio con nuestros propios datos.
+
+## Mantenimiento y talento
+
+<strong>Nube.</strong> El proveedor se encarga de actualizaciones, capacidad, disponibilidad y seguridad de la infraestructura. Necesitamos pocos especialistas. El inconveniente es la dependencia: si cambian precios, retiran un modelo o sufren una caída, nos afecta.
+
+<strong>Propio.</strong> Requiere un equipo cualificado para instalar, actualizar, vigilar, proteger y escalar el sistema, además de renovar el hardware cada pocos años. Ese talento es escaso y caro. A cambio, tenemos independencia y estabilidad: nadie nos retira el modelo ni nos cambia las condiciones.
+
+## Resumen comparativo
+
+| Criterio | Nube | Propio |
+|---|---|---|
+| Inversión inicial | Baja | Alta |
+| Coste con uso intenso | Alto y variable | Previsible, potencialmente menor |
+| Confidencialidad | Buena, con garantías contractuales | Máxima |
+| Calidad | La más alta | Buena, más limitada |
+| Mantenimiento | Lo asume el proveedor | Lo asumimos nosotros |
+| Rapidez de arranque | Días | Meses |
+
+## Recomendación
+
+Para la mayoría de empresas, el camino sensato es <strong>empezar en la nube</strong> con contratos que protejan los datos, para aprender qué usos aportan valor real. Después, <strong>reservar la opción propia</strong> para casos concretos: datos altamente sensibles, requisitos regulatorios estrictos o volúmenes tan altos que justifiquen la inversión.
+
+Un enfoque <strong>híbrido</strong> suele ser el más eficaz: nube para lo general, infraestructura propia para lo crítico. La decisión no es definitiva, y conviene diseñar los proyectos para poder cambiar de proveedor o de modelo sin rehacerlo todo.</div><details class="rep"><summary>Repetición 2 · 12,4 s · 1546 tokens · 15,71 $ por 1.000</summary><div class="txt"># IA en servidores propios frente a IA en la nube
+
+## Qué significa cada opción
+
+<strong>En la nube:</strong> contratamos el servicio a un proveedor (OpenAI, Google, Microsoft, Anthropic, etc.). Enviamos nuestras consultas por internet y recibimos la respuesta. Pagamos por uso.
+
+<strong>En local (o &quot;on-premise&quot;):</strong> compramos o alquilamos equipos propios, instalamos un modelo de IA y lo operamos nosotros. Los datos nunca salen de nuestra infraestructura.
+
+## Coste
+
+<strong>Nube:</strong> la inversión inicial es casi nula. Se paga por uso, lo que permite empezar rápido y probar sin riesgo. El inconveniente es que la factura crece con el volumen: si miles de empleados usan la IA a diario, el gasto mensual puede ser alto e impredecible.
+
+<strong>Local:</strong> exige una inversión inicial considerable, sobre todo en equipos especializados (tarjetas gráficas), que son caros y a veces difíciles de conseguir. A cambio, el coste por uso adicional es bajo. Solo compensa si el uso es intenso y sostenido. Además, hay costes ocultos: electricidad, refrigeración, espacio y, sobre todo, personal cualificado.
+
+<strong>Conclusión:</strong> la nube es más barata con uso bajo o incierto; lo local puede serlo con uso muy alto y estable.
+
+## Privacidad y control
+
+<strong>Nube:</strong> los datos viajan a un tercero. Los grandes proveedores ofrecen contratos que prohíben usar nuestra información para entrenar sus modelos y cumplen normativas como el RGPD, pero seguimos dependiendo de su palabra, de sus auditorías y de la jurisdicción donde estén los servidores.
+
+<strong>Local:</strong> máximo control. La información sensible (datos de clientes, secretos industriales, historiales médicos, información legal) permanece dentro de la empresa. Es la opción natural para sectores muy regulados o para datos especialmente delicados. Eso sí, la seguridad pasa a ser responsabilidad nuestra: un servidor mal protegido es un riesgo igual o mayor.
+
+## Calidad
+
+<strong>Nube:</strong> da acceso a los modelos más potentes del mercado, que se actualizan constantemente sin que hagamos nada. Para tareas complejas (análisis, redacción avanzada, razonamiento) suelen rendir claramente mejor.
+
+<strong>Local:</strong> se usan modelos de código abierto (como Llama o Mistral). Han mejorado mucho y para tareas concretas (clasificar documentos, resumir, responder preguntas internas) pueden bastar. Pero los modelos más grandes exigen equipos muy costosos, así que normalmente se usan versiones más pequeñas, con menor capacidad. La ventaja es que podemos ajustarlos a nuestro sector y mantenerlos estables, sin cambios inesperados.
+
+## Mantenimiento
+
+<strong>Nube:</strong> el proveedor se ocupa de la infraestructura, las actualizaciones, la disponibilidad y la escalabilidad. Nuestro esfuerzo es mínimo. El riesgo es la dependencia: pueden subir precios, cambiar condiciones, retirar un modelo o sufrir caídas que no controlamos.
+
+<strong>Local:</strong> requiere un equipo técnico propio para instalar, actualizar, monitorizar, asegurar y reparar. Hay que renovar el hardware cada pocos años y seguir la evolución de los modelos, que cambia cada pocos meses. Es una carga permanente, no un proyecto puntual.
+
+## Resumen comparativo
+
+| Aspecto | Nube | Local |
+|---|---|---|
+| Inversión inicial | Baja | Alta |
+| Coste a gran escala | Creciente | Más contenido |
+| Privacidad | Depende del proveedor | Máximo control |
+| Calidad | Máxima | Buena, más limitada |
+| Mantenimiento | Mínimo | Elevado |
+| Rapidez de arranque | Días | Meses |
+
+## Recomendación
+
+Para la mayoría de organizaciones, lo razonable es <strong>empezar en la nube</strong> con contratos empresariales que garanticen la protección de datos, y así validar casos de uso con poco riesgo. Después, valorar <strong>una solución local solo para los casos concretos</strong> donde la confidencialidad sea crítica o el volumen justifique la inversión. Un modelo <strong>híbrido</strong> suele ofrecer el mejor equilibrio: nube para lo general, local para lo sensible.</div></details><details class="rep"><summary>Repetición 3 · 13,5 s · 1644 tokens · 16,69 $ por 1.000</summary><div class="txt"># IA en servidores propios frente a IA en la nube: guía para la decisión
+
+## Qué significa cada opción
+
+<strong>IA en la nube:</strong> pagamos a un proveedor (OpenAI, Google, Microsoft, Anthropic, etc.) por usar sus modelos a través de internet. Nuestros datos viajan a sus servidores, se procesan allí y recibimos la respuesta.
+
+<strong>IA en ordenadores propios (local o &quot;on-premise&quot;):</strong> descargamos un modelo, normalmente de código abierto, y lo ejecutamos en servidores que compramos y gestionamos nosotros, en nuestras instalaciones o en un centro de datos contratado.
+
+## Coste
+
+<strong>Nube.</strong> Casi no hay inversión inicial: se paga por uso. Es ideal para empezar, probar ideas y absorber picos de demanda. El inconveniente es que la factura crece con el uso y puede resultar impredecible. Un proyecto exitoso con miles de consultas diarias puede volverse caro.
+
+<strong>Propio.</strong> Exige una inversión inicial importante: los equipos con procesadores gráficos especializados cuestan desde decenas de miles hasta cientos de miles de euros, además de electricidad, refrigeración y personal. A cambio, el coste por consulta baja mucho si el uso es alto y constante. Si el equipo está infrautilizado, es dinero inmovilizado.
+
+<strong>Regla práctica:</strong> uso moderado o incierto, la nube sale más barata; uso intensivo y estable, lo propio puede amortizarse en uno o dos años.
+
+## Privacidad y control
+
+<strong>Nube.</strong> Los grandes proveedores ofrecen contratos empresariales que prohíben usar nuestros datos para entrenar sus modelos y cumplen normativas como el RGPD. Aun así, la información sale de nuestra empresa, y dependemos de la confianza contractual. Puede ser un problema para datos muy sensibles: historiales médicos, secretos industriales, información legal o financiera reservada.
+
+<strong>Propio.</strong> Los datos nunca salen de nuestra infraestructura. Es la opción más sencilla de justificar ante reguladores, clientes exigentes o en sectores críticos. También elimina el riesgo de que un proveedor cambie condiciones, precios o políticas de uso.
+
+## Calidad de los resultados
+
+<strong>Nube.</strong> Es donde están los modelos más potentes del mercado. Son más precisos en razonamiento complejo, redacción, análisis y programación, y mejoran continuamente sin que hagamos nada.
+
+<strong>Propio.</strong> Los modelos abiertos han avanzado mucho y para tareas concretas (clasificar documentos, resumir, responder preguntas sobre información interna) rinden muy bien. Sin embargo, los modelos que caben en equipos razonables suelen estar por detrás de los mejores de la nube en tareas difíciles. Tienen la ventaja de poder personalizarse en profundidad con nuestros propios datos.
+
+## Mantenimiento y capacidades internas
+
+<strong>Nube.</strong> El proveedor se ocupa de actualizaciones, seguridad, disponibilidad y escalabilidad. Necesitamos poco personal especializado. El riesgo es la dependencia: si el proveedor sube precios, retira un modelo o sufre una caída, nos afecta directamente.
+
+<strong>Propio.</strong> Todo es responsabilidad nuestra: instalar, actualizar, vigilar el rendimiento, proteger los sistemas y renovar el hardware, que envejece rápido. Requiere un equipo técnico cualificado, difícil y caro de contratar. A cambio, ganamos autonomía y estabilidad: el modelo que funciona hoy seguirá funcionando igual mañana.
+
+## Resumen comparativo
+
+| | Nube | Propio |
+|---|---|---|
+| Inversión inicial | Baja | Alta |
+| Coste a gran escala | Creciente | Más contenido |
+| Privacidad | Contractual | Máxima |
+| Calidad máxima | Superior | Algo inferior |
+| Mantenimiento | Del proveedor | Nuestro |
+| Dependencia | Alta | Baja |
+
+## Recomendación
+
+Para la mayoría de empresas, el camino más prudente es <strong>empezar en la nube</strong>: permite validar casos de uso rápido y con poco riesgo. Después, conviene valorar traer a casa solo aquellas cargas que sean de uso intensivo o que manejen datos especialmente sensibles.
+
+Un enfoque <strong>híbrido</strong> suele ser el más equilibrado: nube para tareas generales y complejas, infraestructura propia para lo confidencial o de gran volumen.
+
+La pregunta clave para el comité no es &quot;¿cuál es mejor?&quot;, sino: <strong>¿qué datos manejamos, cuánto uso prevemos y con qué capacidad técnica contamos?</strong></div></details></div><div class="ans"><p class="who">GPT-6.2 Sol <span>· de pago · 12,8 s · 790 tokens · 8,04 $ por 1.000</span></p><div class="txt">Ejecutar un modelo de inteligencia artificial en ordenadores propios significa que la empresa aporta los equipos y se encarga de operarlos. Usarlo en la nube significa recurrir a la infraestructura de un proveedor, normalmente pagando por uso o mediante una suscripción. La decisión no es solo tecnológica: determina cuánto dinero se compromete por adelantado, quién controla los datos y quién responde cuando algo falla.
+
+### Coste: inversión inicial frente a gasto variable
+
+Con equipos propios, la empresa paga por los ordenadores, la instalación y, si el modelo lo requiere, las tarjetas gráficas especializadas. También debe contar la electricidad, la refrigeración, el tiempo del personal y la renovación de los equipos. La ventaja es que, con un volumen de trabajo alto y estable, repartir esos costes entre muchas consultas puede resultar más económico. Si los equipos pasan buena parte del día sin utilizarse, esa ventaja se reduce.
+
+La nube permite empezar con poca inversión y ampliar o reducir la capacidad según la demanda. Es útil para proyectos piloto, usos esporádicos o picos de actividad. A cambio, el gasto puede crecer a medida que más departamentos adoptan la herramienta o que las tareas se vuelven más complejas. Para comparar ambas opciones, conviene estimar el coste total con varios escenarios de uso, en lugar de enfrentar solo el precio de un servidor con la tarifa mensual del proveedor.
+
+### Privacidad: controlar los datos no es lo mismo que protegerlos
+
+Con equipos propios, la empresa puede configurar el sistema para que documentos, consultas y resultados no salgan de su entorno. Esto puede ser decisivo para información sensible o sujeta a obligaciones contractuales. Sin embargo, tener los datos dentro no los protege por sí solo: hay que limitar quién accede a ellos, mantener los equipos actualizados y prever cómo actuar ante un incidente.
+
+En la nube, la protección depende tanto del servicio contratado como de su configuración. Antes de elegir un proveedor, conviene confirmar dónde se procesan los datos, cuánto tiempo se guardan, quién puede acceder a ellos y si se pueden utilizar para entrenar modelos. Estas condiciones pueden variar entre una herramienta de consumo y su versión empresarial.
+
+### Calidad: importa más el modelo que dónde se ejecuta
+
+La nube suele facilitar el acceso a modelos más potentes, capaces de trabajar con documentos extensos o realizar tareas complejas. En equipos propios, la capacidad disponible puede obligar a elegir un modelo más pequeño. Eso no implica que el resultado sea insuficiente: para clasificar solicitudes, extraer campos de facturas o generar borradores repetitivos, un modelo local puede ofrecer la calidad necesaria. También puede funcionar sin conexión si todo el sistema está instalado en la empresa.
+
+La mejor comparación consiste en probar ambas opciones con tareas representativas y medir no solo los aciertos, sino también el tiempo que dedican los empleados a revisar y corregir los resultados.
+
+### Mantenimiento: quién se ocupa de que el servicio funcione
+
+Con equipos propios, la empresa asume las actualizaciones, las averías y la planificación de capacidad. A cambio, decide cuándo cambia de modelo y puede mantener una versión estable si el negocio lo necesita. En la nube, el proveedor se ocupa de la infraestructura, pero la empresa sigue siendo responsable de gestionar permisos y supervisar el servicio. Además, debe prever qué hará si el proveedor cambia los precios, retira una versión o sufre una interrupción.
+
+<strong>Recomendación:</strong> empezar por los casos de uso, no por la infraestructura. La nube suele ser un buen punto de partida cuando la demanda es incierta y los datos pueden tratarse externamente. Los equipos propios merecen especial atención cuando la información debe permanecer dentro de la organización o el volumen es alto y previsible. No hace falta elegir una sola opción: una empresa puede mantener las tareas sensibles en sus instalaciones y recurrir a la nube para trabajos puntuales que requieran mayor capacidad.</div><details class="rep"><summary>Repetición 2 · 12,4 s · 784 tokens · 7,98 $ por 1.000</summary><div class="txt"># IA en equipos propios o en la nube: qué conviene a la empresa
+
+Ejecutar un modelo de inteligencia artificial en equipos propios significa que la empresa controla los ordenadores donde funciona, ya estén en sus oficinas o en un centro de datos. Usarlo en la nube significa que la capacidad informática la aporta un proveedor externo. En ambos casos es posible utilizar modelos ya existentes, sin tener que entrenarlos desde cero. La decisión depende de cuánto se usará la IA, qué datos tratará y qué nivel de calidad y disponibilidad necesita el negocio.
+
+## Coste: inversión inicial frente a gasto variable
+
+Con equipos propios, la empresa asume por adelantado la compra de ordenadores, que pueden requerir componentes especializados. También paga electricidad, soporte, personal y renovación de los equipos. La inversión puede compensar si el uso es intenso y previsible: se aprovecha la capacidad comprada y el coste no aumenta con cada consulta. Pero si los equipos pasan buena parte del tiempo sin utilizarse, se sigue pagando por ellos.
+
+La nube permite empezar con poca inversión y aumentar la capacidad cuando crece la demanda. Es una ventaja para proyectos piloto o usos con picos difíciles de anticipar. A cambio, una herramienta que se extiende a toda la empresa puede generar un gasto recurrente importante. La comparación debe incluir el coste total a varios años —no solo el precio de compra o la tarifa por consulta— y contemplar escenarios de uso bajo, medio y alto.
+
+## Privacidad: controlar los datos no basta para protegerlos
+
+En equipos propios, la empresa puede mantener documentos y consultas dentro de su infraestructura, siempre que la aplicación no los envíe a servicios externos. Esto facilita el control sobre información confidencial, como expedientes de clientes o planes estratégicos. Sin embargo, la seguridad depende de que la empresa gestione bien los accesos, las actualizaciones y los registros. Tener los datos dentro no evita por sí solo una filtración.
+
+En la nube, las garantías dependen del servicio y del contrato. Antes de contratar, conviene comprobar dónde se procesan los datos, cuánto tiempo se conservan, quién puede acceder a ellos y si el proveedor puede utilizarlos para entrenar sus modelos. No todas las ofertas dan las mismas garantías: una cuenta de consumo y un servicio empresarial pueden tener condiciones muy distintas.
+
+## Calidad: depende del modelo y de la tarea
+
+La nube suele ofrecer acceso rápido a modelos más avanzados, capaces de abordar tareas complejas o analizar documentos extensos. En equipos propios, la capacidad disponible puede obligar a elegir modelos más pequeños. Eso no es necesariamente un problema: para clasificar solicitudes o extraer campos de formularios, un modelo pequeño puede ser suficiente. Si se ejecuta el mismo modelo con la misma configuración, la ubicación no mejora por sí sola sus respuestas.
+
+Lo más útil es comparar ambas opciones con casos reales de la empresa y medir no solo los aciertos, sino también la gravedad de los errores, el tiempo de respuesta y la revisión humana necesaria.
+
+## Mantenimiento: quién se hace cargo cuando algo falla
+
+Con equipos propios, la empresa decide cuándo actualizar el modelo y puede diseñar el servicio para que funcione sin conexión a internet. A cambio, debe instalar actualizaciones, vigilar el rendimiento, resolver averías y recuperar el servicio tras una interrupción. En un servicio gestionado en la nube, el proveedor asume buena parte de ese trabajo, pero la empresa depende de su disponibilidad y de sus cambios de precios, condiciones o versiones.
+
+<strong>Recomendación:</strong> usar la nube para probar aplicaciones con datos autorizados cuando la demanda aún sea incierta, y evaluar equipos propios cuando haya requisitos estrictos de control de datos o un volumen elevado y estable. No es necesario adoptar una única opción: un enfoque híbrido permite reservar los equipos propios para tareas sensibles y usar la nube donde aporte mayor capacidad o calidad.</div></details><details class="rep"><summary>Repetición 3 · 13,6 s · 782 tokens · 7,96 $ por 1.000</summary><div class="txt"># IA en equipos propios o en la nube: qué conviene a la empresa
+
+Ejecutar un modelo de inteligencia artificial en equipos propios significa que la empresa aporta y administra la infraestructura que lo hace funcionar. Usarlo en la nube significa contratar esa capacidad a un proveedor, ya sea como un servicio listo para usar o como infraestructura alquilada. La decisión no es solo tecnológica: afecta a cuánto se invierte, quién controla los datos, qué calidad se obtiene y quién responde cuando algo falla.
+
+## Coste: inversión inicial frente a gasto variable
+
+Con equipos propios, la empresa asume el coste inicial de compra e instalación, además de electricidad, personal especializado y renovación. La inversión puede compensar si el uso es elevado y estable: una vez adquiridos los equipos, atender más consultas no implica necesariamente pagar más al proveedor. En cambio, si se usan poco, se sigue pagando por una capacidad que queda ociosa. Y si la demanda supera lo previsto, ampliar esa capacidad lleva tiempo.
+
+La nube permite empezar con poca inversión y ajustar el gasto al uso. Es una ventaja para probar una idea o atender picos de demanda. Sin embargo, una aplicación exitosa puede generar facturas mayores de lo previsto. Para comparar ambas opciones, conviene estimar el coste total durante varios años, incluido el personal, y calcular cuánto cuesta resolver una tarea completa, no solo cuánto cuesta cada consulta.
+
+## Privacidad: más control no equivale a más seguridad
+
+En equipos propios, la empresa puede mantener documentos, consultas y respuestas dentro de su entorno. Esto facilita controlar quién accede a la información y puede ser decisivo si existen restricciones legales o contractuales. Pero alojar el modelo internamente no evita por sí solo las filtraciones: siguen siendo necesarios controles de acceso, actualizaciones y vigilancia.
+
+En la nube, parte del control depende del proveedor y del contrato. Antes de contratar, hay que comprobar dónde se procesan los datos, cuánto tiempo se conservan, quién puede acceder a ellos y si pueden utilizarse para entrenar modelos. Un servicio empresarial bien configurado puede ofrecer mejores garantías que una instalación propia mal gestionada.
+
+## Calidad: el lugar importa menos que el modelo y la tarea
+
+La nube suele dar acceso rápido a modelos avanzados sin comprar equipos especializados. Esto puede marcar la diferencia en tareas complejas, como analizar documentos extensos o responder preguntas que requieren combinar información de varias fuentes. En equipos propios, la capacidad disponible puede limitar el tamaño del modelo o el número de personas que lo usan a la vez.
+
+No obstante, un modelo más pequeño puede dar resultados igual de útiles en una tarea acotada, como clasificar solicitudes o extraer campos de facturas. La mejor comparación es una prueba con casos reales: medir aciertos, errores graves, tiempo de respuesta y cuánto trabajo de revisión humana queda.
+
+## Mantenimiento: quién se ocupa de que siga funcionando
+
+Con equipos propios, la empresa debe actualizar el software, resolver averías, vigilar la seguridad y planificar ampliaciones. El beneficio es que controla cuándo cambia el modelo y puede probar cada actualización antes de aplicarla. En un servicio gestionado en la nube, el proveedor se encarga de buena parte de esa operación. La empresa, aun así, debe supervisar la calidad, los costes y los accesos, y prever qué hará si cambian los precios, se retira una versión o se interrumpe el servicio.
+
+<strong>Recomendación:</strong> no hace falta elegir una sola opción para toda la organización. La nube suele ser un buen punto de partida cuando la demanda es incierta y los datos pueden tratarse bajo condiciones aceptables. Los equipos propios merecen evaluarse cuando hay restricciones estrictas sobre los datos o un volumen alto y previsible. Una estrategia híbrida puede combinar ambas opciones, siempre que existan reglas claras sobre qué información puede enviarse a cada entorno.</div></details></div><div class="ans"><p class="who">Gemini 4 Hydrogen <span>· de pago · 26,6 s · 832 tokens · 6,39 $ por 1.000</span></p><div class="txt">Al incorporar la Inteligencia Artificial (IA) en la empresa, la dirección debe elegir entre dos modelos: ejecutarla en ordenadores propios o contratarla en la nube (servicios externos como los de OpenAI, Microsoft o Google). Es una decisión estratégica similar a comprar una flota de vehículos frente a utilizar un servicio de alquiler. A continuación, se analizan las ventajas e inconvenientes de cada opción en cuatro áreas clave.
+
+<strong>1. Coste: inversión inicial frente a pago por uso</strong>
+Ejecutar la IA en equipos propios exige una fuerte inversión inicial. No sirven ordenadores convencionales de oficina; se requieren máquinas potentes con componentes especializados, además de un mayor gasto en electricidad y refrigeración. La ventaja es que, tras la compra, usar el sistema no tiene coste adicional por consulta. Por ello, solo resulta rentable si el volumen de uso es masivo y constante.
+
+La nube elimina el desembolso inicial y funciona mediante suscripción o pago por consumo. Permite lanzar proyectos piloto con bajo riesgo financiero y pagar únicamente por lo que se utiliza. Sin embargo, si toda la plantilla adopta la herramienta de forma intensiva, la factura mensual puede crecer de manera impredecible y superar a largo plazo el coste de haber adquirido equipos propios.
+
+<strong>2. Privacidad: control absoluto frente a confianza contractual</strong>
+Este es el principal argumento a favor de los sistemas propios. La información nunca sale de las instalaciones de la empresa ni viaja por internet. Los secretos comerciales, datos financieros o historiales de clientes permanecen bajo control exclusivo de la organización, lo que facilita el cumplimiento de normativas estrictas en sectores muy regulados como la banca o la sanidad.
+
+En la nube, los datos se envían a servidores ajenos. Aunque las licencias empresariales garantizan por contrato la confidencialidad y prohíben al proveedor utilizar nuestra información para mejorar sus productos, siempre existe una cesión de control. Cuando se manejan datos críticos, depender de las medidas de seguridad de un tercero o de las leyes del país donde operen sus servidores supone un riesgo añadido.
+
+<strong>3. Calidad: capacidad limitada frente a vanguardia tecnológica</strong>
+Los modelos de IA más avanzados del mercado requieren centros de datos gigantescos para funcionar. Por ello, la nube ofrece acceso inmediato a la máxima calidad disponible, con respuestas más precisas, mayor capacidad de razonamiento y actualizaciones constantes sin esfuerzo.
+
+En ordenadores propios solo pueden ejecutarse versiones más pequeñas y ligeras. Aunque cumplen con solvencia en tareas específicas y repetitivas —como clasificar facturas, resumir textos o buscar en archivos internos—, cometen más errores y tienen menor capacidad de análisis ante problemas complejos. En definitiva, en equipos propios se sacrifica potencia máxima a cambio de especialización en tareas concretas.
+
+<strong>4. Mantenimiento: esfuerzo interno frente a agilidad</strong>
+Tener sistemas propios exige personal técnico dedicado a instalar, actualizar, asegurar y reparar los equipos. Además, en el ámbito de la IA el equipamiento queda obsoleto en pocos años, obligando a renovarlo periódicamente para no perder competitividad. Si un proyecto fracasa, queda una inversión física difícil de amortizar.
+
+En la nube, el mantenimiento para la empresa es nulo. El proveedor garantiza la disponibilidad del servicio, absorbe picos de trabajo y aplica mejoras automáticamente. Esto permite poner en marcha soluciones en cuestión de días, mientras que montar una infraestructura propia puede llevar meses de preparación, compra de equipos y contratación de especialistas. Si el proyecto no funciona, basta con cancelar la suscripción.
+
+<strong>Conclusión</strong>
+La nube es la opción idónea para empezar rápido, evitar costes fijos y acceder a la mejor tecnología. Los equipos propios solo se justifican si la confidencialidad exige no compartir datos externamente o si el uso es tan alto que compensa la inversión inicial. No obstante, muchas compañías optan por un modelo híbrido: usan la nube para productividad general y reservan sistemas propios únicamente para su información más sensible. Evaluar cada proyecto según la sensibilidad de sus datos y su retorno esperado permitirá tomar la decisión más rentable.</div><details class="rep"><summary>Repetición 2 · 25,2 s · 772 tokens · 5,94 $ por 1.000</summary><div class="txt">Decidir dónde ejecutar la inteligencia artificial (IA) de la empresa es una cuestión estratégica, no solo técnica. La disyuntiva es similar a elegir entre comprar una flota de vehículos propios o contratar un servicio de transporte bajo demanda. A continuación, analizamos ambos escenarios según cuatro factores clave para el negocio.
+
+<strong>1. Coste: inversión inicial frente a pago por uso</strong>
+Usar la IA en la nube funciona como el suministro eléctrico: no requiere inversión inicial y se paga únicamente por lo que se consume. Esto permite empezar rápido con un riesgo financiero bajo. Sin embargo, si el uso de la IA se vuelve masivo en toda la organización, la factura mensual puede crecer rápido y volverse difícil de predecir.
+
+Ejecutar modelos en ordenadores propios exige una inversión inicial elevada en equipos potentes y un mayor consumo eléctrico. A cambio, una vez adquirido el equipo, usar la IA no tiene coste adicional por consulta. Si la empresa va a utilizar la herramienta de forma intensiva y constante durante años, la opción propia suele resultar más rentable a largo plazo.
+
+<strong>2. Privacidad y control de datos</strong>
+Este es el argumento principal a favor de los ordenadores propios. Al procesar todo internamente, la información confidencial —datos de clientes, contratos, finanzas o propiedad intelectual— jamás sale de las instalaciones de la empresa. Esto facilita enormemente el cumplimiento normativo y elimina el riesgo de que terceros accedan a nuestros secretos comerciales.
+
+En la nube, la información viaja y se procesa en servidores externos. Aunque los grandes proveedores ofrecen acuerdos estrictos que garantizan que no usarán nuestros datos para mejorar sus sistemas, la empresa pierde el control físico de la información y debe confiar en la seguridad y las políticas de un proveedor externo.
+
+<strong>3. Calidad y capacidad de respuesta</strong>
+En este apartado, la nube tiene una clara ventaja. Los proveedores tecnológicos invierten miles de millones en infraestructuras gigantescas, lo que les permite ofrecer los modelos más inteligentes, actualizados y versátiles del mercado. Son ideales para tareas complejas, análisis profundos o generación de contenido de altísima calidad.
+
+Los modelos que funcionan en ordenadores propios son versiones más compactas. Resultan muy eficaces y rápidos para tareas concretas —como resumir documentos, clasificar correos, extraer datos de facturas o consultar manuales internos—, pero su capacidad de razonamiento ante problemas complejos o ambiguos es inferior, salvo que se realicen inversiones millonarias en maquinaria.
+
+<strong>4. Mantenimiento y agilidad</strong>
+La nube ofrece comodidad absoluta: el proveedor se encarga de las actualizaciones, la ciberseguridad y las mejoras continuas. La empresa solo tiene que utilizar el servicio. El inconveniente es la dependencia: si el proveedor sube tarifas, cambia las condiciones o sufre una caída, el negocio se ve afectado.
+
+La opción propia elimina esa atadura, pero traslada toda la responsabilidad al equipo técnico interno. Habrá que instalar los programas, actualizarlos manualmente, vigilar la seguridad y asumir que los ordenadores quedarán obsoletos con rapidez —en IA, el ciclo de renovación ronda los dos o tres años—.
+
+<strong>Conclusión para el comité</strong>
+No es una decisión de todo o nada; muchas empresas combinan ambas vías. 
+
+La <strong>nube</strong> es la opción ideal para arrancar hoy mismo sin grandes desembolsos y para resolver tareas que exijan la máxima capacidad intelectual de la IA. Los <strong>ordenadores propios</strong> cobran sentido cuando la sensibilidad de los datos prohíbe cualquier salida al exterior, o cuando ya existe un proceso interno muy repetitivo y de altísimo volumen donde pagar por cada uso deja de ser rentable. La clave reside en asignar cada necesidad de negocio a la plataforma que mejor equilibre riesgo, volumen y exigencia de calidad.</div></details><details class="rep"><summary>Repetición 3 · 23,5 s · 801 tokens · 6,16 $ por 1.000</summary><div class="txt">Al adoptar inteligencia artificial (IA), la empresa se enfrenta a una decisión estratégica clave: usar modelos contratados en la nube —como un servicio de suscripción— o instalarlos en ordenadores propios dentro de nuestras oficinas. Elegir entre una u otra opción no es un asunto técnico, sino una decisión de negocio que impacta directamente en el presupuesto, el riesgo y la competitividad. A continuación se resumen las ventajas e inconvenientes en cuatro ejes fundamentales.
+
+<strong>1. Coste</strong>
+*   <strong>En la nube:</strong> Funciona bajo un modelo de pago por uso o suscripción por empleado. Su gran ventaja es que no exige inversión inicial: se puede empezar hoy mismo con un gasto mínimo y cancelar si no aporta retorno. El inconveniente aparece al crecer: si cientos de empleados utilizan la IA a diario, la factura mensual aumenta de forma continua y puede volverse elevada e impredecible.
+*   <strong>En ordenadores propios:</strong> Requiere una inversión inicial fuerte para comprar equipos especializados de alto rendimiento, además de asumir el gasto eléctrico y de refrigeración. A cambio, una vez amortizada la compra, el uso intensivo apenas genera costes adicionales. Es más caro al principio, pero puede ser más rentable a largo plazo si el volumen de trabajo es muy alto y constante.
+
+<strong>2. Privacidad y seguridad</strong>
+*   <strong>En ordenadores propios:</strong> Es su punto más fuerte. Ningún dato sale de nuestras instalaciones. Información sensible —como estrategias comerciales, nóminas, patentes o datos de clientes— permanece bajo nuestro control absoluto. Esto facilita el cumplimiento estricto de normativas de protección de datos y reduce la exposición ante terceros.
+*   <strong>En la nube:</strong> Los datos viajan por internet hacia servidores ajenos. Aunque las versiones empresariales garantizan por contrato que no utilizarán nuestra información para beneficio propio ni la compartirán, la empresa sigue dependiendo de la seguridad informática del proveedor y de las leyes del país donde opere. Además, quedamos expuestos a que el proveedor cambie sus tarifas o condiciones unilateralmente.
+
+<strong>3. Calidad y capacidad</strong>
+*   <strong>En la nube:</strong> Ofrece acceso inmediato a los modelos más potentes y precisos del mercado. Son herramientas capaces de analizar documentos complejos, redactar informes sofisticados o asistir en decisiones estratégicas con altísima fiabilidad. Además, mejoran automáticamente cada pocos meses.
+*   <strong>En ordenadores propios:</strong> Por limitaciones de tamaño y potencia de los equipos internos, se deben usar modelos más pequeños. Aunque cumplen muy bien en tareas acotadas —como clasificar facturas, buscar en archivos internos o resumir textos sencillos—, suelen ofrecer menor profundidad y precisión en tareas complejas que los grandes sistemas de la nube.
+
+<strong>4. Mantenimiento y agilidad</strong>
+*   <strong>En la nube:</strong> El mantenimiento técnico es prácticamente nulo. El proveedor se ocupa de las instalaciones, las averías, la seguridad física y las actualizaciones. Si la plantilla crece o hay un pico de trabajo, la capacidad se amplía al instante. La puesta en marcha toma horas.
+*   <strong>En ordenadores propios:</strong> Exige contar con personal especializado para configurar, vigilar y actualizar los sistemas, y la instalación inicial puede llevar semanas. Si un equipo falla, la actividad se detiene hasta repararlo. Además, como la IA avanza muy rápido, existe el riesgo de que los equipos adquiridos queden obsoletos en pocos años y obliguen a nuevas inversiones.
+
+<strong>Conclusión para el comité</strong>
+La nube es la opción más ágil para empezar, experimentar y obtener la máxima calidad sin grandes desembolsos ni cargas operativas. Los equipos propios tienen sentido cuando la confidencialidad absoluta es innegociable o cuando un uso masivo y estable justifica la inversión. Para la mayoría de las organizaciones, el enfoque más inteligente suele ser híbrido: aprovechar la nube para tareas generales de alto valor y reservar sistemas propios únicamente para los datos más críticos.</div></details></div><div class="ans"><p class="who">Qwen4 35B A3B <span>· en local · 19,7 s · 1506 tokens · 0 $</span></p><div class="txt"># IA en servidores propios vs. en la nube: qué hay que decidir
+
+## La idea de fondo
+
+No existe una respuesta universal. Se trata de un intercambio clásico: <strong>en la nube alquilas capacidad y cedes control; en local compras capacidad y asumes toda la responsabilidad.</strong> La decisión correcta depende de tres cosas: cuánto volumen de trabajo previses, cuánta sensibilidad tienen tus datos y de qué tamaño es tu equipo técnico.
+
+## Coste
+
+<strong>En la nube</strong> pagas por uso, como una factura de la luz. No hay gran inversión inicial, puedes empezar con poco y el gasto crece (o decrece) con tu actividad. Es un modelo financiero previsible y flexible, pero el precio por unidad de trabajo es más alto y, si el uso se vuelve intenso y constante, la factura puede sorprender. Además, los precios y las condiciones los fija el proveedor.
+
+<strong>En local</strong> la lógica es la inversa: una inversión fuerte por adelantado en hardware (las tarjetas informáticas para IA son caras) que se amortiza en pocos años. Si el volumen de trabajo es muy alto y estable, el coste por operación acaba saliendo más barato. Pero hay costes que suelen olvidarse: electricidad, refrigeración, espacio físico, renovaciones cada pocos años y, sobre todo, personal. Un servidor parado es dinero que no produce nada, mientras que en la nube no pagas por capacidad ociosa.
+
+## Privacidad y control
+
+Aquí está el argumento más fuerte a favor del hardware propio. Si tus datos son especialmente sensibles —banca, sanidad, sector público, propiedad industrial—, tenerlos fuera de tu alcance físico puede ser inasumible desde el punto de vista legal o reputacional. Un servidor propio también elimina riesgos de jurisdicción: los datos no viajan al extranjero ni quedan sujetos a leyes de otro país.
+
+Conviene, sin embargo, dos matices importantes. El primero: <strong>tener los datos no equivale a estar protegido.</strong> Un centro de datos profesional con cifrado, auditorías y equipos de seguridad puede ser más seguro que un servidor mal gestionado en una oficina. El segundo: la nube no es sinónimo de pérdida de control si se eligen proveedores con compromisos contractuales claros y certificaciones reconocidas.
+
+## Calidad
+
+En la nube accedes a los modelos más potentes del mercado, ya optimizados y con la infraestructura necesaria para responder rápido. En local, en cambio, dependes de modelos públicos (&quot;de código abierto&quot;), que suelen ir por detrás de los comerciales en calidad, sobre todo en tareas complejas.
+
+A cambio, el hardware propio te da algo valioso: <strong>puedes adaptar el modelo a tu negocio</strong> y no quedas a merced de que un proveedor suba precios, retire un modelo o cambie sus condiciones. En la nube existe el riesgo contrario, el &quot;bloqueo&quot; del proveedor: si los precios se disparan, la salida es costosa.
+
+## Mantenimiento y riesgo operativo
+
+Es el punto que más se subestima. Un sistema propio requiere un equipo especializado en ingeniería de IA, disponible para mantenerlo, actualizarlo y arreglarlo cuando algo falla. Ese talento es escaso y caro. Si no lo tienes, la alternativa real no es &quot;ahorrar&quot;, sino <strong>transferir el riesgo a tu propia organización</strong>: cada actualización, cada incidencia y cada brecha de seguridad son un problema tuyo.
+
+## Recomendación práctica
+
+Para la mayoría de las empresas, el enfoque sensato es empezar en la nube, medir el consumo real durante unos meses y solo entonces valorar la inversión en hardware. Cuando tenga sentido hacerlo propio: que el volumen sea alto y estable, que exista una razón legítima de peso para que los datos no salgan de la organización, y que haya un equipo técnico capaz de operarlo.
+
+La opción que mejor encaja en muchos casos es <strong>híbrida</strong>: la nube para lo general y el hardware propio para aquello que realmente no puede salir de casa.</div><details class="rep"><summary>Repetición 2 · 19,9 s · 1506 tokens · 0 $</summary><div class="txt"># IA en servidores propios vs. en la nube: qué hay que decidir
+
+## La idea de fondo
+
+No existe una respuesta universal. Se trata de un intercambio clásico: <strong>en la nube alquilas capacidad y cedes control; en local compras capacidad y asumes toda la responsabilidad.</strong> La decisión correcta depende de tres cosas: cuánto volumen de trabajo previses, cuánta sensibilidad tienen tus datos y de qué tamaño es tu equipo técnico.
+
+## Coste
+
+<strong>En la nube</strong> pagas por uso, como una factura de la luz. No hay gran inversión inicial, puedes empezar con poco y el gasto crece (o decrece) con tu actividad. Es un modelo financiero previsible y flexible, pero el precio por unidad de trabajo es más alto y, si el uso se vuelve intenso y constante, la factura puede sorprender. Además, los precios y las condiciones los fija el proveedor.
+
+<strong>En local</strong> la lógica es la inversa: una inversión fuerte por adelantado en hardware (las tarjetas informáticas para IA son caras) que se amortiza en pocos años. Si el volumen de trabajo es muy alto y estable, el coste por operación acaba saliendo más barato. Pero hay costes que suelen olvidarse: electricidad, refrigeración, espacio físico, renovaciones cada pocos años y, sobre todo, personal. Un servidor parado es dinero que no produce nada, mientras que en la nube no pagas por capacidad ociosa.
+
+## Privacidad y control
+
+Aquí está el argumento más fuerte a favor del hardware propio. Si tus datos son especialmente sensibles —banca, sanidad, sector público, propiedad industrial—, tenerlos fuera de tu alcance físico puede ser inasumible desde el punto de vista legal o reputacional. Un servidor propio también elimina riesgos de jurisdicción: los datos no viajan al extranjero ni quedan sujetos a leyes de otro país.
+
+Conviene, sin embargo, dos matices importantes. El primero: <strong>tener los datos no equivale a estar protegido.</strong> Un centro de datos profesional con cifrado, auditorías y equipos de seguridad puede ser más seguro que un servidor mal gestionado en una oficina. El segundo: la nube no es sinónimo de pérdida de control si se eligen proveedores con compromisos contractuales claros y certificaciones reconocidas.
+
+## Calidad
+
+En la nube accedes a los modelos más potentes del mercado, ya optimizados y con la infraestructura necesaria para responder rápido. En local, en cambio, dependes de modelos públicos (&quot;de código abierto&quot;), que suelen ir por detrás de los comerciales en calidad, sobre todo en tareas complejas.
+
+A cambio, el hardware propio te da algo valioso: <strong>puedes adaptar el modelo a tu negocio</strong> y no quedas a merced de que un proveedor suba precios, retire un modelo o cambie sus condiciones. En la nube existe el riesgo contrario, el &quot;bloqueo&quot; del proveedor: si los precios se disparan, la salida es costosa.
+
+## Mantenimiento y riesgo operativo
+
+Es el punto que más se subestima. Un sistema propio requiere un equipo especializado en ingeniería de IA, disponible para mantenerlo, actualizarlo y arreglarlo cuando algo falla. Ese talento es escaso y caro. Si no lo tienes, la alternativa real no es &quot;ahorrar&quot;, sino <strong>transferir el riesgo a tu propia organización</strong>: cada actualización, cada incidencia y cada brecha de seguridad son un problema tuyo.
+
+## Recomendación práctica
+
+Para la mayoría de las empresas, el enfoque sensato es empezar en la nube, medir el consumo real durante unos meses y solo entonces valorar la inversión en hardware. Cuando tenga sentido hacerlo propio: que el volumen sea alto y estable, que exista una razón legítima de peso para que los datos no salgan de la organización, y que haya un equipo técnico capaz de operarlo.
+
+La opción que mejor encaja en muchos casos es <strong>híbrida</strong>: la nube para lo general y el hardware propio para aquello que realmente no puede salir de casa.</div></details><details class="rep"><summary>Repetición 3 · 20,6 s · 1506 tokens · 0 $</summary><div class="txt"># IA en servidores propios vs. en la nube: qué hay que decidir
+
+## La idea de fondo
+
+No existe una respuesta universal. Se trata de un intercambio clásico: <strong>en la nube alquilas capacidad y cedes control; en local compras capacidad y asumes toda la responsabilidad.</strong> La decisión correcta depende de tres cosas: cuánto volumen de trabajo previses, cuánta sensibilidad tienen tus datos y de qué tamaño es tu equipo técnico.
+
+## Coste
+
+<strong>En la nube</strong> pagas por uso, como una factura de la luz. No hay gran inversión inicial, puedes empezar con poco y el gasto crece (o decrece) con tu actividad. Es un modelo financiero previsible y flexible, pero el precio por unidad de trabajo es más alto y, si el uso se vuelve intenso y constante, la factura puede sorprender. Además, los precios y las condiciones los fija el proveedor.
+
+<strong>En local</strong> la lógica es la inversa: una inversión fuerte por adelantado en hardware (las tarjetas informáticas para IA son caras) que se amortiza en pocos años. Si el volumen de trabajo es muy alto y estable, el coste por operación acaba saliendo más barato. Pero hay costes que suelen olvidarse: electricidad, refrigeración, espacio físico, renovaciones cada pocos años y, sobre todo, personal. Un servidor parado es dinero que no produce nada, mientras que en la nube no pagas por capacidad ociosa.
+
+## Privacidad y control
+
+Aquí está el argumento más fuerte a favor del hardware propio. Si tus datos son especialmente sensibles —banca, sanidad, sector público, propiedad industrial—, tenerlos fuera de tu alcance físico puede ser inasumible desde el punto de vista legal o reputacional. Un servidor propio también elimina riesgos de jurisdicción: los datos no viajan al extranjero ni quedan sujetos a leyes de otro país.
+
+Conviene, sin embargo, dos matices importantes. El primero: <strong>tener los datos no equivale a estar protegido.</strong> Un centro de datos profesional con cifrado, auditorías y equipos de seguridad puede ser más seguro que un servidor mal gestionado en una oficina. El segundo: la nube no es sinónimo de pérdida de control si se eligen proveedores con compromisos contractuales claros y certificaciones reconocidas.
+
+## Calidad
+
+En la nube accedes a los modelos más potentes del mercado, ya optimizados y con la infraestructura necesaria para responder rápido. En local, en cambio, dependes de modelos públicos (&quot;de código abierto&quot;), que suelen ir por detrás de los comerciales en calidad, sobre todo en tareas complejas.
+
+A cambio, el hardware propio te da algo valioso: <strong>puedes adaptar el modelo a tu negocio</strong> y no quedas a merced de que un proveedor suba precios, retire un modelo o cambie sus condiciones. En la nube existe el riesgo contrario, el &quot;bloqueo&quot; del proveedor: si los precios se disparan, la salida es costosa.
+
+## Mantenimiento y riesgo operativo
+
+Es el punto que más se subestima. Un sistema propio requiere un equipo especializado en ingeniería de IA, disponible para mantenerlo, actualizarlo y arreglarlo cuando algo falla. Ese talento es escaso y caro. Si no lo tienes, la alternativa real no es &quot;ahorrar&quot;, sino <strong>transferir el riesgo a tu propia organización</strong>: cada actualización, cada incidencia y cada brecha de seguridad son un problema tuyo.
+
+## Recomendación práctica
+
+Para la mayoría de las empresas, el enfoque sensato es empezar en la nube, medir el consumo real durante unos meses y solo entonces valorar la inversión en hardware. Cuando tenga sentido hacerlo propio: que el volumen sea alto y estable, que exista una razón legítima de peso para que los datos no salgan de la organización, y que haya un equipo técnico capaz de operarlo.
+
+La opción que mejor encaja en muchos casos es <strong>híbrida</strong>: la nube para lo general y el hardware propio para aquello que realmente no puede salir de casa.</div></details></div><div class="ans"><p class="who">Gemma 4 31B <span>· en local · 44,9 s · 881 tokens · 0 $</span></p><div class="txt">A continuación, se presenta el análisis comparativo entre la ejecución de modelos de IA en infraestructura propia (*On-premise*) frente al uso de servicios en la nube (*Cloud*).
+
+### IA en la Nube vs. IA en Servidores Propios
+
+Para decidir la estrategia de despliegue de IA, debemos balancear la agilidad operativa frente al control total de los activos y los datos.
+
+#### 1. Ejecución en la Nube (Cloud)
+Es el modelo de &quot;alquiler&quot;. Utilizamos la potencia de cálculo y los modelos de proveedores como Microsoft, Google o Amazon.
+
+*   <strong>Ventajas:</strong>
+    *   <strong>Coste Inicial Bajo:</strong> No requiere inversión en hardware costoso. Se paga por uso (SaaS), lo que convierte el gasto de capital (CAPEX) en gasto operativo (OPEX).
+    *   <strong>Calidad y Potencia:</strong> Acceso inmediato a los modelos más avanzados y potentes del mercado, que requieren una capacidad de cómputo imposible de replicar en un servidor estándar.
+    *   <strong>Mantenimiento Nulo:</strong> El proveedor se encarga de las actualizaciones, la seguridad del hardware y la escalabilidad. Si la demanda sube, la nube crece automáticamente.
+*   <strong>Inconvenientes:</strong>
+    *   <strong>Privacidad y Seguridad:</strong> Los datos salen de la empresa. Aunque existen acuerdos de confidencialidad, existe un riesgo inherente al confiar la propiedad intelectual a un tercero.
+*   <strong>Coste a largo plazo:</strong> Puede volverse muy caro si el volumen de consultas es masivo, ya que el coste es recurrente y creciente.
+
+#### 2. Ejecución en Ordenadores Propios (On-premise)
+Es el modelo de &quot;propiedad&quot;. Instalamos el modelo en servidores propios con tarjetas gráficas (GPU) potentes.
+
+*   <strong>Ventajas:</strong>
+    *   <strong>Privacidad Total:</strong> Los datos nunca abandonan el perímetro de la empresa. Es la opción ideal para sectores altamente regulados o proyectos con secretos industriales críticos.
+    *   <strong>Coste Predecible:</strong> Una vez amortizado el hardware, el coste marginal de ejecutar el modelo es prácticamente cero (solo electricidad y refrigeración).
+    *   <strong>Independencia:</strong> No dependemos de que un proveedor externo cambie sus precios, sus políticas de uso o sufra una caída del servicio.
+*   <strong>Inconvenientes:</strong>
+    *   <strong>Inversión Inicial Elevada:</strong> Requiere la compra de hardware especializado (GPUs) muy costoso.
+    *   <strong>Mantenimiento Técnico:</strong> Necesitamos personal cualificado para instalar, configurar y actualizar los modelos, además de gestionar la infraestructura física.
+    *   <strong>Calidad Limitada:</strong> No podemos ejecutar los modelos más grandes del mundo (como GPT-4) en servidores propios; debemos usar modelos &quot;abiertos&quot; que, aunque muy capaces, suelen requerir más ajuste manual para alcanzar la misma calidad.
+
+### Cuadro Comparativo de Resumen
+
+| Criterio | Nube (Cloud) | Propios (On-premise) |
+| :--- | :--- | :--- |
+| <strong>Inversión Inicial</strong> | Muy Baja | Muy Alta |
+| <strong>Coste Operativo</strong> | Variable (Pago por uso) | Bajo (Electricidad/Soporte) |
+| <strong>Privacidad</strong> | Riesgo moderado | Máxima seguridad |
+| <strong>Calidad del Modelo</strong> | Vanguardia inmediata | Dependiente del hardware |
+| <strong>Mantenimiento</strong> | Gestionado por el proveedor | Responsabilidad interna |
+
+### Conclusión y Recomendación
+
+La elección depende de la prioridad estratégica:
+
+1.  Si buscamos <strong>velocidad de despliegue, la máxima calidad posible y no queremos gestionar infraestructura</strong>, la <strong>Nube</strong> es la opción correcta.
+2.  Si la <strong>privacidad absoluta de los datos es innegociable</strong> y tenemos la capacidad de realizar una inversión inicial para ahorrar costes operativos a largo plazo, la ejecución en <strong>Servidores Propios</strong> es la vía adecuada.
+
+Para muchas organizaciones, la solución óptima es un <strong>modelo híbrido</strong>: usar la nube para tareas generales y servidores propios para el procesamiento de datos extremadamente sensibles.</div><details class="rep"><summary>Repetición 2 · 46,5 s · 903 tokens · 0 $</summary><div class="txt">A continuación, se presenta el análisis comparativo entre la ejecución de modelos de IA en infraestructura propia (*On-premise*) frente al uso de servicios en la nube (*Cloud*).
+
+### IA en la Nube vs. IA en Servidores Propios
+
+Para decidir la estrategia de despliegue de IA, debemos balancear la agilidad operativa frente al control total de los activos y los datos.
+
+#### 1. Ejecución en la Nube (Cloud)
+Es el modelo de &quot;alquiler&quot;. Utilizamos la potencia de cálculo y los modelos de proveedores como Microsoft, Google o Amazon.
+
+*   <strong>Ventajas:</strong>
+    *   <strong>Coste Inicial Bajo:</strong> No requiere inversión en hardware costoso. Se paga por uso (SaaS), lo que convierte el gasto de capital (CAPEX) en gasto operativo (OPEX).
+    *   <strong>Calidad y Potencia:</strong> Acceso inmediato a los modelos más avanzados y potentes del mercado, que requieren una capacidad de cómputo imposible de replicar en un servidor estándar.
+    *   <strong>Mantenimiento Nulo:</strong> El proveedor se encarga de las actualizaciones, la seguridad del hardware y la escalabilidad. Si la demanda sube, la nube crece automáticamente.
+*   <strong>Inconvenientes:</strong>
+    *   <strong>Privacidad y Seguridad:</strong> Los datos salen de la empresa. Aunque existen acuerdos de confidencialidad, existe un riesgo inherente al confiar la propiedad intelectual a un tercero.
+*   <strong>Resumen:</strong> Ideal para proyectos que requieren rapidez, escalabilidad y acceso a la tecnología más puntera sin complicaciones técnicas.
+
+#### 2. Ejecución en Ordenadores Propios (On-premise)
+Es el modelo de &quot;propiedad&quot;. Instalamos el software y el hardware en nuestro propio centro de datos.
+
+*   <strong>Ventajas:</strong>
+    *   <strong>Privacidad Total:</strong> Los datos nunca abandonan el perímetro de la empresa. Es la opción más segura para manejar información extremadamente sensible o secretos industriales.
+    *   <strong>Coste a Largo Plazo:</strong> Una vez amortizado el hardware, el coste marginal de ejecutar el modelo es muy bajo, eliminando las cuotas mensuales por usuario o por volumen de datos.
+    *   <strong>Independencia:</strong> No dependemos de la conexión a internet ni de los cambios de precios o políticas de un proveedor externo.
+*   <strong>Inconvenientes:</strong>
+    *   <strong>Inversión Inicial Elevada:</strong> Requiere la compra de GPUs (procesadores gráficos) muy costosas y sistemas de refrigeración específicos.
+    *   <strong>Mantenimiento Complejo:</strong> Necesitamos un equipo técnico especializado para instalar, actualizar y monitorizar los sistemas.
+    *   <strong>Calidad Limitada:</strong> Solo podemos ejecutar modelos que quepan en nuestra memoria física. No tendremos acceso a los modelos &quot;gigantes&quot; de la nube, aunque los modelos abiertos (*Open Source*) actuales son ya muy competitivos.
+*   <strong>Resumen:</strong> Ideal para empresas con normativas de privacidad estrictas y un volumen de uso constante que justifique la inversión en hardware.
+
+### Matriz Comparativa para la Toma de Decisiones
+
+| Criterio | Nube (Cloud) | Propios (On-premise) |
+| :--- | :--- | :--- |
+| <strong>Coste Inicial</strong> | Muy bajo | Muy alto |
+| <strong>Coste Recurrente</strong> | Variable (según uso) | Bajo (electricidad/soporte) |
+| <strong>Privacidad</strong> | Dependiente del proveedor | Control total |
+| <strong>Calidad/Potencia</strong> | Máxima y actualizada | Limitada al hardware comprado |
+| <strong>Mantenimiento</strong> | Gestionado por el tercero | Responsabilidad interna |
+
+### Conclusión y Recomendación
+
+Si la prioridad es la <strong>velocidad de despliegue y la calidad técnica</strong> sin asumir riesgos operativos, la <strong>Nube</strong> es la opción correcta.
+
+Si la prioridad es la <strong>soberanía del dato y la reducción de costes operativos a largo plazo</strong>, y disponemos de presupuesto para la inversión inicial, la infraestructura <strong>Propia</strong> es la decisión más estratégica.
+
+En muchos casos, la solución óptima es un <strong>modelo híbrido</strong>: usar la nube para experimentación y tareas generales, y servidores propios para los procesos que manejen la información más crítica de la compañía.</div></details><details class="rep"><summary>Repetición 3 · 46,8 s · 903 tokens · 0 $</summary><div class="txt">A continuación, se presenta el análisis comparativo entre la ejecución de modelos de IA en infraestructura propia (*On-premise*) frente al uso de servicios en la nube (*Cloud*).
+
+### IA en la Nube vs. IA en Servidores Propios
+
+Para decidir la estrategia de despliegue de IA, debemos balancear la agilidad operativa frente al control total de los activos y los datos.
+
+#### 1. Ejecución en la Nube (Cloud)
+Es el modelo de &quot;alquiler&quot;. Utilizamos la potencia de cálculo y los modelos de proveedores como Microsoft, Google o Amazon.
+
+*   <strong>Ventajas:</strong>
+    *   <strong>Coste Inicial Bajo:</strong> No requiere inversión en hardware costoso. Se paga por uso (SaaS), lo que convierte el gasto de capital (CAPEX) en gasto operativo (OPEX).
+    *   <strong>Calidad y Potencia:</strong> Acceso inmediato a los modelos más avanzados y potentes del mercado, que requieren una capacidad de cómputo imposible de replicar en un servidor estándar.
+    *   <strong>Mantenimiento Nulo:</strong> El proveedor se encarga de las actualizaciones, la seguridad del hardware y la escalabilidad. Si la demanda sube, la nube crece automáticamente.
+*   <strong>Inconvenientes:</strong>
+    *   <strong>Privacidad y Seguridad:</strong> Los datos salen de la empresa. Aunque existen acuerdos de confidencialidad, existe un riesgo inherente al confiar la propiedad intelectual a un tercero.
+*   <strong>Resumen:</strong> Ideal para proyectos que requieren rapidez, escalabilidad y acceso a la tecnología más puntera sin complicaciones técnicas.
+
+#### 2. Ejecución en Ordenadores Propios (On-premise)
+Es el modelo de &quot;propiedad&quot;. Instalamos el software y el hardware en nuestro propio centro de datos.
+
+*   <strong>Ventajas:</strong>
+    *   <strong>Privacidad Total:</strong> Los datos nunca abandonan el perímetro de la empresa. Es la opción más segura para manejar información extremadamente sensible o secretos industriales.
+    *   <strong>Coste a Largo Plazo:</strong> Una vez amortizado el hardware, el coste marginal de ejecutar el modelo es muy bajo, eliminando las cuotas mensuales por usuario o por volumen de datos.
+    *   <strong>Independencia:</strong> No dependemos de la conexión a internet ni de los cambios de precios o políticas de un proveedor externo.
+*   <strong>Inconvenientes:</strong>
+    *   <strong>Inversión Inicial Elevada:</strong> Requiere la compra de GPUs (procesadores gráficos) muy costosas y sistemas de refrigeración específicos.
+    *   <strong>Mantenimiento Complejo:</strong> Necesitamos un equipo técnico especializado para instalar, actualizar y monitorizar los sistemas.
+    *   <strong>Calidad Limitada:</strong> Solo podemos ejecutar modelos que quepan en nuestra memoria física. No tendremos acceso a los modelos &quot;gigantes&quot; de la nube, aunque los modelos abiertos (*Open Source*) actuales son ya muy competitivos.
+*   <strong>Resumen:</strong> Ideal para empresas con normativas de privacidad estrictas y un volumen de uso constante que justifique la inversión en hardware.
+
+### Matriz Comparativa para la Toma de Decisiones
+
+| Criterio | Nube (Cloud) | Propios (On-premise) |
+| :--- | :--- | :--- |
+| <strong>Coste Inicial</strong> | Muy bajo | Muy alto |
+| <strong>Coste Recurrente</strong> | Variable (según uso) | Bajo (electricidad/soporte) |
+| <strong>Privacidad</strong> | Dependiente del proveedor | Control total |
+| <strong>Calidad/Potencia</strong> | Máxima y actualizada | Limitada al hardware comprado |
+| <strong>Mantenimiento</strong> | Gestionado por el tercero | Responsabilidad interna |
+
+### Conclusión y Recomendación
+
+Si la prioridad es la <strong>velocidad de despliegue y la calidad técnica</strong> sin asumir riesgos operativos, la <strong>Nube</strong> es la opción correcta.
+
+Si la prioridad es la <strong>soberanía del dato y la reducción de costes operativos a largo plazo</strong>, y disponemos de presupuesto para la inversión inicial, la infraestructura <strong>Propia</strong> es la decisión más estratégica.
+
+En muchos casos, la solución óptima es un <strong>modelo híbrido</strong>: usar la nube para experimentación y tareas generales, y servidores propios para los procesos que manejen la información más crítica de la compañía.</div></details></div><div class="ans"><p class="who">Qwen 3.8 27B <span>· en local · 173,3 s · 4528 tokens · 0 $</span></p><div class="txt">Para el comité de dirección, la decisión de ejecutar modelos de IA en ordenadores propios o en la nube debe entenderse como un equilibrio entre control, coste, agilidad y riesgo. No existe una opción universalmente mejor; depende del volumen de uso, de la sensibilidad de los datos y de la capacidad de la empresa para mantener tecnología.
+
+Ejecutar la IA en ordenadores propios ofrece un control directo sobre los datos. La información no sale de la empresa, lo que reduce riesgos de privacidad, cumplimiento normativo y filtraciones. Esto es especialmente relevante si se manejan datos de clientes, financieros, médicos o industriales. Además, al tener el hardware propio, la empresa puede definir políticas de seguridad, auditoría y acceso más estrictas, y evitar depender de las condiciones de un proveedor externo. En cuanto a calidad, el rendimiento depende de la potencia de los equipos adquiridos; si se dimensionan bien, pueden ofrecer resultados consistentes y predecibles, sin cuellos de botella por congestión de la red. También puede ser ventajoso para cargas de trabajo muy intensivas y continuas, porque a largo plazo el coste por uso puede ser menor que pagar por cada consulta en la nube.
+
+Sin embargo, el modelo propio tiene inconvenientes importantes. El coste inicial es elevado: hay que comprar servidores, tarjetas gráficas, almacenamiento, refrigeración, licencias y espacio en el centro de datos. Además, el mantenimiento es complejo: se necesita personal especializado para instalar, actualizar, monitorizar y reparar los sistemas. Si la demanda aumenta, la capacidad no crece automáticamente; hay que invertir de nuevo en hardware. La calidad puede verse limitada por la antigüedad de los equipos o por la dificultad de actualizar modelos con rapidez. También existe riesgo de obsolescencia: la IA avanza muy rápido y los equipos comprados hoy pueden quedar desactualizados en pocos años.
+
+Usar la IA en la nube presenta ventajas claras. La empresa no tiene que comprar hardware; paga por lo que usa, lo que convierte una inversión grande en un gasto operativo más flexible. Esto permite probar, escalar y reducir capacidad según la demanda, sin grandes compromisos. El mantenimiento lo asume el proveedor: actualizaciones, seguridad, disponibilidad y soporte suelen estar incluidos. En calidad, la nube suele ofrecer acceso a modelos más recientes, potentes y optimizados, con capacidad para manejar picos de uso. Para muchas empresas, esto acelera la innovación y reduce el tiempo de implementación.
+
+Los inconvenientes de la nube también son relevantes. El coste puede ser impredecible si el uso crece sin control; una mala gestión puede llevar a facturas elevadas. La privacidad depende del proveedor y de la configuración: los datos salen de la empresa y se procesan en infraestructura de terceros, lo que exige contratos, cifrado, acuerdos de procesamiento y auditorías. Además, la calidad y disponibilidad pueden verse afectadas por la red, por límites del servicio o por cambios en las condiciones del proveedor. También existe riesgo de dependencia: si el proveedor cambia precios, funcionalidades o desaparece, la empresa puede tener dificultades para migrar.
+
+En resumen, la IA en ordenadores propios es más adecuada cuando la privacidad es crítica, el uso es alto y estable, y la empresa dispone de equipo técnico y presupuesto para mantener la infraestructura. La nube es más conveniente cuando se busca agilidad, escalabilidad, acceso a modelos avanzados y menor inversión inicial, siempre que se implementen controles de seguridad, contratos y monitorización de costes. Para un comité de dirección, la recomendación práctica es evaluar cada caso: empezar con la nube para proyectos piloto y usos variables, y considerar infraestructura propia solo cuando el volumen, la sensibilidad de los datos o el coste a largo plazo lo justifiquen realmente.</div><details class="rep"><summary>Repetición 2 · 174,4 s · 4528 tokens · 0 $</summary><div class="txt">Para el comité de dirección, la decisión de ejecutar modelos de IA en ordenadores propios o en la nube debe entenderse como un equilibrio entre control, coste, agilidad y riesgo. No existe una opción universalmente mejor; depende del volumen de uso, de la sensibilidad de los datos y de la capacidad de la empresa para mantener tecnología.
+
+Ejecutar la IA en ordenadores propios ofrece un control directo sobre los datos. La información no sale de la empresa, lo que reduce riesgos de privacidad, cumplimiento normativo y filtraciones. Esto es especialmente relevante si se manejan datos de clientes, financieros, médicos o industriales. Además, al tener el hardware propio, la empresa puede definir políticas de seguridad, auditoría y acceso más estrictas, y evitar depender de las condiciones de un proveedor externo. En cuanto a calidad, el rendimiento depende de la potencia de los equipos adquiridos; si se dimensionan bien, pueden ofrecer resultados consistentes y predecibles, sin cuellos de botella por congestión de la red. También puede ser ventajoso para cargas de trabajo muy intensivas y continuas, porque a largo plazo el coste por uso puede ser menor que pagar por cada consulta en la nube.
+
+Sin embargo, el modelo propio tiene inconvenientes importantes. El coste inicial es elevado: hay que comprar servidores, tarjetas gráficas, almacenamiento, refrigeración, licencias y espacio en el centro de datos. Además, el mantenimiento es complejo: se necesita personal especializado para instalar, actualizar, monitorizar y reparar los sistemas. Si la demanda aumenta, la capacidad no crece automáticamente; hay que invertir de nuevo en hardware. La calidad puede verse limitada por la antigüedad de los equipos o por la dificultad de actualizar modelos con rapidez. También existe riesgo de obsolescencia: la IA avanza muy rápido y los equipos comprados hoy pueden quedar desactualizados en pocos años.
+
+Usar la IA en la nube presenta ventajas claras. La empresa no tiene que comprar hardware; paga por lo que usa, lo que convierte una inversión grande en un gasto operativo más flexible. Esto permite probar, escalar y reducir capacidad según la demanda, sin grandes compromisos. El mantenimiento lo asume el proveedor: actualizaciones, seguridad, disponibilidad y soporte suelen estar incluidos. En calidad, la nube suele ofrecer acceso a modelos más recientes, potentes y optimizados, con capacidad para manejar picos de uso. Para muchas empresas, esto acelera la innovación y reduce el tiempo de implementación.
+
+Los inconvenientes de la nube también son relevantes. El coste puede ser impredecible si el uso crece sin control; una mala gestión puede llevar a facturas elevadas. La privacidad depende del proveedor y de la configuración: los datos salen de la empresa y se procesan en infraestructura de terceros, lo que exige contratos, cifrado, acuerdos de procesamiento y auditorías. Además, la calidad y disponibilidad pueden verse afectadas por la red, por límites del servicio o por cambios en las condiciones del proveedor. También existe riesgo de dependencia: si el proveedor cambia precios, funcionalidades o desaparece, la empresa puede tener dificultades para migrar.
+
+En resumen, la IA en ordenadores propios es más adecuada cuando la privacidad es crítica, el uso es alto y estable, y la empresa dispone de equipo técnico y presupuesto para mantener la infraestructura. La nube es más conveniente cuando se busca agilidad, escalabilidad, acceso a modelos avanzados y menor inversión inicial, siempre que se implementen controles de seguridad, contratos y monitorización de costes. Para un comité de dirección, la recomendación práctica es evaluar cada caso: empezar con la nube para proyectos piloto y usos variables, y considerar infraestructura propia solo cuando el volumen, la sensibilidad de los datos o el coste a largo plazo lo justifiquen realmente.</div></details><details class="rep"><summary>Repetición 3 · 175,6 s · 4528 tokens · 0 $</summary><div class="txt">Para el comité de dirección, la decisión de ejecutar modelos de IA en ordenadores propios o en la nube debe entenderse como un equilibrio entre control, coste, agilidad y riesgo. No existe una opción universalmente mejor; depende del volumen de uso, de la sensibilidad de los datos y de la capacidad de la empresa para mantener tecnología.
+
+Ejecutar la IA en ordenadores propios ofrece un control directo sobre los datos. La información no sale de la empresa, lo que reduce riesgos de privacidad, cumplimiento normativo y filtraciones. Esto es especialmente relevante si se manejan datos de clientes, financieros, médicos o industriales. Además, al tener el hardware propio, la empresa puede definir políticas de seguridad, auditoría y acceso más estrictas, y evitar depender de las condiciones de un proveedor externo. En cuanto a calidad, el rendimiento depende de la potencia de los equipos adquiridos; si se dimensionan bien, pueden ofrecer resultados consistentes y predecibles, sin cuellos de botella por congestión de la red. También puede ser ventajoso para cargas de trabajo muy intensivas y continuas, porque a largo plazo el coste por uso puede ser menor que pagar por cada consulta en la nube.
+
+Sin embargo, el modelo propio tiene inconvenientes importantes. El coste inicial es elevado: hay que comprar servidores, tarjetas gráficas, almacenamiento, refrigeración, licencias y espacio en el centro de datos. Además, el mantenimiento es complejo: se necesita personal especializado para instalar, actualizar, monitorizar y reparar los sistemas. Si la demanda aumenta, la capacidad no crece automáticamente; hay que invertir de nuevo en hardware. La calidad puede verse limitada por la antigüedad de los equipos o por la dificultad de actualizar modelos con rapidez. También existe riesgo de obsolescencia: la IA avanza muy rápido y los equipos comprados hoy pueden quedar desactualizados en pocos años.
+
+Usar la IA en la nube presenta ventajas claras. La empresa no tiene que comprar hardware; paga por lo que usa, lo que convierte una inversión grande en un gasto operativo más flexible. Esto permite probar, escalar y reducir capacidad según la demanda, sin grandes compromisos. El mantenimiento lo asume el proveedor: actualizaciones, seguridad, disponibilidad y soporte suelen estar incluidos. En calidad, la nube suele ofrecer acceso a modelos más recientes, potentes y optimizados, con capacidad para manejar picos de uso. Para muchas empresas, esto acelera la innovación y reduce el tiempo de implementación.
+
+Los inconvenientes de la nube también son relevantes. El coste puede ser impredecible si el uso crece sin control; una mala gestión puede llevar a facturas elevadas. La privacidad depende del proveedor y de la configuración: los datos salen de la empresa y se procesan en infraestructura de terceros, lo que exige contratos, cifrado, acuerdos de procesamiento y auditorías. Además, la calidad y disponibilidad pueden verse afectadas por la red, por límites del servicio o por cambios en las condiciones del proveedor. También existe riesgo de dependencia: si el proveedor cambia precios, funcionalidades o desaparece, la empresa puede tener dificultades para migrar.
+
+En resumen, la IA en ordenadores propios es más adecuada cuando la privacidad es crítica, el uso es alto y estable, y la empresa dispone de equipo técnico y presupuesto para mantener la infraestructura. La nube es más conveniente cuando se busca agilidad, escalabilidad, acceso a modelos avanzados y menor inversión inicial, siempre que se implementen controles de seguridad, contratos y monitorización de costes. Para un comité de dirección, la recomendación práctica es evaluar cada caso: empezar con la nube para proyectos piloto y usos variables, y considerar infraestructura propia solo cuando el volumen, la sensibilidad de los datos o el coste a largo plazo lo justifiquen realmente.</div></details></div></details>
+</section>
+
+<footer class="band foot">
+  <p>Laboratorio IA · ¿Necesita una pyme pagar por la IA? · <a href="./">Portada y calendario</a> · #LocalVsCloudLab</p>
+</footer>
+</body>
+</html>
