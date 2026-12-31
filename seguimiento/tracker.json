@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-31",
   "titulo": "¿Necesita una pyme pagar por la IA?",
   "publicacion": "Semana 0: miércoles 30-dic · Semana 1: lunes 4-ene · desde la Semana 2, jueves 8:30 (hora de España) · fecha límite de materiales: 2 días antes",
   "objetivo": "Cada prueba, ejecutada y puntuada al menos una semana antes de su post. Última ejecución: 12 de febrero.",
@@ -41,11 +41,15 @@
       "dia": "miércoles",
       "titulo": "Presentación del laboratorio",
       "pruebas": [],
-      "estado": "programada",
+      "estado": "publicada",
       "enlaces": [
         {
           "t": "Web",
           "u": "https://ignacio-depaz.github.io/local-vs-cloud-lab/"
+        },
+        {
+          "t": "Post en LinkedIn",
+          "u": "https://www.linkedin.com/feed/update/urn:li:activity:7543941478243524608/"
         }
       ]
     },
@@ -158,16 +162,25 @@
         "Tareas: hechas (pruebas/2-velocidad.json)",
         "Precio de un equipo de referencia para pyme"
       ],
-      "estado": "lista",
+      "estado": "programada",
       "fechas": {
         "ejecutar": "2027-01-02",
         "materiales": "2027-01-12"
       },
-      "coste": null,
+      "coste": 0.12,
       "hilo": "Prueba 2 - Velocidad y coste: ejecutar y publicar",
       "nota": "",
-      "siguiente": "Ejecutar: laboratorio correr velocidad.",
-      "enlaces": [],
+      "siguiente": "Post programado en LinkedIn (jue 14-ene 8:30 España). El informe se publica a las 7:45 España del 14-ene (PR #3).",
+      "enlaces": [
+        {
+          "t": "Informe (PR, se publica el 14-ene)",
+          "u": "https://github.com/ignacio-depaz/local-vs-cloud-lab/pull/3"
+        },
+        {
+          "t": "Carrusel (Canva)",
+          "u": "https://www.canva.com/d/z1y3i1jWUvyLjSH"
+        }
+      ],
       "datos": "~/Laboratorio/resultados/",
       "hilo_url": "https://claude.ai/code/project/chan_01JyU9S6MeXJXry41YeUcFsQ#cmsg_01JyU9S6MeXJXry41YeUcFsQQPTi2wGdFnyV9UZPVgvShb"
     },
